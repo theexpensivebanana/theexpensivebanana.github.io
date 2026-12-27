@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>The Expensive Banana Savings Blueprint</title>
+<meta name="description" content="Free savings planner, no sign-up: pick a goal or a real 2025 benchmark, see your weekly, every-two-weeks or monthly amount, track every deposit and print your plan.">
+<link rel="canonical" href="https://theexpensivebanana.com/blueprint/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Expensive Banana">
+<meta property="og:title" content="The Expensive Banana Savings Blueprint">
+<meta property="og:description" content="Free savings planner, no sign-up: pick a goal or a real 2025 benchmark, see your weekly, every-two-weeks or monthly amount, track every deposit and print your plan.">
+<meta property="og:url" content="https://theexpensivebanana.com/blueprint/">
+<meta property="og:image" content="https://theexpensivebanana.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Expensive Banana: free money tools with numbers you can check">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Expensive Banana Savings Blueprint">
+<meta name="twitter:description" content="Free savings planner, no sign-up: pick a goal or a real 2025 benchmark, see your weekly, every-two-weeks or monthly amount, track every deposit and print your plan.">
+<meta name="twitter:image" content="https://theexpensivebanana.com/assets/share.png">
+<meta name="theme-color" content="#24242F">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head"><a class="brand" href="../"><img src="../assets/logo-on-charcoal.svg" alt="The Expensive Banana" width="200" height="44"></a>
+<nav aria-label="Site"><a href="../">Home</a><a href="../blueprint/" aria-current="page">Savings Blueprint</a><a href="../methodology/">Methodology</a><a href="../privacy/">Privacy</a></nav></header>
+<header class="top">
+  <h1>Savings Blueprint</h1>
+  <p class="lede">Pick a target. See what it takes. Tick off every deposit.</p>
+  <p class="small">Free. No sign-up. Everything you type stays on this device.</p>
+</header>
+<main>
+<section class="card choose" id="choose">
+  <h2>What do you want to do?</h2>
+  <div class="paths">
+    <button type="button" class="path" id="path-goal" aria-pressed="false"><b>I have a savings goal</b><span>Pick a target and a timeline. See what to save each week, every 2 weeks or each month.</span></button>
+    <button type="button" class="path" id="path-afford" aria-pressed="false"><b>I know how much I can afford</b><span>Enter what you can save. See when you'd reach a goal or a benchmark.</span></button>
+  </div>
+</section>
+
+<section class="card" data-path="both" id="where" hidden>
+  <h2><span class="step"></span> Where you are</h2>
+  <label for="balance">Checking + savings today</label>
+  <div class="money"><span>$</span><input id="balance" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+  <p class="err" id="balance-err" hidden>Type an amount like 1,500 or 1500.50.</p>
+  <p class="note" id="standing"></p>
+</section>
+
+<section class="card" data-path="afford" id="afford-card" hidden>
+  <h2><span class="step"></span> What you can save</h2>
+  <label for="afford">I can save</label>
+  <div class="row">
+    <div class="money"><span>$</span><input id="afford" inputmode="decimal" autocomplete="off" placeholder="50"></div>
+    <select id="afford-rhythm" aria-label="How often"><option value="weekly">a week</option><option value="biweekly">every 2 weeks</option><option value="monthly">a month</option></select>
+  </div>
+  <label for="start-a">Starting on</label>
+  <input id="start-a" type="date">
+</section>
+
+<section class="card" data-path="both" id="target-card" hidden>
+  <h2><span class="step"></span> <span id="target-title">Your goal</span></h2>
+  <div class="seg" role="radiogroup" aria-label="Target type">
+    <button type="button" role="radio" id="mode-bench" aria-checked="true">A benchmark</button>
+    <button type="button" role="radio" id="mode-custom" aria-checked="false">My own amount</button>
+  </div>
+  <div id="bench">
+    <label for="population">Compare with</label>
+    <select id="population"></select>
+    <label for="band">Age</label>
+    <select id="band"></select>
+    <label for="level">Level</label>
+    <select id="level"></select>
+    <p class="note" id="bench-def"></p>
+  </div>
+  <div id="custom" hidden>
+    <label for="target">Target balance (checking + savings)</label>
+    <div class="money"><span>$</span><input id="target" inputmode="decimal" autocomplete="off" placeholder="5,000"></div>
+    <p class="err" id="target-err" hidden>Type an amount like 5,000.</p>
+  </div>
+  <p class="target-line" id="target-line"></p>
+</section>
+
+<section class="card" data-path="goal" id="timeline-card" hidden>
+  <h2><span class="step"></span> Your timeline</h2>
+  <label for="start">Start on</label>
+  <input id="start" type="date">
+  <label for="len">How long</label>
+  <div class="row">
+    <input id="len" type="number" inputmode="numeric" min="1" max="60" value="1">
+    <select id="unit" aria-label="Unit"><option value="years">years</option><option value="months">months</option></select>
+  </div>
+  <p class="err" id="len-err" hidden>Pick 1 to 60 months (up to 5 years).</p>
+</section>
+
+<section class="card" data-path="goal" id="plan" hidden>
+  <h2><span class="step"></span> Your plan</h2>
+  <p class="gap" id="gap"></p>
+  <div class="amounts" id="amounts"></div>
+  <p class="note">A year has 52 weekly, 26 every-two-weeks or 12 monthly deposits, the first on your start date. Each deposit is rounded up to the cent; the last one is a little smaller so you land exactly on your target. Your own money set aside: no interest or inflation included.</p>
+</section>
+
+<section class="card" data-path="afford" id="result-card" hidden>
+  <h2><span class="step"></span> When you'd get there</h2>
+  <p class="result" id="afford-out" aria-live="polite"></p>
+  <p class="note" id="afford-compare"></p>
+</section>
+
+<section class="card" data-path="both" id="track-card" hidden>
+  <h2><span class="step"></span> Track it</h2>
+  <label for="track">Track</label>
+  <select id="track"></select>
+  <div class="bar" aria-hidden="true"><div class="fill" id="fill"></div></div>
+  <p class="progress" id="progress" aria-live="polite"></p>
+  <ul class="miles" id="miles"></ul>
+  <ol class="ticks" id="ticks"></ol>
+</section>
+
+<section class="card" data-path="both" id="print-card" hidden>
+  <h2><span class="step"></span> Print or save</h2>
+  <p>A one-page plan with your milestones and a calendar of every deposit to tick off.</p>
+  <button type="button" id="print">Print or save as PDF</button>
+  <p class="note" id="inapp" hidden>Inside Instagram, TikTok or YouTube, printing may not open. Tap ⋯ and choose "Open in browser" (Safari or Chrome), or take a screenshot of your plan.</p>
+  <p class="note"><a href="../downloads/savings-action-plan.pdf" download>Or download the Savings Action Plan</a> (3 printable pages with a dated 2027 calendar).</p>
+  <p class="note" id="storage-note" hidden>This browser isn't saving your progress (private mode?). Print your plan to keep track.</p>
+</section>
+
+<section class="print-only" id="print-area" aria-hidden="true"></section>
+
+<section class="card" id="sources">
+  <h2>About the numbers</h2>
+  <div id="bench-table"></div>
+  <p class="small"><strong>These are 2025 survey benchmarks.</strong> They show what people had in checking and savings when the Federal Reserve surveyed them in 2025, in 2025 dollars. Reaching a benchmark later doesn't guarantee the same percentile then: other people's balances, and prices, change. Source: Federal Reserve, Survey of Consumer Finances 2025, public data; our tabulation (weighted, five implicates averaged; a level is shown only where enough households lie beyond it). "Single adults, no kids" = no spouse or partner and no children in the household unit, the closest the survey gets to one person (it measures households; other financially dependent adults can't be identified). Amounts are rounded ("about"): to the nearest $100 under $10,000, otherwise to the nearest $1,000.</p>
+  <p class="small">Your plan is an example of steady saving, not financial advice. For education and entertainment. Spotted an error? Tell us in the comments and we'll fix it.</p>
+  <button type="button" class="ghost" id="clear">Clear my data</button>
+  <p class="small">Privacy: no accounts, no cookies, no analytics. Your numbers are kept only in this browser's storage. Our host (GitHub Pages) keeps standard server logs.</p>
+</section>
+</main>
+<p class="switch" id="switch" hidden><button type="button" class="ghost" id="change-path">Change: start over with the other option</button></p>
+<footer class="site-foot"><div class="in">
+<p><strong>Educational, not financial advice.</strong> Our videos and tools are for education and entertainment. They don't know your full situation; consider professional advice for decisions about your money. Benchmarks are 2025 survey figures, not predictions.</p>
+<nav aria-label="Footer"><a href="../">Home</a><a href="../blueprint/">Savings Blueprint</a><a href="../methodology/">Methodology</a><a href="../privacy/">Privacy</a><a href="https://www.youtube.com/@theexpensivebanana" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@theexpensivebanana" rel="noopener">TikTok</a><a href="https://www.instagram.com/theexpensivebanana/" rel="noopener">Instagram</a></nav>
+<p>© 2026 The Expensive Banana · @theexpensivebanana · theexpensivebanana.com</p>
+</div></footer>
+<script src="app.js" defer></script>
+</body>
+</html>

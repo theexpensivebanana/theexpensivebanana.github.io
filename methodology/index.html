@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Methodology · The Expensive Banana</title>
+<meta name="description" content="Where our savings benchmarks come from, how they're calculated, and how to read them.">
+<link rel="canonical" href="https://theexpensivebanana.com/methodology/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Expensive Banana">
+<meta property="og:title" content="Methodology · The Expensive Banana">
+<meta property="og:description" content="Where our savings benchmarks come from, how they're calculated, and how to read them.">
+<meta property="og:url" content="https://theexpensivebanana.com/methodology/">
+<meta property="og:image" content="https://theexpensivebanana.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Expensive Banana: free money tools with numbers you can check">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Methodology · The Expensive Banana">
+<meta name="twitter:description" content="Where our savings benchmarks come from, how they're calculated, and how to read them.">
+<meta name="twitter:image" content="https://theexpensivebanana.com/assets/share.png">
+<meta name="theme-color" content="#24242F">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="site-head"><a class="brand" href="../"><img src="../assets/logo-on-charcoal.svg" alt="The Expensive Banana" width="200" height="44"></a>
+<nav aria-label="Site"><a href="../">Home</a><a href="../blueprint/">Savings Blueprint</a><a href="../methodology/" aria-current="page">Methodology</a><a href="../privacy/">Privacy</a></nav></header>
+<main class="wrap page">
+<h1>Methodology</h1>
+<p>How the Savings Blueprint's benchmarks are made, what they mean and what they don't.</p>
+<h2>The data</h2>
+<ul>
+<li><strong>Source:</strong> Federal Reserve Board, <em>Survey of Consumer Finances 2025</em> (SCF), public summary extract <code>scfp2025excel.zip</code> (federalreserve.gov/econres/scfindex.htm).</li>
+<li><strong>File checked:</strong> 2,148,297 bytes, SHA-256 <code>183d1ecb39c83bd3c5bd7d69ee28ae2f96a23c2d8311650126c3c3bdbc126fb8</code>, <code>SCFP2025.csv</code> with 21,800 rows (five rows per surveyed family).</li>
+<li><strong>Our tabulation:</strong> computed from that file in GitHub Actions runs 52065634079 and 52153698032 (the full grid); only aggregate results were kept.</li>
+<li><strong>Survey timing:</strong> most interviews took place April–December 2025 (about one in seven January–May 2026). Dollar amounts are 2025 dollars.</li>
+</ul>
+<h2>What is measured</h2>
+<p><strong>Transaction accounts (LIQ)</strong> = checking + savings + money market + call accounts + prepaid cards, as defined in the Fed's own summary-extract program (<code>LIQ=CHECKING+SAVING+MMA+CALL+PREPAID</code>). It's the balance at the interview: not total savings (no CDs, bonds, retirement or brokerage accounts), not "emergency savings", and not how much someone saves in a year.</p>
+<h2>Who is compared</h2>
+<p>The SCF measures <strong>households (the Fed calls them families)</strong>, not individuals: the economically dominant single person or couple, plus the people who depend on them financially. It has no individual-level account balances. We offer three groups:</p>
+<div class="scroll"><table>
+<tr><th>Group</th><th>Definition</th><th>Families surveyed</th></tr>
+<tr><td>Single adults, no kids</td><td>No spouse or partner and no children in the household unit (the Fed's FAMSTRUCT 2 or 3; equivalently MARRIED = 2 and KIDS = 0). The closest the SCF gets to one person. Other financially dependent adults can't be identified.</td><td>1,143</td></tr>
+<tr><td>All single adults</td><td>No spouse or partner (MARRIED = 2); may include children.</td><td>1,647</td></tr>
+<tr><td>All U.S. families</td><td>Every household unit, couples included.</td><td>4,360</td></tr>
+</table></div>
+<p>Age groups use the age of the household head.</p>
+<h2>How the percentiles are calculated</h2>
+<ul>
+<li><strong>Weights:</strong> the survey's sample weight (WGT), so results represent U.S. households.</li>
+<li><strong>Implicates:</strong> the SCF provides five "implicates" per family (multiple imputation). Each percentile is computed on each implicate and the five results are averaged, the Fed's recommended method.</li>
+<li><strong>Percentile:</strong> the smallest balance whose cumulative weight reaches the share (no interpolation between households).</li>
+<li><strong>Grid:</strong> the 10th to 95th percentiles in steps of 5, plus the 99th.</li>
+<li><strong>Cross-check:</strong> our median and mean for all families holding these accounts ($8,226 and $62,802) match the Fed's published $8,200 and $62,900 (Federal Reserve Bulletin, October 2026, Table 3).</li>
+</ul>
+<h2>When a level isn't shown</h2>
+<p>A level is shown only if the group has at least 100 surveyed families <strong>and</strong> at least 20 surveyed families lie beyond that level (above it for upper levels, below it for lower ones). That's our own conservative rule: the top levels of small groups rest on very few households, so we hide them rather than guess. For example, for single adults with no kids under 35 the top 5% and top 1% aren't shown.</p>
+<h2>Rounding</h2>
+<p>Benchmarks are shown as "about": under $10,000 rounded to the nearest $100, otherwise to the nearest $1,000. Plans use the rounded target you see.</p>
+<h2>Key benchmarks (2025 survey)</h2>
+<div class="scroll"><table><tr><th>Group</th><th>The middle</th><th>Top 25%</th><th>Top 10%</th><th>Top 5%</th></tr><tr><td>Single adults, no kids, all ages</td><td>$3,400</td><td>$17,000</td><td>$65,000</td><td>$151,000</td></tr><tr><td>Single adults, no kids, under 35</td><td>$3,500</td><td>$12,000</td><td>$31,000</td><td>—</td></tr><tr><td>All single adults, all ages</td><td>$2,900</td><td>$14,000</td><td>$54,000</td><td>$108,000</td></tr><tr><td>All single adults, under 35</td><td>$2,000</td><td>$10,000</td><td>$22,000</td><td>—</td></tr><tr><td>All U.S. families, all ages</td><td>$7,900</td><td>$34,000</td><td>$119,000</td><td>$249,000</td></tr><tr><td>All U.S. families, under 35</td><td>$4,700</td><td>$16,000</td><td>$45,000</td><td>$82,000</td></tr></table></div><p class="note">"About" values; — = too few surveyed families beyond that level. Every level from the 10th to the 99th percentile, by age group, is in the Savings Blueprint.</p>
+<h2>How to read them</h2>
+<ul>
+<li><strong>These are 2025 survey benchmarks, not predictions.</strong> They show what people had in 2025. Reaching a benchmark later doesn't guarantee the same percentile then: other people's balances, and prices, change.</li>
+<li>A benchmark is a reference point, not a target everyone should hit. Your own goal can be anything.</li>
+</ul>
+<h2>The plans</h2>
+<ul>
+<li>A year has 52 weekly, 26 every-two-weeks or 12 monthly deposits, the first on your start date (from Friday, January 1, 2027, the 52 weekly deposits run January 1 through December 24, 2027). Monthly deposits fall on your start date's day of the month.</li>
+<li>Each deposit is the amount needed divided by the number of deposits, rounded up to the cent; the last deposit is a little smaller so you land exactly on the target. Your own money set aside: no interest, no inflation.</li>
+<li>Examples: $0 → $3,400 in one year is $65.39 a week (52 deposits); $10,000 → $17,000 in three years is $194.45 a month (36 deposits).</li>
+</ul>
+<h2>Transparency</h2>
+<p>Every number in our tools comes from calculation code covered by automated tests (including those examples), and the page runs that same code in your browser. Spotted an error? Tell us in the comments of any video; we correct publicly. Educational content, not financial advice.</p>
+<p class="note">Last verified: December 27, 2026.</p>
+</main>
+
+<footer class="site-foot"><div class="in">
+<p><strong>Educational, not financial advice.</strong> Our videos and tools are for education and entertainment. They don't know your full situation; consider professional advice for decisions about your money. Benchmarks are 2025 survey figures, not predictions.</p>
+<nav aria-label="Footer"><a href="../">Home</a><a href="../blueprint/">Savings Blueprint</a><a href="../methodology/">Methodology</a><a href="../privacy/">Privacy</a><a href="https://www.youtube.com/@theexpensivebanana" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@theexpensivebanana" rel="noopener">TikTok</a><a href="https://www.instagram.com/theexpensivebanana/" rel="noopener">Instagram</a></nav>
+<p>© 2026 The Expensive Banana · @theexpensivebanana · theexpensivebanana.com</p>
+</div></footer>
+</body>
+</html>
