@@ -1723,7 +1723,7 @@
   var SCF2025_BENCHMARKS = {
     status: "verified",
     survey: "Federal Reserve Survey of Consumer Finances 2025",
-    measure: "Checking + savings (transaction accounts), balance at the 2025 interview, 2025 dollars",
+    measure: "Transaction accounts (checking, savings, money market deposit accounts and funds, brokerage call accounts, prepaid cards), balance at the 2025 interview, 2025 dollars",
     runId: scf2025_results_default.runId,
     sha256: scf2025_results_default.sha256,
     populations: [
@@ -1812,7 +1812,7 @@
     grid.forEach((g) => ls.add(new Option(`${shortLabel(g.p)} \xB7 about ${money(g.amount * 100)}`, String(g.p))));
     ls.value = state.level;
     const pop2 = pops.find((p) => p.id === state.pop);
-    $("bench-def").textContent = `${pop2.definition.replace(/ \(SCF[^)]*\)/, "")}${state.band === "all" ? "" : ` Age of the household head: ${BANDS.find((b) => b.id === state.band).label}.`} Checking + savings in the 2025 survey. Levels with too few households aren't shown.`;
+    $("bench-def").textContent = `${pop2.definition.replace(/ \(SCF[^)]*\)/, "")}${state.band === "all" ? "" : ` Age of the household head: ${BANDS.find((b) => b.id === state.band).label}.`} Bank balances (checking, savings, money market and similar accounts) in the 2025 survey: a 2025 snapshot, not a prediction. Levels with too few households aren't shown.`;
   }
   function targetCents() {
     if (state.mode === "custom") return parseDollars(state.target);
@@ -1829,7 +1829,7 @@
     const grid = gridFor(state.pop, state.band).filter((g) => g.publishable);
     const below = grid.filter((g) => g.amount * 100 <= balanceCents).pop();
     const pop2 = pops.find((p) => p.id === state.pop);
-    $("standing").textContent = balanceCents > 0 && below ? `Compared with the 2025 survey, your balance is at or above the ${Math.round(below.p * 100)}th-percentile benchmark for ${pop2.label.toLowerCase()} (about ${money(below.amount * 100)}). That's a 2025 snapshot, not a ranking today.` : "";
+    $("standing").textContent = balanceCents > 0 && below ? `Compared with the 2025 survey, your balance is at or above the ${Math.round(below.p * 100)}th-percentile benchmark for ${pop2.label.toLowerCase()} (about ${money(below.amount * 100)}). That's a 2025 snapshot, not your ranking today or in the future.` : "";
   }
   function renderTable() {
     const wrap = $("bench-table");
@@ -1850,7 +1850,8 @@
     });
     wrap.append(t);
   }
-  function layout() {
+  var LOCKABLE = ["choose", "where", "afford-card", "target-card", "timeline-card"];
+  function layout(hasPlan, locked) {
     const p = state.path;
     $("path-goal").setAttribute("aria-pressed", String(p === "goal"));
     $("path-afford").setAttribute("aria-pressed", String(p === "afford"));
@@ -1858,16 +1859,32 @@
     let n = 0;
     document.querySelectorAll("section[data-path]").forEach((sec) => {
       const want = sec.dataset.path;
-      sec.hidden = p === null || !(want === "both" || want === p);
+      sec.hidden = p === null || !(want === "both" || want === p) || sec.hasAttribute("data-needs-plan") && !hasPlan;
       const step = sec.querySelector(".step");
       if (!sec.hidden && step) step.textContent = String(++n);
     });
     $("target-title").textContent = p === "afford" ? "What are you saving toward?" : "Your goal";
     $("start-a").value = state.start;
     $("start").value = state.start;
+    $("plan-missing").hidden = hasPlan || p !== "goal";
+    LOCKABLE.forEach((id) => {
+      const sec = $(id);
+      sec.classList.toggle("locked", locked);
+      sec.querySelectorAll("input, select, button").forEach((c) => {
+        c.disabled = locked;
+      });
+    });
+    $("track").disabled = locked;
+    $("lock").hidden = !locked;
   }
+  var currentSig = "";
+  var finish = (hasPlan, locked = false) => {
+    layout(hasPlan, locked);
+    save();
+  };
   function update() {
-    layout();
+    $("track").replaceChildren();
+    $("next").textContent = "";
     const bal = parseDollars(state.balance || "0");
     $("balance-err").hidden = bal !== null;
     const balanceCents = bal ?? 0;
@@ -1904,22 +1921,22 @@
     if (state.path === "afford") {
       if (tgt === null || bal === null || !affordCents) {
         $("afford-out").textContent = "Enter what you can save and pick what you are saving toward.";
-        save();
+        finish(false);
         return;
       }
       if (tgt <= balanceCents) {
         $("afford-out").textContent = `You're already at ${money(tgt)} or more. Pick a higher target.`;
-        save();
+        finish(false);
         return;
       }
     } else if (tgt === null || bal === null || m === null) {
-      $("gap").textContent = "Fill in your balance, target and timeline to see your plan.";
-      save();
+      $("gap").textContent = "";
+      finish(false);
       return;
     }
     if (state.path === "goal" && tgt <= balanceCents) {
       $("gap").textContent = `You're already at ${money(tgt)} or more. Pick a higher target.`;
-      save();
+      finish(false);
       return;
     }
     const months_ = m ?? 12;
@@ -1937,8 +1954,8 @@
       $("afford-compare").textContent = `To get there in 1 year instead: ${usd(oneYear.perCents)} ${RLABEL[state.affordRhythm]}. In 3 years: ${usd(planFor({ start, months: 36, rhythm: state.affordRhythm, balanceCents, targetCents: tgt }).perCents)} ${RLABEL[state.affordRhythm]}.`;
     }
     const tracks = state.path === "goal" ? plans.map(({ r, p }) => ({ id: r, label: `${usd(p.perCents)} ${RLABEL[r]} (${durationLabel(months_)})`, rows: p.rows })) : rev && !rev.tooLong && !rev.alreadyThere ? [{ id: "afford", label: `My amount: ${usd(affordCents)} ${RLABEL[state.affordRhythm]}`, rows: rev.rows }] : [];
-    if (!tracks.length) {
-      save();
+    if (!tracks.length || state.path === null) {
+      finish(false);
       return;
     }
     const ts = $("track");
@@ -1948,7 +1965,16 @@
     ts.value = state.track;
     const tr = tracks.find((t) => t.id === state.track);
     const gapCents = tgt - balanceCents;
-    const ticked = new Set(state.ticks[tr.id] ?? []);
+    currentSig = JSON.stringify([state.path, tr.id, balanceCents, tgt, start, tr.rows.length, tr.rows[0]?.depositCents]);
+    if (!state.ticks[currentSig] && Array.isArray(state.ticks[tr.id])) {
+      state.ticks[currentSig] = state.ticks[tr.id];
+      delete state.ticks[tr.id];
+    }
+    const ticked = new Set(state.ticks[currentSig] ?? []);
+    const locked = ticked.size > 0;
+    const nextRow = tr.rows.find((r) => !ticked.has(r.date));
+    $("next").textContent = nextRow ? `Next deposit: ${nice(nextRow.date)} \xB7 save ${usd(nextRow.depositCents)}` : "Every deposit is ticked. Goal reached!";
+    $("lock-msg").textContent = `Tracking in progress: ${ticked.size} deposit${ticked.size === 1 ? "" : "s"} ticked. Your plan is locked so your progress stays accurate.`;
     const prog = progressOf(tr.rows, ticked, gapCents);
     $("fill").style.width = `${(prog.share * 100).toFixed(1)}%`;
     $("progress").textContent = `Saved so far: ${usd(prog.savedCents)} of ${money(gapCents)} (${Math.floor(prog.share * 100)}%). Balance if all ticked deposits are in: ${money(balanceCents + prog.savedCents)}.`;
@@ -1965,10 +1991,11 @@
       cb.type = "checkbox";
       cb.checked = ticked.has(row.date);
       cb.addEventListener("change", () => {
-        const set = new Set(state.ticks[tr.id] ?? []);
+        const set = new Set(state.ticks[currentSig] ?? []);
         if (cb.checked) set.add(row.date);
         else set.delete(row.date);
-        state.ticks[tr.id] = Array.from(set);
+        if (set.size) state.ticks[currentSig] = Array.from(set);
+        else delete state.ticks[currentSig];
         update();
       });
       lab.append(cb, el("span", void 0, `${nice(row.date)} \xB7 save ${usd(row.depositCents)}`), el("span", "run", `\u2192 ${money(row.balanceCents)}`));
@@ -2004,7 +2031,7 @@
     });
     const foot = el("p", "cal-foot", 'Tick each deposit date. "\u2192" = your balance after that month if every deposit is made. Own money set aside; no interest. Benchmarks: Fed SCF 2025 (2025 survey benchmarks, not predictions). Not financial advice. The Expensive Banana Savings Blueprint \xB7 theexpensivebanana.com/blueprint');
     area.append(head, sum, pm, grid, foot);
-    save();
+    finish(true, locked);
   }
   function bindMoney(id, key) {
     const i = $(id);
@@ -2080,6 +2107,19 @@
     });
     $("track").addEventListener("change", (e) => {
       state.track = e.target.value;
+      update();
+    });
+    $("edit-plan").addEventListener("click", () => {
+      const n = (state.ticks[currentSig] ?? []).length;
+      $("confirm-msg").textContent = `Editing your plan clears the ${n} ticked deposit${n === 1 ? "" : "s"} on it (your inputs stay). Print your plan first if you want a record.`;
+      $("confirm").hidden = false;
+    });
+    $("confirm-no").addEventListener("click", () => {
+      $("confirm").hidden = true;
+    });
+    $("confirm-yes").addEventListener("click", () => {
+      delete state.ticks[currentSig];
+      $("confirm").hidden = true;
       update();
     });
     $("print").addEventListener("click", () => {

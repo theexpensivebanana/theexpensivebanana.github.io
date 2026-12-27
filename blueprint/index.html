@@ -32,10 +32,16 @@
 <header class="site-head"><a class="brand" href="../"><img src="../assets/logo-on-charcoal.svg" alt="The Expensive Banana" width="200" height="44"></a>
 <nav aria-label="Site"><a href="../">Home</a><a href="../blueprint/" aria-current="page">Savings Blueprint</a><a href="../methodology/">Methodology</a><a href="../privacy/">Privacy</a></nav></header>
 <header class="top">
-  <h1>Savings Blueprint</h1>
-  <p class="lede">Pick a target. See what it takes. Tick off every deposit.</p>
-  <p class="small">Free. No sign-up. Everything you type stays on this device.</p>
+  <div class="top-in">
+    <div>
+      <h1>Savings Blueprint</h1>
+      <p class="lede">Pick a target. See what it takes. Tick off every deposit.</p>
+      <p class="small">Free. No sign-up. Everything you type stays on this device.</p>
+    </div>
+    <picture class="top-img"><source srcset="../assets/img/banana-thumbs-up.webp" type="image/webp"><img src="../assets/img/banana-thumbs-up.png" width="306" height="880" alt="Banana giving a thumbs-up"></picture>
+  </div>
 </header>
+<aside class="workbook-bar"><span>Prefer paper?</span> <a href="../downloads/savings-action-plan.pdf" download>Get the free Savings Workbook</a> <span class="small">3-page PDF with a dated 2027 calendar</span></aside>
 <main>
 <section class="card choose" id="choose">
   <h2>What do you want to do?</h2>
@@ -47,8 +53,9 @@
 
 <section class="card" data-path="both" id="where" hidden>
   <h2><span class="step"></span> Where you are</h2>
-  <label for="balance">Checking + savings today</label>
+  <label for="balance">Money in your bank accounts today</label>
   <div class="money"><span>$</span><input id="balance" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+  <p class="note">Checking, savings, money market and similar accounts: the same accounts the Fed's survey counts. Leave it blank if you're starting from $0.</p>
   <p class="err" id="balance-err" hidden>Type an amount like 1,500 or 1500.50.</p>
   <p class="note" id="standing"></p>
 </section>
@@ -80,7 +87,7 @@
     <p class="note" id="bench-def"></p>
   </div>
   <div id="custom" hidden>
-    <label for="target">Target balance (checking + savings)</label>
+    <label for="target">Target bank balance</label>
     <div class="money"><span>$</span><input id="target" inputmode="decimal" autocomplete="off" placeholder="5,000"></div>
     <p class="err" id="target-err" hidden>Type an amount like 5,000.</p>
   </div>
@@ -101,6 +108,7 @@
 
 <section class="card" data-path="goal" id="plan" hidden>
   <h2><span class="step"></span> Your plan</h2>
+  <p class="note" id="plan-missing" hidden>Fill in your goal and timeline above to see your plan, track it and print it.</p>
   <p class="gap" id="gap"></p>
   <div class="amounts" id="amounts"></div>
   <p class="note">A year has 52 weekly, 26 every-two-weeks or 12 monthly deposits, the first on your start date. Each deposit is rounded up to the cent; the last one is a little smaller so you land exactly on your target. Your own money set aside: no interest or inflation included.</p>
@@ -112,22 +120,33 @@
   <p class="note" id="afford-compare"></p>
 </section>
 
-<section class="card" data-path="both" id="track-card" hidden>
+<section class="card" data-path="both" data-needs-plan id="track-card" hidden>
   <h2><span class="step"></span> Track it</h2>
-  <label for="track">Track</label>
+  <p class="note">Tick each deposit when you've moved the money. Your ticks are saved <strong>on this device and in this browser only</strong>: bookmark this page (or add it to your Home Screen) to come back to your progress.</p>
+  <div id="lock" class="lock" hidden>
+    <p id="lock-msg"></p>
+    <button type="button" class="ghost" id="edit-plan">Edit my plan</button>
+    <div id="confirm" class="confirm" hidden>
+      <p id="confirm-msg"></p>
+      <button type="button" id="confirm-yes">Clear ticks and edit</button>
+      <button type="button" class="ghost" id="confirm-no">Keep tracking</button>
+    </div>
+  </div>
+  <label for="track">Plan to track</label>
   <select id="track"></select>
+  <p class="next" id="next"></p>
   <div class="bar" aria-hidden="true"><div class="fill" id="fill"></div></div>
   <p class="progress" id="progress" aria-live="polite"></p>
   <ul class="miles" id="miles"></ul>
   <ol class="ticks" id="ticks"></ol>
 </section>
 
-<section class="card" data-path="both" id="print-card" hidden>
+<section class="card" data-path="both" data-needs-plan id="print-card" hidden>
   <h2><span class="step"></span> Print or save</h2>
   <p>A one-page plan with your milestones and a calendar of every deposit to tick off.</p>
-  <button type="button" id="print">Print or save as PDF</button>
+  <button type="button" id="print">Print or save my plan as PDF</button>
   <p class="note" id="inapp" hidden>Inside Instagram, TikTok or YouTube, printing may not open. Tap ⋯ and choose "Open in browser" (Safari or Chrome), or take a screenshot of your plan.</p>
-  <p class="note"><a href="../downloads/savings-action-plan.pdf" download>Or download the Savings Action Plan</a> (3 printable pages with a dated 2027 calendar).</p>
+  <p class="note"><a href="../downloads/savings-action-plan.pdf" download>Or download the free Savings Workbook</a> (3 printable pages with a dated 2027 calendar).</p>
   <p class="note" id="storage-note" hidden>This browser isn't saving your progress (private mode?). Print your plan to keep track.</p>
 </section>
 
@@ -136,10 +155,10 @@
 <section class="card" id="sources">
   <h2>About the numbers</h2>
   <div id="bench-table"></div>
-  <p class="small"><strong>These are 2025 survey benchmarks.</strong> They show what people had in checking and savings when the Federal Reserve surveyed them in 2025, in 2025 dollars. Reaching a benchmark later doesn't guarantee the same percentile then: other people's balances, and prices, change. Source: Federal Reserve, Survey of Consumer Finances 2025, public data; our tabulation (weighted, five implicates averaged; a level is shown only where enough households lie beyond it). "Single adults, no kids" = no spouse or partner and no children in the household unit, the closest the survey gets to one person (it measures households; other financially dependent adults can't be identified). Amounts are rounded ("about"): to the nearest $100 under $10,000, otherwise to the nearest $1,000.</p>
+  <p class="small"><strong>These are 2025 survey benchmarks.</strong> They show what people had in their bank accounts (checking, savings, money market accounts and funds, cash in brokerage accounts and prepaid cards: the survey's "transaction accounts") when the Federal Reserve surveyed them in 2025, in 2025 dollars. They are not total savings or investments. Reaching a benchmark later doesn't guarantee the same percentile then: other people's balances, and prices, change. Source: Federal Reserve, Survey of Consumer Finances 2025, public data; our tabulation (<a href="../methodology/">methodology and source links</a> ; weighted, five implicates averaged; a level is shown only where enough households lie beyond it). "Single adults, no kids" = no spouse or partner and no children in the household unit, the closest the survey gets to one person (it measures households; other financially dependent adults can't be identified). Amounts are rounded ("about"): to the nearest $100 under $10,000, otherwise to the nearest $1,000.</p>
   <p class="small">Your plan is an example of steady saving, not financial advice. For education and entertainment. Spotted an error? Tell us in the comments and we'll fix it.</p>
   <button type="button" class="ghost" id="clear">Clear my data</button>
-  <p class="small">Privacy: no accounts, no cookies, no analytics. Your numbers are kept only in this browser's storage. Our host (GitHub Pages) keeps standard server logs.</p>
+  <p class="small">Privacy: no accounts, no cookies, no analytics. Your numbers are kept only in this browser's storage on this device. <a href="../privacy/">Privacy</a>.</p>
 </section>
 </main>
 <p class="switch" id="switch" hidden><button type="button" class="ghost" id="change-path">Change: start over with the other option</button></p>

@@ -35,13 +35,22 @@
 <p>How the Savings Blueprint's benchmarks are made, what they mean and what they don't.</p>
 <h2>The data</h2>
 <ul>
-<li><strong>Source:</strong> Federal Reserve Board, <em>Survey of Consumer Finances 2025</em> (SCF), public summary extract <code>scfp2025excel.zip</code> (federalreserve.gov/econres/scfindex.htm).</li>
+<li><strong>Source:</strong> Federal Reserve Board, <em>Survey of Consumer Finances 2025</em> (SCF): <a href="https://www.federalreserve.gov/econres/scfindex.htm" rel="noopener">the SCF page</a>, with the public summary extract we used: <a href="https://www.federalreserve.gov/econres/files/scfp2025excel.zip" rel="noopener">scfp2025excel.zip</a> (CSV).</li>
+<li><strong>The Fed's own report:</strong> <a href="https://www.federalreserve.gov/publications/october-2026-changes-in-us-family-finances-from-2022-to-2025.htm" rel="noopener">"Changes in U.S. Family Finances from 2022 to 2025", Federal Reserve Bulletin, October 2026</a> (Table 3 has the published median and mean of transaction accounts).</li>
 <li><strong>File checked:</strong> 2,148,297 bytes, SHA-256 <code>183d1ecb39c83bd3c5bd7d69ee28ae2f96a23c2d8311650126c3c3bdbc126fb8</code>, <code>SCFP2025.csv</code> with 21,800 rows (five rows per surveyed family).</li>
 <li><strong>Our tabulation:</strong> computed from that file in GitHub Actions runs 52065634079 and 52153698032 (the full grid); only aggregate results were kept.</li>
 <li><strong>Survey timing:</strong> most interviews took place April–December 2025 (about one in seven January–May 2026). Dollar amounts are 2025 dollars.</li>
 </ul>
 <h2>What is measured</h2>
-<p><strong>Transaction accounts (LIQ)</strong> = checking + savings + money market + call accounts + prepaid cards, as defined in the Fed's own summary-extract program (<code>LIQ=CHECKING+SAVING+MMA+CALL+PREPAID</code>). It's the balance at the interview: not total savings (no CDs, bonds, retirement or brokerage accounts), not "emergency savings", and not how much someone saves in a year.</p>
+<p>The survey's <strong>transaction accounts</strong> (the variable LIQ in the Fed's summary extract) add up five kinds of account, as defined in the Fed's own program (<code>LIQ=CHECKING+SAVING+MMA+CALL+PREPAID</code>):</p>
+<ul>
+<li>checking accounts;</li>
+<li>savings accounts;</li>
+<li>money market deposit accounts and money market mutual funds;</li>
+<li>call accounts at brokerages (cash held in a brokerage account);</li>
+<li>prepaid debit cards.</li>
+</ul>
+<p>It's the balance at the interview. It is <strong>not</strong> total savings (no CDs, savings bonds, retirement, stocks or brokerage investments), not "emergency savings", and not how much someone saves in a year. On this site we call it your <strong>bank balance</strong>: checking, savings, money market and similar accounts.</p>
 <h2>Who is compared</h2>
 <p>The SCF measures <strong>households (the Fed calls them families)</strong>, not individuals: the economically dominant single person or couple, plus the people who depend on them financially. It has no individual-level account balances. We offer three groups:</p>
 <div class="scroll"><table>
@@ -76,7 +85,7 @@
 <li>Each deposit is the amount needed divided by the number of deposits, rounded up to the cent; the last deposit is a little smaller so you land exactly on the target. Your own money set aside: no interest, no inflation.</li>
 <li>Examples: $0 → $3,400 in one year is $65.39 a week (52 deposits); $10,000 → $17,000 in three years is $194.45 a month (36 deposits).</li>
 </ul>
-<h2>Transparency</h2>
+<h2 id="transparency">Transparency</h2>
 <p>Every number in our tools comes from calculation code covered by automated tests (including those examples), and the page runs that same code in your browser. Spotted an error? Tell us in the comments of any video; we correct publicly. Educational content, not financial advice.</p>
 <p class="note">Last verified: December 27, 2026.</p>
 </main>
