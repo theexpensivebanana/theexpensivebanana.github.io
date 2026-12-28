@@ -1829,7 +1829,7 @@
     const grid = gridFor(state.pop, state.band).filter((g) => g.publishable);
     const below = grid.filter((g) => g.amount * 100 <= balanceCents).pop();
     const pop2 = pops.find((p) => p.id === state.pop);
-    $("standing").textContent = balanceCents > 0 && below ? `Compared with the 2025 survey, your balance is at or above the ${Math.round(below.p * 100)}th-percentile benchmark for ${pop2.label.toLowerCase()} (about ${money(below.amount * 100)}). That's a 2025 snapshot, not your ranking today or in the future.` : "";
+    $("standing").textContent = balanceCents > 0 && below ? `Compared with the 2025 survey, your balance is at or above the ${Math.round(below.p * 100)}th-percentile benchmark for ${pop2.label.toLowerCase()}, ${BANDS.find((b) => b.id === state.band).label.toLowerCase()} (about ${money(below.amount * 100)}). That's a 2025 snapshot, not your ranking today or in the future.` : "";
   }
   function renderTable() {
     const wrap = $("bench-table");
@@ -1880,6 +1880,7 @@
   var currentSig = "";
   var finish = (hasPlan, locked = false) => {
     layout(hasPlan, locked);
+    markShortcuts();
     save();
   };
   function update() {
@@ -2041,6 +2042,47 @@
       update();
     });
   }
+  function presetFrom(q) {
+    if (!q.has("pop") && !q.has("age") && !q.has("level")) return null;
+    const pop2 = q.get("pop") ?? state.pop, band = q.get("age") ?? state.band;
+    if (!pops.some((p) => p.id === pop2) || !BANDS.some((b) => b.id === band)) return null;
+    const grid = gridFor(pop2, band).filter((g) => g.publishable);
+    const want = q.get("level") ?? state.level;
+    const level = grid.some((g) => String(g.p) === want) ? want : !q.has("level") && grid.some((g) => g.p === 0.5) ? "0.5" : null;
+    if (level === null) return null;
+    if (!$("lock").hidden) return "kept";
+    state.path = "goal";
+    state.mode = "bench";
+    state.pop = pop2;
+    state.band = band;
+    state.level = level;
+    return "applied";
+  }
+  function showPreset(result) {
+    const note = $("preset-note");
+    if (result === "applied") {
+      update();
+      const pop2 = pops.find((p) => p.id === state.pop).label;
+      const band = BANDS.find((b) => b.id === state.band).label.toLowerCase();
+      note.textContent = `Set: ${pop2}, ${band}, ${shortLabel(Number(state.level)).toLowerCase()}. Change anything below: your balance, household, age, level or timeline.`;
+    } else {
+      note.textContent = 'You have a plan in progress with ticked deposits, so we kept it. To try another benchmark, use "Edit my plan" in Track it.';
+    }
+    note.hidden = false;
+    $("target-card").scrollIntoView({ block: "start" });
+  }
+  function markShortcuts() {
+    document.querySelectorAll("a[data-pop], a[data-age]").forEach((a) => {
+      const on = state.mode === "bench" && state.path !== null && (a.dataset.pop ? a.dataset.pop === state.pop : a.dataset.age === state.band);
+      if (on) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+    const how = document.getElementById("how");
+    if (how) how.hidden = state.path !== null;
+    document.querySelectorAll('a[href="#how"]').forEach((a) => {
+      a.hidden = state.path !== null;
+    });
+  }
   function init() {
     bindMoney("balance", "balance");
     bindMoney("target", "target");
@@ -2146,6 +2188,25 @@
       update();
     });
     update();
+    let q = null;
+    try {
+      q = new URLSearchParams(location.search);
+    } catch {
+    }
+    if (q && (q.has("pop") || q.has("age") || q.has("level"))) {
+      try {
+        history.replaceState(null, "", location.pathname + location.hash);
+      } catch {
+      }
+      const r = presetFrom(q);
+      if (r) showPreset(r);
+    }
+    document.querySelectorAll("a.shortcut").forEach((a) => a.addEventListener("click", (e) => {
+      const r = presetFrom(new URLSearchParams((a.getAttribute("href") ?? "").replace(/^[^?]*\?/, "")));
+      if (!r) return;
+      e.preventDefault();
+      showPreset(r);
+    }));
   }
   init();
 })();

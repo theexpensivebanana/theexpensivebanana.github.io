@@ -116,8 +116,7 @@ input[type=number]{width:100%;min-height:48px;border:2px solid var(--ink);border
 .switch{text-align:center;margin:0 0 16px}
 [hidden]{display:none!important}
 
-.top-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;max-width:720px;margin:0 auto}
-.top-img img{display:block;height:150px;width:auto;margin-bottom:-20px}
+.top-in{max-width:720px;margin:0 auto}
 .top{overflow:hidden}
 .workbook-bar{max-width:720px;margin:12px auto 0;padding:10px 14px;border:2px dashed var(--ink);border-radius:12px;background:#fff;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-weight:700}
 .workbook-bar a{color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
@@ -129,3 +128,75 @@ input[type=number]{width:100%;min-height:48px;border:2px solid var(--ink);border
 .next{font-weight:700;margin:10px 0 0}
 fieldset[disabled],.locked{opacity:.6}
 @media print{.workbook-bar,.top-img{display:none}}
+
+.save-help{border:2px solid var(--line);border-radius:12px;padding:0 12px;margin:10px 0}
+.save-help summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.save-help p{margin:0 0 10px;font-size:15px}
+.workbook-bar .small a{min-height:0;display:inline}
+
+/* v3.1 intro, "Make it yours", presets and "How it works" (static; figures computed at build time) */
+.kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--banana);border-radius:999px;padding:4px 12px;margin:0 0 12px}
+.top h1{font-size:clamp(34px,6.4vw,56px);text-transform:none;letter-spacing:-.01em}
+.top .lede{font:900 clamp(20px,3vw,26px)/1.2 'Montserrat','Arial Black',sans-serif;margin:0 0 10px}
+.top .promise{font:400 17px/1.5 'Inter',system-ui,sans-serif;margin:0 0 14px;max-width:620px}
+.top-cta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;border:3px solid var(--ink);background:var(--ink);color:var(--banana);font-weight:700;text-decoration:none}
+.go.ghost{background:#fff;color:var(--ink)}
+.trust{font-weight:700;color:var(--ink);margin:0}
+.preset-note{background:#FFF6D6;border:2px solid var(--ink);border-radius:10px;padding:8px 12px;margin:0 0 10px;font-weight:700;font-size:15px}
+.info .intro{margin:0 0 12px}
+.info h3{font:900 15px/1.2 'Montserrat','Arial Black',sans-serif;text-transform:uppercase;letter-spacing:.03em;margin:0 0 6px}
+.info .sub-h{margin:18px 0 8px;font-size:17px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:15px;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px;text-decoration:none;cursor:pointer}
+.chip:hover{background:#FFF6D6}
+.chip[aria-current=true]{background:var(--banana)}
+.chip[aria-current=true]::before{content:'✓';margin-right:6px}
+.also{margin:12px 0 0;font-size:15px;color:var(--muted)}
+.cmps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cmp{border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+.cmp h4{margin:0 0 6px;font-size:14px;color:var(--muted)}
+.cmp ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.cmp li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;font-size:14px;align-items:center}
+.cmp li progress{grid-column:1/-1;grid-row:2;width:100%;height:8px;appearance:none;-webkit-appearance:none;border:0;border-radius:999px;background:#EFEADF;overflow:hidden}
+.cmp li progress::-webkit-progress-bar{background:#EFEADF}
+.cmp li progress::-webkit-progress-value{background:var(--gold)}
+.cmp li progress::-moz-progress-bar{background:var(--gold)}
+.cmp li b{white-space:nowrap}
+.presets{list-style:none;padding:0;margin:0 0 8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.presets a{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);text-decoration:none;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
+.presets a b{font:900 17px/1.2 'Montserrat','Arial Black',sans-serif}
+.presets a:hover{background:#FFF6D6}
+.how{list-style:none;counter-reset:how;padding:0;margin:0 0 8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.how > li{counter-increment:how;border:2px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column}
+.how > li h3::before{content:counter(how);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--banana);font-size:14px;margin-right:8px}
+.how > li > p{margin:0 0 10px;font-size:15px;color:var(--muted)}
+.mini{margin-top:auto;border:2px solid var(--ink);border-radius:10px;background:#fff;padding:8px 10px;font-size:13px;display:grid;gap:6px}
+.mini small{color:var(--muted);font-size:12px}
+.mini-amts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.mini-amts span{border:2px solid var(--ink);border-radius:8px;background:#FFF6D6;text-align:center;font-size:11px;font-weight:700;padding:3px 2px}
+.mini-amts b{display:block;font:900 14px/1.2 'Montserrat','Arial Black',sans-serif;white-space:nowrap}
+.mini progress{width:100%;height:10px;appearance:none;-webkit-appearance:none;border:2px solid var(--ink);border-radius:999px;background:#EFEADF;overflow:hidden}
+.mini progress::-webkit-progress-bar{background:#EFEADF}
+.mini progress::-webkit-progress-value{background:var(--gold)}
+.mini progress::-moz-progress-bar{background:var(--gold)}
+.mini-next{font-size:13px}
+@media (max-width:560px){.opts,.cmps,.how{grid-template-columns:minmax(0,1fr)}.presets{grid-template-columns:minmax(0,1fr)}.top-cta .go{flex:1 1 auto}}
+.print-h{display:none}
+@media print{.info,.top-cta,.kicker,.top h1,.top .promise{display:none}.print-h{display:block;font:900 28px/1.1 'Montserrat','Arial Black',sans-serif;text-transform:uppercase;margin:0}}
+
+/* v3.2: "See all levels" disclosure (native details; custom marker so it shows in every browser) */
+details.more{margin:0 0 10px;border:2px solid var(--line);border-radius:12px;padding:0 12px}
+details.more summary,.save-help summary{list-style:none;min-height:48px;display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}
+details.more summary::-webkit-details-marker,.save-help summary::-webkit-details-marker{display:none}
+details.more summary::before,.save-help summary::before{content:'+';display:inline-grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%;background:var(--ink);color:var(--banana);font-size:16px;line-height:1}
+details.more[open] summary::before,.save-help[open] summary::before{content:'−'}
+details.more[open]{padding-bottom:10px}
+/* v3.2 tighter cards on phones */
+@media (max-width:560px){.card{padding:14px;margin-bottom:12px}.top{padding:18px 16px 16px}.how{gap:12px}.how > li{padding:0;border:0}.how > li > p{margin-bottom:6px}.cmp{padding:8px 10px}.info .intro{margin-bottom:8px}}
+/* v3.2 iOS Safari: date inputs keep their height and alignment; no tap-highlight flash on custom buttons */
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;line-height:44px;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+input[type=date]::-webkit-calendar-picker-indicator{opacity:.8}
+a,button,summary{-webkit-tap-highlight-color:rgba(36,36,47,.12)}

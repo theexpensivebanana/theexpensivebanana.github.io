@@ -29,19 +29,20 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="site-head"><a class="brand" href="../"><img src="../assets/logo-on-charcoal.svg" alt="The Expensive Banana" width="200" height="44"></a>
-<nav aria-label="Site"><a href="../">Home</a><a href="../blueprint/" aria-current="page">Savings Blueprint</a><a href="../methodology/">Methodology</a><a href="../privacy/">Privacy</a></nav></header>
+<header class="site-head"><a class="brand" href="../"><img src="../assets/logo-on-charcoal.svg" alt="The Expensive Banana" width="340" height="64"></a>
+<nav aria-label="Site"><a href="../">Home</a><a href="../blueprint/" aria-current="page"><span class="wide">Savings&nbsp;</span>Blueprint</a><a href="../workbook/">Workbook</a><a href="../methodology/">Methodology</a></nav></header>
 <header class="top">
   <div class="top-in">
-    <div>
-      <h1>Savings Blueprint</h1>
-      <p class="lede">Pick a target. See what it takes. Tick off every deposit.</p>
-      <p class="small">Free. No sign-up. Everything you type stays on this device.</p>
-    </div>
-    <picture class="top-img"><source srcset="../assets/img/banana-thumbs-up.webp" type="image/webp"><img src="../assets/img/banana-thumbs-up.png" width="306" height="880" alt="Banana giving a thumbs-up"></picture>
+    <p class="print-h">Savings Blueprint</p>
+    <p class="kicker">Savings Blueprint · free planner</p>
+    <h1>Where do your savings stand?</h1>
+    <p class="lede">And what would it take to move up?</p>
+    <p class="promise">Compare what's in your bank accounts with real 2025 Federal Reserve benchmarks for people like you, then get a weekly, every-two-weeks or monthly plan you can tick off all year.</p>
+    <div class="top-cta"><a class="go" href="#choose">Start planning ↓</a><a class="go ghost" href="#how">How it works</a></div>
+    <p class="small trust">Free · No sign-up · Your numbers stay on this device</p>
   </div>
 </header>
-<aside class="workbook-bar"><span>Prefer paper?</span> <a href="../downloads/savings-action-plan.pdf" download>Get the free Savings Workbook</a> <span class="small">3-page PDF with a dated 2027 calendar</span></aside>
+<aside class="workbook-bar"><span>Prefer paper?</span> <a href="../downloads/savings-action-plan.pdf" download>Download the free Savings Workbook</a> <span class="small">3-page PDF with a dated 2027 calendar · <a href="../workbook/">preview the pages</a></span></aside>
 <main>
 <section class="card choose" id="choose">
   <h2>What do you want to do?</h2>
@@ -73,6 +74,7 @@
 
 <section class="card" data-path="both" id="target-card" hidden>
   <h2><span class="step"></span> <span id="target-title">Your goal</span></h2>
+  <p class="preset-note" id="preset-note" role="status" hidden></p>
   <div class="seg" role="radiogroup" aria-label="Target type">
     <button type="button" role="radio" id="mode-bench" aria-checked="true">A benchmark</button>
     <button type="button" role="radio" id="mode-custom" aria-checked="false">My own amount</button>
@@ -85,6 +87,7 @@
     <label for="level">Level</label>
     <select id="level"></select>
     <p class="note" id="bench-def"></p>
+    <p class="note"><a href="#yours">Compare households and ages ↓</a></p>
   </div>
   <div id="custom" hidden>
     <label for="target">Target bank balance</label>
@@ -122,7 +125,13 @@
 
 <section class="card" data-path="both" data-needs-plan id="track-card" hidden>
   <h2><span class="step"></span> Track it</h2>
-  <p class="note">Tick each deposit when you've moved the money. Your ticks are saved <strong>on this device and in this browser only</strong>: bookmark this page (or add it to your Home Screen) to come back to your progress.</p>
+  <p class="note">Tick each deposit when you've moved the money. Your plan and ticks are saved <strong>on this device, in this browser only</strong>. Come back here to see your progress and your next deposit.</p>
+  <details class="save-help">
+    <summary>Keep this page one tap away</summary>
+    <p><strong>iPhone (Safari):</strong> tap the Share button, then <em>Add to Home Screen</em> (or <em>Add Bookmark</em>).</p>
+    <p><strong>Android (Chrome):</strong> tap ⋮, then <em>Add to Home screen</em> (or the star to bookmark).</p>
+    <p><strong>Inside Instagram, TikTok or YouTube:</strong> tap ⋯ and <em>Open in browser</em> first; progress saved inside those apps may not be there next time.</p>
+  </details>
   <div id="lock" class="lock" hidden>
     <p id="lock-msg"></p>
     <button type="button" class="ghost" id="edit-plan">Edit my plan</button>
@@ -150,11 +159,45 @@
   <p class="note" id="storage-note" hidden>This browser isn't saving your progress (private mode?). Print your plan to keep track.</p>
 </section>
 
+<section class="card info" id="yours">
+  <h2>Make it yours</h2>
+  <p class="intro">"Where do I stand?" depends on who you compare yourself with. Tap to set it in the planner:</p>
+  <div class="opts">
+    <div><h3>Household</h3><ul class="chips"><li><a class="chip shortcut" data-pop="onePerson" href="?pop=onePerson">Single adults, no kids</a></li><li><a class="chip shortcut" data-pop="unpartnered" href="?pop=unpartnered">All single adults</a></li><li><a class="chip shortcut" data-pop="allFamilies" href="?pop=allFamilies">All U.S. families</a></li></ul></div>
+    <div><h3>Age group</h3><ul class="chips"><li><a class="chip shortcut" data-age="all" href="?age=all">All ages</a></li><li><a class="chip shortcut" data-age="under35" href="?age=under35">Under 35</a></li><li><a class="chip shortcut" data-age="35to44" href="?age=35to44">35–44</a></li><li><a class="chip shortcut" data-age="45to54" href="?age=45to54">45–54</a></li><li><a class="chip shortcut" data-age="55to64" href="?age=55to64">55–64</a></li><li><a class="chip shortcut" data-age="65plus" href="?age=65plus">65 and older</a></li></ul></div>
+  </div>
+  <p class="also">Then choose a benchmark level or your own amount, a timeline from 1 month to 5 years, and weekly, every-2-weeks or monthly deposits to tick off all year. Benchmark levels: every 5th percentile from the 10th to the 95th, plus the 99th (top 1%), where enough households were surveyed.</p>
+  <h3 class="sub-h">Same question, different answers</h3>
+  <div class="cmps">
+    <div class="cmp"><h4>The middle (50th percentile), all ages</h4><ul><li><span>Single adults, no kids · all ages</span><progress value="3400" max="7900" aria-hidden="true"></progress><b>about $3,400</b></li><li><span>All single adults · all ages</span><progress value="2900" max="7900" aria-hidden="true"></progress><b>about $2,900</b></li><li><span>All U.S. families · all ages</span><progress value="7900" max="7900" aria-hidden="true"></progress><b>about $7,900</b></li></ul></div>
+    <div class="cmp"><h4>The middle (50th percentile), all U.S. families</h4><ul><li><span>Under 35 · all U.S. families</span><progress value="4700" max="11000" aria-hidden="true"></progress><b>about $4,700</b></li><li><span>35–44 · all U.S. families</span><progress value="6200" max="11000" aria-hidden="true"></progress><b>about $6,200</b></li><li><span>45–54 · all U.S. families</span><progress value="9100" max="11000" aria-hidden="true"></progress><b>about $9,100</b></li><li><span>55–64 · all U.S. families</span><progress value="9200" max="11000" aria-hidden="true"></progress><b>about $9,200</b></li><li><span>65 and older · all U.S. families</span><progress value="11000" max="11000" aria-hidden="true"></progress><b>about $11,000</b></li></ul></div>
+  </div>
+  <p class="small">Bank accounts (checking, savings, money market and similar) in the Federal Reserve's 2025 survey, rounded. Historical benchmarks, not predictions, rankings or targets. <a href="../methodology/">Methodology</a></p>
+  <h3 class="sub-h">Try one</h3>
+  <ul class="presets"><li><a class="shortcut" href="?pop=onePerson&amp;age=under35&amp;level=0.5">Single, no kids · under 35 · the middle <b>about $3,500</b></a></li><li><a class="shortcut" href="?pop=onePerson&amp;age=under35&amp;level=0.75">Single, no kids · under 35 · top 25% <b>about $12,000</b></a></li><li><a class="shortcut" href="?pop=allFamilies&amp;age=all&amp;level=0.5">All U.S. families · the middle <b>about $7,900</b></a></li><li><a class="shortcut" href="?pop=onePerson&amp;age=all&amp;level=0.9">Single, no kids · all ages · top 10% <b>about $65,000</b></a></li></ul>
+  <p class="small">Shortcuts set only the comparison group and level, never an amount, and never change a plan you're already tracking.</p>
+</section>
+<section class="card info" id="how">
+  <h2>How it works</h2>
+  <ol class="how">
+    <li><h3>Start where you are</h3><p>A goal and a timeline, or what you can afford, plus what's in your bank accounts today.</p></li>
+    <li><h3>See your number</h3><p>What each deposit needs to be.</p>
+      <div class="mini" aria-hidden="true"><small>Target: about $3,400 · the middle, single, no kids, all ages</small><div class="mini-amts"><span><b>$65.39</b>a week</span><span><b>$130.77</b>every 2 weeks</span><span><b>$283.34</b>a month</span></div></div></li>
+    <li><h3>Tick off every deposit</h3><p>Progress, milestones and your next deposit, saved on this device.</p>
+      <div class="mini" aria-hidden="true"><b class="mini-next">Next deposit: Jan 29, 2027 · save $65.39</b><progress value="26156" max="340000"></progress><small>Saved so far: $261.56 of $3,400 (the middle, single, no kids, all ages)</small></div></li>
+    <li><h3>Print it or keep it on your phone</h3><p>A one-page plan, or add this page to your Home Screen. Prefer paper? The <a href="../workbook/">free Workbook</a>.</p></li>
+  </ol>
+  <p class="small">Example: $0 to the middle for single, no kids, all ages (about $3,400), in 1 year from Jan 1, 2027: 52 weekly deposits, done Dec 24, 2027. Calculated by the planner's own engine.</p>
+</section>
+
 <section class="print-only" id="print-area" aria-hidden="true"></section>
 
 <section class="card" id="sources">
   <h2>About the numbers</h2>
-  <div id="bench-table"></div>
+  <details class="more" id="levels-more">
+    <summary>See all levels for the group you picked</summary>
+    <div id="bench-table"></div>
+  </details>
   <p class="small"><strong>These are 2025 survey benchmarks.</strong> They show what people had in their bank accounts (checking, savings, money market accounts and funds, cash in brokerage accounts and prepaid cards: the survey's "transaction accounts") when the Federal Reserve surveyed them in 2025, in 2025 dollars. They are not total savings or investments. Reaching a benchmark later doesn't guarantee the same percentile then: other people's balances, and prices, change. Source: Federal Reserve, Survey of Consumer Finances 2025, public data; our tabulation (<a href="../methodology/">methodology and source links</a> ; weighted, five implicates averaged; a level is shown only where enough households lie beyond it). "Single adults, no kids" = no spouse or partner and no children in the household unit, the closest the survey gets to one person (it measures households; other financially dependent adults can't be identified). Amounts are rounded ("about"): to the nearest $100 under $10,000, otherwise to the nearest $1,000.</p>
   <p class="small">Your plan is an example of steady saving, not financial advice. For education and entertainment. Spotted an error? Tell us in the comments and we'll fix it.</p>
   <button type="button" class="ghost" id="clear">Clear my data</button>
@@ -163,8 +206,10 @@
 </main>
 <p class="switch" id="switch" hidden><button type="button" class="ghost" id="change-path">Change: start over with the other option</button></p>
 <footer class="site-foot"><div class="in">
+<p class="foot-brand"><img src="../assets/logo-on-charcoal.svg" alt="The Expensive Banana" width="254" height="48"></p>
+<p>Your numbers stay on your device: no accounts, no email, no cookies, no analytics, no ads.</p>
 <p><strong>Educational, not financial advice.</strong> Our videos and tools are for education and entertainment. They don't know your full situation; consider professional advice for decisions about your money. Benchmarks are 2025 survey figures, not predictions.</p>
-<nav aria-label="Footer"><a href="../">Home</a><a href="../blueprint/">Savings Blueprint</a><a href="../methodology/">Methodology</a><a href="../privacy/">Privacy</a><a href="https://www.youtube.com/@theexpensivebanana" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@theexpensivebanana" rel="noopener">TikTok</a><a href="https://www.instagram.com/theexpensivebanana/" rel="noopener">Instagram</a></nav>
+<nav aria-label="Footer"><a href="../">Home</a><a href="../blueprint/">Savings Blueprint</a><a href="../workbook/">Workbook</a><a href="../methodology/">Methodology</a><a href="../privacy/">Privacy</a><a href="https://www.youtube.com/@theexpensivebanana" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@theexpensivebanana" rel="noopener">TikTok</a><a href="https://www.instagram.com/theexpensivebanana/" rel="noopener">Instagram</a></nav>
 <p>© 2026 The Expensive Banana · @theexpensivebanana · theexpensivebanana.com</p>
 </div></footer>
 <script src="app.js" defer></script>
