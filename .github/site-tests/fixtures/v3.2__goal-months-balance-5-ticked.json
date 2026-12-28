@@ -1,0 +1,40 @@
+{
+ "version": "v3.2",
+ "commit": "db9bc8c6",
+ "scenario": "goal-months-balance-5-ticked",
+ "capturedAt": "2026-12-28T06:51:43.444Z",
+ "storage": {
+  "teb-blueprint-v2": "{\"path\":\"goal\",\"balance\":\"1,250.50\",\"mode\":\"bench\",\"pop\":\"onePerson\",\"band\":\"all\",\"level\":\"0.5\",\"target\":\"\",\"start\":\"2027-01-01\",\"len\":\"18\",\"unit\":\"months\",\"afford\":\"\",\"affordRhythm\":\"weekly\",\"track\":\"weekly\",\"ticks\":{\"[\\\"goal\\\",\\\"weekly\\\",125050,340000,\\\"2027-01-01\\\",78,2756]\":[\"2027-01-01\",\"2027-01-15\",\"2027-01-29\",\"2027-02-12\",\"2027-02-26\"]}}"
+ },
+ "expect": {
+  "path": "goal",
+  "balance": "1,250.50",
+  "targetLine": "Target: $3,400 · the middle (50th percentile) for single adults, no kids, all ages (2025 survey)",
+  "amounts": [
+   "$27.56a week78 deposits · done Jun 23, 2028",
+   "$55.12every 2 weeks39 deposits · done Jun 16, 2028",
+   "$119.42a month18 deposits · done Jun 1, 2028"
+  ],
+  "next": "Next deposit: Jan 8, 2027 · save $27.56",
+  "progress": "Saved so far: $137.80 of $2,149.50 (6%). Balance if all ticked deposits are in: $1,388.30.",
+  "rows": 78,
+  "ticked": 5,
+  "tickedDates": [
+   "Jan 1, 2027 · save $27.56→ $1,278.06",
+   "Jan 15, 2027 · save $27.56→ $1,333.18",
+   "Jan 29, 2027 · save $27.56→ $1,388.30",
+   "Feb 12, 2027 · save $27.56→ $1,443.42",
+   "Feb 26, 2027 · save $27.56→ $1,498.54"
+  ],
+  "locked": true,
+  "lockMsg": "Tracking in progress: 5 deposits ticked. Your plan is locked so your progress stays accurate.",
+  "track": "weekly",
+  "affordOut": "",
+  "miles": [
+   "25% · $1,787.88On plan: May 14, 2027",
+   "50% · $2,325.25On plan: Sep 24, 2027",
+   "75% · $2,862.63On plan: Feb 11, 2028",
+   "100% · $3,400On plan: Jun 23, 2028"
+  ]
+ }
+}

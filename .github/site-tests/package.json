@@ -1,0 +1,9 @@
+{
+  "name": "teb-site-tests",
+  "private": true,
+  "type": "module",
+  "description": "Saved-progress deploy gate and smoke test for theexpensivebanana.com (see docs/website-standards.md in the studio repo).",
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}

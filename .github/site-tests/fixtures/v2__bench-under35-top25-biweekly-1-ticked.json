@@ -1,0 +1,36 @@
+{
+ "version": "v2",
+ "commit": "848504c5",
+ "scenario": "bench-under35-top25-biweekly-1-ticked",
+ "capturedAt": "2026-12-28T06:51:06.147Z",
+ "storage": {
+  "teb-blueprint-v2": "{\"path\":\"goal\",\"balance\":\"\",\"mode\":\"bench\",\"pop\":\"onePerson\",\"band\":\"under35\",\"level\":\"0.75\",\"target\":\"\",\"start\":\"2027-01-01\",\"len\":\"1\",\"unit\":\"years\",\"afford\":\"\",\"affordRhythm\":\"weekly\",\"track\":\"biweekly\",\"ticks\":{\"[\\\"goal\\\",\\\"biweekly\\\",0,1200000,\\\"2027-01-01\\\",26,46154]\":[\"2027-01-01\"]}}"
+ },
+ "expect": {
+  "path": "goal",
+  "balance": "",
+  "targetLine": "Target: $12,000 · top 25% (75th percentile) for single adults, no kids, under 35 (2025 survey)",
+  "amounts": [
+   "$230.77a week52 deposits · done Dec 24, 2027",
+   "$461.54every 2 weeks26 deposits · done Dec 17, 2027",
+   "$1,000.00a month12 deposits · done Dec 1, 2027"
+  ],
+  "next": "Next deposit: Jan 15, 2027 · save $461.54",
+  "progress": "Saved so far: $461.54 of $12,000 (3%). Balance if all ticked deposits are in: $461.54.",
+  "rows": 26,
+  "ticked": 1,
+  "tickedDates": [
+   "Jan 1, 2027 · save $461.54→ $461.54"
+  ],
+  "locked": true,
+  "lockMsg": "Tracking in progress: 1 deposit ticked. Your plan is locked so your progress stays accurate.",
+  "track": "biweekly",
+  "affordOut": "",
+  "miles": [
+   "25% · $3,000On plan: Mar 26, 2027",
+   "50% · $6,000On plan: Jun 18, 2027",
+   "75% · $9,000On plan: Sep 24, 2027",
+   "100% · $12,000On plan: Dec 17, 2027"
+  ]
+ }
+}

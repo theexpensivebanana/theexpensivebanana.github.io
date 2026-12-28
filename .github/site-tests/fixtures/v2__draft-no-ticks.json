@@ -1,0 +1,34 @@
+{
+ "version": "v2",
+ "commit": "848504c5",
+ "scenario": "draft-no-ticks",
+ "capturedAt": "2026-12-28T06:51:08.024Z",
+ "storage": {
+  "teb-blueprint-v2": "{\"path\":\"goal\",\"balance\":\"500\",\"mode\":\"bench\",\"pop\":\"onePerson\",\"band\":\"all\",\"level\":\"0.5\",\"target\":\"\",\"start\":\"2027-01-01\",\"len\":\"1\",\"unit\":\"years\",\"afford\":\"\",\"affordRhythm\":\"weekly\",\"track\":\"weekly\",\"ticks\":{}}"
+ },
+ "expect": {
+  "path": "goal",
+  "balance": "500",
+  "targetLine": "Target: $3,400 · the middle (50th percentile) for single adults, no kids, all ages (2025 survey)",
+  "amounts": [
+   "$55.77a week52 deposits · done Dec 24, 2027",
+   "$111.54every 2 weeks26 deposits · done Dec 17, 2027",
+   "$241.67a month12 deposits · done Dec 1, 2027"
+  ],
+  "next": "Next deposit: Jan 1, 2027 · save $55.77",
+  "progress": "Saved so far: $0.00 of $2,900 (0%). Balance if all ticked deposits are in: $500.",
+  "rows": 52,
+  "ticked": 0,
+  "tickedDates": [],
+  "locked": false,
+  "lockMsg": "",
+  "track": "weekly",
+  "affordOut": "",
+  "miles": [
+   "25% · $1,225On plan: Mar 26, 2027",
+   "50% · $1,950On plan: Jun 25, 2027",
+   "75% · $2,675On plan: Sep 24, 2027",
+   "100% · $3,400On plan: Dec 24, 2027"
+  ]
+ }
+}

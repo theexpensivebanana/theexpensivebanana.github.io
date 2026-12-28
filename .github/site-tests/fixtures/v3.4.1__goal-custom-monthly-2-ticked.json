@@ -1,0 +1,38 @@
+{
+ "version": "v3.4.1",
+ "commit": "04df1be5",
+ "scenario": "goal-custom-monthly-2-ticked",
+ "capturedAt": "2026-12-28T17:09:34.127Z",
+ "storage": {
+  "teb-blueprint-v2": "{\"path\":\"goal\",\"balance\":\"10000\",\"mode\":\"custom\",\"pop\":\"onePerson\",\"band\":\"all\",\"level\":\"0.5\",\"target\":\"17,000\",\"start\":\"2027-01-01\",\"len\":\"3\",\"unit\":\"years\",\"afford\":\"\",\"affordRhythm\":\"weekly\",\"track\":\"monthly\",\"ticks\":{\"[\\\"goal\\\",\\\"monthly\\\",1000000,1700000,\\\"2027-01-01\\\",36,19445]\":[\"2027-01-01\",\"2027-02-01\"]},\"plans\":{\"pmy7j8bqz1g63br7157gdxd\":{\"id\":\"pmy7j8bqz1g63br7157gdxd\",\"status\":\"active\",\"createdAt\":\"2026-12-28T17:09:33.947Z\",\"frozenAt\":\"2026-12-28T17:09:33.948Z\",\"engine\":\"planner-2026-12-27\",\"dataRun\":\"52153698032\",\"legacySig\":\"[\\\"goal\\\",\\\"monthly\\\",1000000,1700000,\\\"2027-01-01\\\",36,19445]\",\"inputs\":{\"path\":\"goal\",\"balance\":\"10000\",\"mode\":\"custom\",\"pop\":\"onePerson\",\"band\":\"all\",\"level\":\"0.5\",\"target\":\"17,000\",\"start\":\"2027-01-01\",\"len\":\"3\",\"unit\":\"years\",\"afford\":\"\",\"affordRhythm\":\"weekly\",\"track\":\"monthly\"},\"view\":{\"gapText\":\"New savings needed: $7,000 (from $10,000 to $17,000) in 3 years.\",\"amounts\":[{\"per\":\"$44.88\",\"label\":\"a week\",\"small\":\"156 deposits · done Dec 21, 2029\"},{\"per\":\"$89.75\",\"label\":\"every 2 weeks\",\"small\":\"78 deposits · done Dec 14, 2029\"},{\"per\":\"$194.45\",\"label\":\"a month\",\"small\":\"36 deposits · done Dec 1, 2029\"}],\"affordOut\":\"\",\"affordCompare\":\"\",\"trackOptions\":[{\"id\":\"weekly\",\"label\":\"$44.88 a week (3 years)\"},{\"id\":\"biweekly\",\"label\":\"$89.75 every 2 weeks (3 years)\"},{\"id\":\"monthly\",\"label\":\"$194.45 a month (3 years)\"}],\"targetLine\":\"Target: $17,000\"},\"trackId\":\"monthly\",\"trackLabel\":\"$194.45 a month (3 years)\",\"rhythm\":\"monthly\",\"balanceCents\":1000000,\"targetCents\":1700000,\"gapCents\":700000,\"start\":\"2027-01-01\",\"rows\":[[\"2027-01-01\",19445],[\"2027-02-01\",19445],[\"2027-03-01\",19445],[\"2027-04-01\",19445],[\"2027-05-01\",19445],[\"2027-06-01\",19445],[\"2027-07-01\",19445],[\"2027-08-01\",19445],[\"2027-09-01\",19445],[\"2027-10-01\",19445],[\"2027-11-01\",19445],[\"2027-12-01\",19445],[\"2028-01-01\",19445],[\"2028-02-01\",19445],[\"2028-03-01\",19445],[\"2028-04-01\",19445],[\"2028-05-01\",19445],[\"2028-06-01\",19445],[\"2028-07-01\",19445],[\"2028-08-01\",19445],[\"2028-09-01\",19445],[\"2028-10-01\",19445],[\"2028-11-01\",19445],[\"2028-12-01\",19445],[\"2029-01-01\",19445],[\"2029-02-01\",19445],[\"2029-03-01\",19445],[\"2029-04-01\",19445],[\"2029-05-01\",19445],[\"2029-06-01\",19445],[\"2029-07-01\",19445],[\"2029-08-01\",19445],[\"2029-09-01\",19445],[\"2029-10-01\",19445],[\"2029-11-01\",19445],[\"2029-12-01\",19425]],\"miles\":[[0.25,175000,\"2027-09-01\"],[0.5,350000,\"2028-06-01\"],[0.75,525000,\"2029-03-01\"],[1,700000,\"2029-12-01\"]],\"ticks\":[\"2027-01-01\",\"2027-02-01\"],\"checksum\":\"2e1cef5c\"}},\"activePlanId\":\"pmy7j8bqz1g63br7157gdxd\",\"schemaVersion\":3,\"appVersion\":\"v3.4\",\"legacyMirror\":{\"planId\":\"pmy7j8bqz1g63br7157gdxd\",\"sig\":\"[\\\"goal\\\",\\\"monthly\\\",1000000,1700000,\\\"2027-01-01\\\",36,19445]\",\"ticks\":[\"2027-01-01\",\"2027-02-01\"]},\"backupInfo\":{\"sinceLast\":2}}"
+ },
+ "expect": {
+  "path": "goal",
+  "balance": "10000",
+  "targetLine": "Target: $17,000",
+  "amounts": [
+   "$44.88a week156 deposits · done Dec 21, 2029",
+   "$89.75every 2 weeks78 deposits · done Dec 14, 2029",
+   "$194.45a month36 deposits · done Dec 1, 2029"
+  ],
+  "next": "Next deposit: Mar 1, 2027 · save $194.45",
+  "progress": "Saved so far: $388.90 of $7,000 (5%). Balance if all ticked deposits are in: $10,388.90.",
+  "rows": 36,
+  "ticked": 2,
+  "tickedDates": [
+   "Jan 1, 2027 · save $194.45→ $10,194.45",
+   "Feb 1, 2027 · save $194.45→ $10,388.90"
+  ],
+  "locked": true,
+  "lockMsg": "Tracking in progress: 2 deposits ticked. Your plan is locked so your progress stays accurate.",
+  "track": "monthly",
+  "affordOut": "",
+  "miles": [
+   "25% · $11,750On plan: Sep 1, 2027",
+   "50% · $13,500On plan: Jun 1, 2028",
+   "75% · $15,250On plan: Mar 1, 2029",
+   "100% · $17,000On plan: Dec 1, 2029"
+  ],
+  "breakdown": ""
+ }
+}

@@ -1,0 +1,79 @@
+# theexpensivebanana.com: deploy only if no visitor can lose saved progress (v3.4, owner + CD 2026-12-27).
+# Install in the PUBLIC site repo as .github/workflows/deploy-gate.yml, with the tests in .github/site-tests/.
+# Requires Settings › Pages › Build and deployment › Source = "GitHub Actions" (otherwise Pages deploys the branch
+# directly and this gate can't block it). Public repo: Actions minutes are free.
+name: Deploy site (saved-progress gate)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    name: Saved-progress gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright (Chromium)
+        working-directory: .github/site-tests
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Release checks (live storage key, no preview bar, previews isolated)
+        run: node .github/site-tests/release-checks.mjs .
+      - name: Previous release (for the rollback check)
+        run: |
+          if git rev-parse HEAD~1 >/dev/null 2>&1; then git worktree add ../prev HEAD~1; fi
+      - name: Fixture suite (saved data and backups from every released version)
+        run: |
+          if [ -f ../prev/blueprint/app.js ]; then PREV="--prev ../prev"; else PREV=""; fi
+          node .github/site-tests/fixture-gate.mjs --root . --fixtures .github/site-tests/fixtures --backups .github/site-tests/fixtures-backups $PREV
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: gate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Site files only (no tests, no .git)
+        run: |
+          mkdir _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' ./ _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  smoke:
+    name: Live smoke test
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Live site answers with this commit's files
+        run: node .github/site-tests/smoke.mjs https://theexpensivebanana.com .
