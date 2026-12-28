@@ -128,6 +128,12 @@
 <section class="card" data-path="both" data-needs-plan id="track-card" hidden>
   <h2><span class="step"></span> Track it</h2>
   <p class="note">Tick each deposit when you've moved the money. Your plan and ticks are saved <strong>on this device, in this browser only</strong>. Come back here to see your progress and your next deposit.</p>
+  <div class="backup-row" id="backup-row">
+    <span>No account: your plan lives on this device.</span>
+    <button type="button" class="ghost" id="row-backup-save">Save a backup</button>
+    <a href="#backup-card" id="row-backup-more">Restore · copy code ↓</a>
+  </div>
+  <p class="note" id="row-backup-msg" role="status" hidden></p>
   <details class="save-help">
     <summary>Keep this page one tap away</summary>
     <p><strong>iPhone (Safari):</strong> tap the Share button, then <em>Add to Home Screen</em> (or <em>Add Bookmark</em>).</p>
@@ -153,7 +159,19 @@
   <label for="track">Plan to track</label>
   <select id="track"></select>
   <p class="next" id="next"></p>
-  <div class="bar" aria-hidden="true"><div class="fill" id="fill"></div></div>
+  <div class="breakdown" id="breakdown" hidden>
+    <h3>Your progress</h3>
+    <dl>
+      <div><dt id="bd-start-label">Carried forward from your previous plan</dt><dd id="bd-start"></dd></div>
+      <div><dt id="bd-new-label">Saved since this plan began</dt><dd id="bd-new"></dd></div>
+      <div class="sum"><dt>Current balance</dt><dd id="bd-total"></dd></div>
+      <div><dt id="bd-remaining-label">Still to save</dt><dd id="bd-remaining"></dd></div>
+    </dl>
+    <progress id="bd-bar" max="100" value="0" aria-labelledby="bd-share"></progress>
+    <p class="bd-share" id="bd-share"></p>
+    <p class="note" id="bd-prev"></p>
+  </div>
+  <div class="bar" id="new-bar" aria-hidden="true"><div class="fill" id="fill"></div></div>
   <p class="progress" id="progress" aria-live="polite"></p>
   <ul class="miles" id="miles"></ul>
   <ol class="ticks" id="ticks"></ol>

@@ -64,31 +64,31 @@
   var monthOf = (day, year = 2027) => new Date(jan1(year) + day * 864e5).getUTCMonth(), isoDate = (day, year = 2027) => new Date(jan1(year) + day * 864e5).toISOString().slice(0, 10), DAYS_2027 = daysInYear(2027), WEEKS_2027 = Math.floor(DAYS_2027 / 7), SPARE_DAYS_2027 = DAYS_2027 - WEEKS_2027 * 7, toCents = (dollars) => Math.round(dollars * 100), weeklyLadder = ({ id, label, start = 1, step = 1, weeks = WEEKS_2027, order = "up" }) => {
     let amounts = Array.from({ length: weeks }, (_, w) => toCents(start) + w * toCents(step));
     return order === "down" && amounts.reverse(), { id, label, deposits: amounts.map((cents, w) => ({ day: w * 7, cents })) };
-  }, flatWeekly = ({ id, label, amount, weeks = WEEKS_2027 }) => ({ id, label, deposits: Array.from({ length: weeks }, (_, w) => ({ day: w * 7, cents: toCents(amount) })) }), flatDaily = ({ id, label, amount, days = DAYS_2027 }) => ({ id, label, deposits: Array.from({ length: days }, (_, d) => ({ day: d, cents: toCents(amount) })) }), dailyLadder = ({ id, label, step = 0.01, days = DAYS_2027, order = "up" }) => {
-    let amounts = Array.from({ length: days }, (_, d) => (d + 1) * toCents(step));
+  }, flatWeekly = ({ id, label, amount, weeks = WEEKS_2027 }) => ({ id, label, deposits: Array.from({ length: weeks }, (_, w) => ({ day: w * 7, cents: toCents(amount) })) }), flatDaily = ({ id, label, amount, days: days2 = DAYS_2027 }) => ({ id, label, deposits: Array.from({ length: days2 }, (_, d) => ({ day: d, cents: toCents(amount) })) }), dailyLadder = ({ id, label, step = 0.01, days: days2 = DAYS_2027, order = "up" }) => {
+    let amounts = Array.from({ length: days2 }, (_, d) => (d + 1) * toCents(step));
     return order === "down" && amounts.reverse(), { id, label, deposits: amounts.map((cents, d) => ({ day: d, cents })) };
   }, FIRST_PAYDAY_2027 = 7, PAYCHECKS_PER_YEAR = 26, paydays = (first = FIRST_PAYDAY_2027, count = PAYCHECKS_PER_YEAR) => Array.from({ length: count }, (_, k) => first + 14 * k), perPaycheck = ({ id, label, amount, first = FIRST_PAYDAY_2027, count = PAYCHECKS_PER_YEAR }) => ({ id, label, deposits: paydays(first, count).map((day) => ({ day, cents: toCents(amount) })) }), paycheckPairs52 = ({ id, label, first = FIRST_PAYDAY_2027, order = "up" }) => {
     let amounts = Array.from({ length: PAYCHECKS_PER_YEAR }, (_, k) => toCents(2 * k + 1) + toCents(2 * k + 2));
     return order === "down" && amounts.reverse(), { id, label, deposits: paydays(first).map((day, k) => ({ day, cents: amounts[k] })) };
-  }, squares = ({ id, label, n, order = "up", days = DAYS_2027 }) => {
+  }, squares = ({ id, label, n, order = "up", days: days2 = DAYS_2027 }) => {
     let amounts = Array.from({ length: n }, (_, i) => toCents(i + 1));
-    return order === "down" && amounts.reverse(), { id, label, deposits: amounts.map((cents, i) => ({ day: Math.floor(i * days / n), cents })) };
+    return order === "down" && amounts.reverse(), { id, label, deposits: amounts.map((cents, i) => ({ day: Math.floor(i * days2 / n), cents })) };
   }, envelopes100Days = ({ id, label, order = "up" }) => {
     let amounts = Array.from({ length: 100 }, (_, i) => toCents(i + 1));
     return order === "down" && amounts.reverse(), { id, label, deposits: amounts.map((cents, d) => ({ day: d, cents })) };
   };
   var summarize = (c, year = 2027) => {
-    let days = daysInYear(year);
+    let days2 = daysInYear(year);
     for (let d of c.deposits) {
       if (!Number.isInteger(d.cents) || d.cents < 0) throw new Error(`${c.id}: bad deposit ${d.cents}`);
-      if (d.day < 0 || d.day >= days) throw new Error(`${c.id}: deposit day ${d.day} outside ${year}`);
+      if (d.day < 0 || d.day >= days2) throw new Error(`${c.id}: deposit day ${d.day} outside ${year}`);
     }
-    let byDay = new Array(days).fill(0);
+    let byDay = new Array(days2).fill(0);
     for (let d of c.deposits) byDay[d.day] += d.cents;
     let totalCents = byDay.reduce((a, b) => a + b, 0), peakDepositCents = -1, peakDepositDay = 0;
     for (let d of c.deposits) d.cents > peakDepositCents && (peakDepositCents = d.cents, peakDepositDay = d.day);
     let peakWeekCents = -1, peakWeekStartDay = 0;
-    for (let s = 0; s + 7 <= days; s++) {
+    for (let s = 0; s + 7 <= days2; s++) {
       let w = 0;
       for (let k = s; k < s + 7; k++) w += byDay[k];
       w > peakWeekCents && (peakWeekCents = w, peakWeekStartDay = s);
@@ -105,7 +105,7 @@
       label: c.label,
       count: c.deposits.length,
       totalCents,
-      perDay: totalCents / 100 / days,
+      perDay: totalCents / 100 / days2,
       perWeek: totalCents / 100 / WEEKS_2027,
       perMonth: totalCents / 100 / 12,
       peakDepositCents,
@@ -1894,6 +1894,23 @@
     } else s.plans[p.id] = reseal({ ...s.plans[p.id], carriedTo: void 0 });
     return writeLegacy(s), { carriedCents: carried, newBalanceCents, newPlanId };
   }
+  function breakdown(s, p) {
+    let newCents = tickedTotal(p), totalCents = p.balanceCents + newCents, prevRec = p.carriedFrom ? s.plans?.[p.carriedFrom] : void 0, prev = prevRec ? (() => {
+      let t = [...prevRec.ticks].sort();
+      return { id: prevRec.id, balanceCents: prevRec.balanceCents, targetCents: prevRec.targetCents, savedCents: prevRec.carriedOutCents ?? tickedTotal(prevRec), deposits: prevRec.ticks.length, firstTick: t[0] ?? null, lastTick: t[t.length - 1] ?? null };
+    })() : null, carriedCents = prev && p.balanceCents === prev.balanceCents + prev.savedCents ? p.balanceCents : null;
+    return {
+      startCents: p.balanceCents,
+      carriedCents,
+      newCents,
+      newDeposits: p.ticks.length,
+      totalCents,
+      remainingCents: p.targetCents - totalCents,
+      goalCents: p.targetCents,
+      share: p.targetCents > 0 ? Math.min(1, totalCents / p.targetCents) : 1,
+      prev
+    };
+  }
 
   // src/blueprint/storage.ts
   var KEY_PREFIX = "teb-preview-";
@@ -1997,11 +2014,16 @@
     let problem = problemsIn(b.data);
     return problem ? { ok: !1, reason: `${problem} It wasn't used.` } : { ok: !0, backup: b, summary: summarize2(b.data) };
   }
-  var REMIND_EVERY_TICKS = 4, REMIND_AFTER_DAYS = 30;
-  function shouldRemind(info, now) {
+  var REMIND_EVERY_TICKS = 4, REMIND_AFTER_DAYS = 30, QUIET_DAYS = 7, days = (a, now) => a && !Number.isNaN(Date.parse(a)) ? (Date.parse(now) - Date.parse(a)) / 864e5 : null;
+  function shouldRemind(info, now, firstTickAt) {
     let since = info?.sinceLast ?? 0;
-    return since < 1 ? !1 : since - (info?.dismissedAt ?? 0) >= REMIND_EVERY_TICKS ? !0 : info?.lastAt && (info.dismissedAt ?? 0) < since ? (Date.parse(now) - Date.parse(info.lastAt)) / 864e5 >= REMIND_AFTER_DAYS : !1;
+    if (since < 1 || [days(info?.dismissedOn, now), days(info?.lastAt, now)].some((d) => d !== null && d < QUIET_DAYS)) return !1;
+    if (since - (info?.dismissedAt ?? 0) >= REMIND_EVERY_TICKS) return !0;
+    if ((info?.dismissedAt ?? 0) >= since) return !1;
+    let age = days(info?.lastAt ?? firstTickAt ?? void 0, now);
+    return age !== null && age >= REMIND_AFTER_DAYS;
   }
+  var reminderText = (sinceLast, everBackedUp) => `No account means your plan lives only on this device. ${everBackedUp ? `You've ticked ${sinceLast} deposit${sinceLast === 1 ? "" : "s"} since your last backup.` : `You've ticked ${sinceLast} deposit${sinceLast === 1 ? "" : "s"} and haven't saved a backup yet.`} A backup keeps a copy you control.`;
 
   // src/blueprint/app.ts
   var store = toolStorage("blueprint"), $ = (id) => document.getElementById(id), money3 = (c) => usd(c, { whole: !0 }), pad = (n) => String(n).padStart(2, "0"), todayIso = () => {
@@ -2143,7 +2165,9 @@
     view.trackOptions.forEach((t) => ts.add(new Option(t.label, t.id))), view.trackOptions.some((t) => t.id === tr.id) || ts.add(new Option(tr.label, tr.id)), state.track = tr.id, ts.value = tr.id;
     let tgt = saved ? saved.targetCents : d.targetCents, gapCents = saved ? saved.gapCents : d.gapCents, ticked = new Set(saved ? saved.ticks : []), locked = ticked.size > 0, nextRow = tr.rows.find((r) => !ticked.has(r.date));
     $("next").textContent = nextRow ? `Next deposit: ${nice2(nextRow.date)} \xB7 save ${usd(nextRow.depositCents)}` : "Every deposit is ticked. Goal reached!", $("lock-msg").textContent = `Tracking in progress: ${ticked.size} deposit${ticked.size === 1 ? "" : "s"} ticked. Your plan is locked so your progress stays accurate.`;
-    let savedCents = tr.rows.filter((r) => ticked.has(r.date)).reduce((sum2, r) => sum2 + r.depositCents, 0), share = gapCents === 0 ? 1 : Math.min(1, savedCents / gapCents);
+    let savedCents = tr.rows.filter((r) => ticked.has(r.date)).reduce((sum2, r) => sum2 + r.depositCents, 0);
+    renderBreakdown(saved ?? activePlan());
+    let share = gapCents === 0 ? 1 : Math.min(1, savedCents / gapCents);
     $("fill").style.width = `${(share * 100).toFixed(1)}%`, $("progress").textContent = `Saved so far: ${usd(savedCents)} of ${money3(gapCents)} (${Math.floor(share * 100)}%). Balance if all ticked deposits are in: ${money3(balanceCents + savedCents)}.`;
     let ms = saved ? saved.miles : milestoneTuples(tr.rows, gapCents);
     ms.forEach(([shareM, amountCents, date]) => {
@@ -2187,29 +2211,40 @@
     let foot = el("p", "cal-foot", 'Tick each deposit date. "\u2192" = your balance after that month if every deposit is made. Own money set aside; no interest. Benchmarks: Fed SCF 2025 (2025 survey benchmarks, not predictions). Not financial advice. The Expensive Banana Savings Blueprint \xB7 theexpensivebanana.com/blueprint');
     area.append(head, sum, pm, grid, foot), finish(!0, locked);
   }
+  function renderBreakdown(p) {
+    let b = p ? breakdown(state, p) : null, show = !!b && !!b.prev;
+    if ($("breakdown").hidden = !show, $("new-bar").hidden = show, $("progress").hidden = show, !b || !show) return;
+    $("bd-start-label").textContent = b.carriedCents !== null ? "Carried forward from your previous plan" : "Starting balance", $("bd-start").textContent = usd(b.startCents), $("bd-new-label").textContent = `Saved since this plan began (${b.newDeposits} deposit${b.newDeposits === 1 ? "" : "s"})`, $("bd-new").textContent = usd(b.newCents), $("bd-total").textContent = usd(b.totalCents), $("bd-remaining-label").textContent = `Still to save to reach ${money3(b.goalCents)}`, $("bd-remaining").textContent = usd(b.remainingCents);
+    let pct = Math.floor(b.share * 100), bar = $("bd-bar");
+    bar.max = b.goalCents, bar.value = b.totalCents, $("bd-share").textContent = `${pct}% of your ${money3(b.goalCents)} goal, counting everything you've saved`;
+    let pv = b.prev, when = pv.firstTick && pv.lastTick ? ` (${nice2(pv.firstTick)}${pv.lastTick !== pv.firstTick ? ` to ${nice2(pv.lastTick)}` : ""})` : "";
+    $("bd-prev").textContent = `Previous plan (kept in your history): ${money3(pv.balanceCents)} \u2192 ${money3(pv.targetCents)}. You saved ${usd(pv.savedCents)} in ${pv.deposits} deposit${pv.deposits === 1 ? "" : "s"}${when}, carried into this plan.${b.carriedCents === null ? " You changed the starting balance after carrying it forward." : ""}`;
+  }
   function onTicked(checked) {
     if (!checked) return;
     let b = state.backupInfo ?? {};
     state.backupInfo = { ...b, sinceLast: (b.sinceLast ?? 0) + 1 };
   }
   function updateNudge() {
-    let p = activePlan(), show = !!p && isFrozen(p) && shouldRemind(state.backupInfo, (/* @__PURE__ */ new Date()).toISOString());
-    if ($("backup-nudge").hidden = !show, show) {
-      let n = state.backupInfo?.sinceLast ?? 0;
-      $("nudge-msg").textContent = `You've ticked ${n} deposit${n === 1 ? "" : "s"} since your last backup. Save a backup so a cleared browser can't erase your progress.`;
-    }
+    let p = activePlan(), first = p && p.ticks.length ? p.frozenAt ?? p.createdAt : null, show = !!p && isFrozen(p) && shouldRemind(state.backupInfo, (/* @__PURE__ */ new Date()).toISOString(), first);
+    $("backup-nudge").hidden = !show, show && ($("nudge-msg").textContent = reminderText(state.backupInfo?.sinceLast ?? 0, !!state.backupInfo?.lastAt));
   }
   var inApp = () => /Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance|GSA\//i.test(navigator.userAgent);
   function markBackedUp() {
     state.backupInfo = { lastAt: (/* @__PURE__ */ new Date()).toISOString(), sinceLast: 0, dismissedAt: 0 }, save(), updateNudge();
   }
+  function backupMsg(text) {
+    $("backup-msg").textContent = text;
+    let row = $("row-backup-msg");
+    row.textContent = text, row.hidden = !text;
+  }
   function saveBackup() {
     let b = makeBackup(state, (/* @__PURE__ */ new Date()).toISOString()), name = backupFilename(todayIso());
     try {
       let url = URL.createObjectURL(new Blob([JSON.stringify(b, null, 1)], { type: "application/json" })), a = document.createElement("a");
-      a.href = url, a.download = name, a.rel = "noopener", document.body.append(a), a.click(), a.remove(), setTimeout(() => URL.revokeObjectURL(url), 3e4), $("backup-msg").textContent = inApp() ? 'If nothing downloaded (this app may block downloads), tap "Copy backup code" and paste it into Notes or an email to yourself.' : `Backup saved as ${name}. Keep it in Files, Drive or an email to yourself.`;
+      a.href = url, a.download = name, a.rel = "noopener", document.body.append(a), a.click(), a.remove(), setTimeout(() => URL.revokeObjectURL(url), 3e4), backupMsg(inApp() ? 'If nothing downloaded (this app may block downloads), use "Copy backup code" and paste it into Notes or an email to yourself.' : `Backup saved as ${name}. Keep it in Files, Drive or an email to yourself.`);
     } catch {
-      $("backup-msg").textContent = 'This browser blocked the download. Tap "Copy backup code" instead.';
+      backupMsg('This browser blocked the download. Use "Copy backup code" instead.');
     }
     markBackedUp();
   }
@@ -2219,7 +2254,7 @@
       await navigator.clipboard.writeText(code), copied = !0;
     } catch {
     }
-    out.value = code, out.hidden = copied, copied || (out.focus(), out.select()), $("backup-msg").textContent = copied ? "Backup code copied. Paste it into Notes or an email to yourself." : "Copy this code (select all, then Copy) and paste it into Notes or an email to yourself.", markBackedUp();
+    out.value = code, out.hidden = copied, copied || (out.focus(), out.select()), backupMsg(copied ? "Backup code copied. Paste it into Notes or an email to yourself." : "Copy this code (select all, then Copy) and paste it into Notes or an email to yourself."), markBackedUp();
   }
   var pending = null;
   function showRestore(text) {
@@ -2335,10 +2370,10 @@
       Object.assign(state, base()), ["balance", "target", "afford"].forEach((id) => {
         $(id).value = "";
       }), start.value = state.start, len.value = state.len, unit.value = state.unit, ar.value = state.affordRhythm, update();
-    }), $("backup-save").addEventListener("click", saveBackup), $("nudge-save").addEventListener("click", saveBackup), $("backup-copy").addEventListener("click", () => {
+    }), $("backup-save").addEventListener("click", saveBackup), $("row-backup-save").addEventListener("click", saveBackup), $("nudge-save").addEventListener("click", saveBackup), $("backup-copy").addEventListener("click", () => {
       copyCode();
     }), $("nudge-later").addEventListener("click", () => {
-      state.backupInfo = { ...state.backupInfo ?? {}, dismissedAt: state.backupInfo?.sinceLast ?? 0 }, save(), updateNudge();
+      state.backupInfo = { ...state.backupInfo ?? {}, dismissedAt: state.backupInfo?.sinceLast ?? 0, dismissedOn: (/* @__PURE__ */ new Date()).toISOString() }, save(), updateNudge();
     });
     let file = $("restore-file");
     file.addEventListener("change", () => {
@@ -2362,7 +2397,7 @@
           let prev = store.get("main");
           prev && store.set("beforeRestore", prev);
           let data = reconcile(JSON.parse(JSON.stringify(pending.data)), ctx()).s;
-          writeLegacy(data), store.set("main", JSON.stringify(data)), location.reload();
+          data.backupInfo = { lastAt: pending.createdAt, sinceLast: 0, dismissedAt: 0 }, writeLegacy(data), store.set("main", JSON.stringify(data)), location.reload();
         } catch {
           $("restore-err").textContent = "This browser isn't letting the page save data (private mode?), so the backup couldn't be restored here.", $("restore-err").hidden = !1;
         }
