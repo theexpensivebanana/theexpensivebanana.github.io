@@ -143,4 +143,4 @@ h3{font-size:18px;margin:18px 0 6px}
 .tool-row .arrow{font-weight:700;font-size:20px}
 .tool-row:hover{background:#FFF6D6}
 @media (max-width:640px){.tool-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"b arrow" "what arrow"}.tool-row .tag{display:none}.tool-row b{grid-area:b;white-space:normal}.tool-row .what{grid-area:what;font-size:14px}.tool-row .arrow{grid-area:arrow}}
-body[data-preview]::before{content:"PREVIEW v3.3.1 · not the live site · not indexed";display:block;text-align:center;font:700 13px/1.6 Inter,Arial,sans-serif;background:#c0392b;color:#fff;padding:4px 8px}
+body[data-preview]::before{content:"PREVIEW v3.3.2 · not the live site · not indexed";display:block;text-align:center;font:700 13px/1.6 Inter,Arial,sans-serif;background:#c0392b;color:#fff;padding:4px 8px}
