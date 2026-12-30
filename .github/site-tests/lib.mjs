@@ -2,11 +2,38 @@
  * Shared helpers for the saved-progress compatibility suite (v3.4). Self-contained (Node + Playwright only) so the same
  * files run in the studio repo and, unchanged, in the public website repo's deploy gate (.github/site-tests/).
  */
+import {createHash} from 'node:crypto';
 import {createServer} from 'node:http';
-import {existsSync, readFileSync} from 'node:fs';
-import {extname, join} from 'node:path';
+import {existsSync, readFileSync, readdirSync} from 'node:fs';
+import {dirname, extname, join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 
 export const KEY = 'teb-blueprint-v2';
+/** The planner's safety copy of what a restore replaced: the only other key it may use. */
+export const SAFETY_KEY = `${KEY}-before-restore`;
+export const PREVIEW_PREFIX = 'teb-preview-';
+/** Does a bundle's text contain the live key, as one literal (v2–v3.3.2) or as prefix + name (v3.4+)? Text only: the gate
+ *  proves which key is really used by observing it in a browser (release-checks.mjs). */
+export const mentionsLiveKey = (js) => /["'`]teb-blueprint-v2["'`]/.test(js) || (/["'`]teb-["'`]/.test(js) && /["'`]blueprint-v2["'`]/.test(js));
+
+/** SHA-256 over every published file (path + bytes), without the gate, git data and top-level preview folders. */
+export function siteHash(root) {
+  const h = createHash('sha256');
+  const walk = (rel) => {
+    for (const e of readdirSync(join(root, rel), {withFileTypes: true}).sort((a, b) => (a.name < b.name ? -1 : 1))) {
+      if (rel === '' && (e.name === '.git' || e.name === '.github' || (e.isDirectory() && e.name.startsWith('preview')))) continue;
+      const r = rel ? `${rel}/${e.name}` : e.name;
+      if (e.isDirectory()) walk(r);
+      else h.update(`${r}\0${createHash('sha256').update(readFileSync(join(root, r))).digest('hex')}\n`);
+    }
+  };
+  walk('');
+  return h.digest('hex');
+}
+/** The register of released versions. Only a byte-identical copy of a registered release is ever treated as that release. */
+export const loadReleases = (file) => JSON.parse(readFileSync(file ?? join(dirname(fileURLToPath(import.meta.url)), 'releases.json'), 'utf8')).releases;
+export const knownRelease = (root, releases) => { const h = siteHash(root); return releases.find((r) => r.siteSha256 === h); };
+
 const TYPES = {'.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp', '.pdf': 'application/pdf', '.json': 'application/json'};
 
 /** A static server whose root can be switched (same origin = same browser storage). */

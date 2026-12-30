@@ -9,14 +9,17 @@
  * Runs in the studio repo and, unchanged, in the public site repo's workflow. Exit code 1 blocks the deploy.
  *  5. backups (--backups <dir>): every backup file and backup code saved by a released version restores, on a new device,
  *     to exactly the plan the visitor saw when they made it.
- * Usage: node fixture-gate.mjs --root <site> [--fixtures <dir>] [--backups <dir>] [--prev <site>] [--variant <site>]
+ * A rollback deploys an older release again. Only a BYTE-IDENTICAL copy of a release registered in releases.json as a rollback
+ * target may lack the features that register lists for it ("lacks"); everything else is checked in full, and each lacking
+ * feature gets its own replacement check. Any other build that lacks a feature is blocked. (See also rollback-gate.mjs.)
+ * Usage: node fixture-gate.mjs --root <site> [--releases <file>, tests only] [--fixtures <dir>] [--backups <dir>] [--prev <site>] [--variant <site>]
  */
 import {chromium} from 'playwright';
 import {existsSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {KEY, TRACKED, diff, readDisplay, seed, serve} from './lib.mjs';
+import {KEY, TRACKED, diff, knownRelease, loadReleases, readDisplay, seed, serve} from './lib.mjs';
 
 const arg = (k) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : undefined; };
 const root = arg('root') ?? '.';
@@ -25,10 +28,18 @@ const prev = arg('prev');
 const variant = arg('variant');
 const backupsDir = arg('backups') ?? (fixturesDir.endsWith('fixtures') ? `${fixturesDir}-backups` : undefined);
 const fixtures = readdirSync(fixturesDir).filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(readFileSync(join(fixturesDir, f), 'utf8')));
-const ALL = ['path', 'balance', 'targetLine', 'amounts', 'next', 'progress', 'rows', 'ticked', 'tickedDates', 'locked', 'lockMsg', 'track', 'affordOut', 'miles', 'breakdown'];
+const known = knownRelease(root, loadReleases(arg('releases')));
+const lacks = new Set(known?.rollback ? known.lacks : []);
+const ALL = ['path', 'balance', 'targetLine', 'amounts', 'next', 'progress', 'rows', 'ticked', 'tickedDates', 'locked', 'lockMsg', 'track', 'affordOut', 'miles', 'breakdown'].filter((f) => !lacks.has(f));
 const LEGACY_INPUTS = ['path', 'balance', 'mode', 'pop', 'band', 'level', 'target', 'start', 'len', 'unit', 'afford', 'affordRhythm', 'track'];
 const results = [];
 const check = (name, ok, detail = '') => { results.push(ok); if (!ok || process.env.VERBOSE) console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${detail ? ` · ${detail}` : ''}`); };
+
+if (known) {
+  console.log(`this build is released version ${known.version} (${known.commit.slice(0, 7)})${lacks.size ? `; it never had: ${[...lacks].join(', ')}` : ''}`);
+  check(`${known.version} is an approved rollback target`, known.rollback === true, known.why ?? '');
+}
+if (lacks.has('restore')) check('a rollback is checked against the release it replaces (--prev)', !!prev && existsSync(join(prev, 'blueprint/app.js')));
 
 const browser = await chromium.launch();
 const srv = await serve(root);
@@ -37,12 +48,15 @@ const open = async (siteRoot, storage) => {
   const ctx = await browser.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true});
   await seed(ctx, storage);
   const page = await ctx.newPage();
+  page.setDefaultTimeout(15_000);
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto(srv.origin + 'blueprint/');
   return {ctx, page, errors};
 };
-for (const fx of fixtures) {
+/** A page that throws (missing controls, unreadable data) is a failed check, never a skipped one. */
+const guarded = async (id, fn) => { try { await fn(); } catch (e) { check(`${id}: completes`, false, String(e).split('\n')[0]); } };
+for (const fx of fixtures) await guarded(`${fx.version} ${fx.scenario}`, async () => {
   const id = `${fx.version} ${fx.scenario}`;
   const stored = JSON.parse(fx.storage[KEY]);
   const withFuture = {...fx.storage, [KEY]: JSON.stringify({...stored, zzFutureField: {keep: [1, 2, 3]}})};
@@ -78,7 +92,7 @@ for (const fx of fixtures) {
     const d4 = await readDisplay(page);
     if (fx.expect.ticked > 0 && fx.version !== 'pre-v2') {
       // (pre-v2 rhythm-keyed ticks never carried amounts and were never on the live site; v3.4 snapshots them on first load)
-      const snap = fx.version.startsWith('v3.4');
+      const snap = JSON.parse(fx.storage[KEY]).schemaVersion >= 3; // saved with a snapshot of the whole plan (v3.4 and later)
       const fields = snap ? ALL : TRACKED;
       check(`${id}: after an engine + data change the saved plan is unchanged (${snap ? 'every field' : 'tracked plan'})`, diff(fx.expect, d4, fields).length === 0 && errors.length === 0, diff(fx.expect, d4, fields).join(' | '));
     } else if (fx.scenario === 'draft-no-ticks') {
@@ -86,16 +100,17 @@ for (const fx of fixtures) {
     }
     await ctx.close();
   }
-}
+});
 // 5: backups made by released versions restore identically (file and code), and never trigger a reminder right away
 let nBackups = 0;
 if (backupsDir && existsSync(backupsDir)) {
   for (const f of readdirSync(backupsDir).filter((x) => x.endsWith('.json')).sort()) {
     const fx = JSON.parse(readFileSync(join(backupsDir, f), 'utf8'));
     nBackups++;
-    for (const how of ['file', 'code']) {
+    for (const how of ['file', 'code']) await guarded(`${fx.version} ${fx.scenario} (${how})`, async () => {
       const id = `${fx.version} ${fx.scenario} (${how})`;
-      const {ctx, page, errors} = await open(root, {});
+      // a registered older release without a restore screen: restore in the release it replaces, then read it here
+      const {ctx, page, errors} = await open(lacks.has('restore') ? prev : root, {});
       if (how === 'file') {
         const tmp = join(tmpdir(), `teb-gate-${process.pid}-${nBackups}.json`);
         writeFileSync(tmp, fx.file);
@@ -106,13 +121,24 @@ if (backupsDir && existsSync(backupsDir)) {
         await page.click('#restore-check');
       }
       const ok = await page.locator('#restore-confirm').waitFor({state: 'visible', timeout: 5000}).then(() => true, () => false);
-      if (!ok) { check(`${id}: restores`, false, await page.locator('#restore-err').innerText().catch(() => '')); await ctx.close(); continue; }
+      if (!ok) { check(`${id}: restores`, false, await page.locator('#restore-err').innerText().catch(() => '')); await ctx.close(); return; }
       await Promise.all([page.waitForEvent('load'), page.click('#restore-yes')]);
+      if (lacks.has('restore')) {
+        const stored = await page.evaluate(() => JSON.stringify(localStorage));
+        srv.root = root;
+        await page.reload();
+        const d = await readDisplay(page);
+        check(`${id}: restored before the rollback, shows the same plan after it`, diff(fx.expect, d, ALL).length === 0 && errors.length === 0, diff(fx.expect, d, ALL).join(' | '));
+        const now = await page.evaluate(() => JSON.stringify(localStorage));
+        check(`${id}: the rolled-back release keeps the restored plans and IDs`, JSON.stringify(JSON.parse(JSON.parse(now)[KEY]).plans) === JSON.stringify(JSON.parse(JSON.parse(stored)[KEY]).plans));
+        await ctx.close();
+        return;
+      }
       const d = await readDisplay(page);
       check(`${id}: restores to the same plan, ticks, totals and next deposit`, diff(fx.expect, d, ALL).length === 0 && errors.length === 0, diff(fx.expect, d, ALL).join(' | '));
       check(`${id}: no backup reminder right after restoring`, await page.locator('#backup-nudge').evaluate((e) => e.hidden));
       await ctx.close();
-    }
+    });
   }
 }
 await browser.close();
