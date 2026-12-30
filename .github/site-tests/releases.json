@@ -1,0 +1,9 @@
+{
+  "about": "Register of versions released at the root of theexpensivebanana.com. 'rollback': true = approved rollback target, proven by rollback-gate.mjs on every release. 'lacks' = features that version never had (it gets replacement checks for them, never a skip). siteSha256 = siteHash() of the published files; only a byte-identical copy counts as that release. Add each release here right after it goes live (docs/website-releases.md in the studio repo).",
+  "releases": [
+    {"version": "v1", "commit": "c1878100f38095cef78ac0ebcdb1cc2bb3389ce2", "siteSha256": "5281fd4279bff341b75e89027280b20a0abeea1ed17df221f1b62faed4e62551", "rollback": false, "lacks": ["breakdown", "restore"], "why": "Can't show plans saved by v2 or later (it stores ticks by rhythm, not by plan), and it has no workbook page. Proven incompatible: 350/581."},
+    {"version": "v2", "commit": "264b744a30d3bd67ffa211f5890c02befcd71b49", "siteSha256": "897a31a5ea7996452f89f754ca3e7681a3c2699b52123a82fd93f2d49e71403d", "rollback": false, "lacks": ["breakdown", "restore"], "why": "Reads v3.4.1 data correctly (581/581), but it has no /workbook/ page, which the current site links to. Not approved as a rollback target."},
+    {"version": "v3.3.2", "commit": "77f1252f915e8931f940b2374d6632688dc65ab9", "siteSha256": "ab0e6bef6226cc17ea66f6abbbf1807ff560788af2d9d7b943699e6022ec427a", "rollback": true, "lacks": ["breakdown", "restore"]},
+    {"version": "v3.4.1", "commit": "53ae28c342e7d9158e94e6e762ffe54f1e33affb", "siteSha256": "3de1bb1059f2da4d92d6eeca0a1d2421c661f8034ef70e5e640eec190db6a5cb", "rollback": true, "lacks": []}
+  ]
+}

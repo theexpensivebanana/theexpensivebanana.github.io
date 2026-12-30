@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Money Together Split Calculator · The Expensive Banana</title>
+<meta name="description" content="Four ways for couples to split shared bills and savings, side by side: what each of you pays and what each of you has left. Free, no sign-up, nothing saved.">
+<link rel="canonical" href="https://theexpensivebanana.com/money-together/split/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Expensive Banana">
+<meta property="og:title" content="Money Together Split Calculator · The Expensive Banana">
+<meta property="og:description" content="Four ways for couples to split shared bills and savings, side by side: what each of you pays and what each of you has left. Free, no sign-up, nothing saved.">
+<meta property="og:url" content="https://theexpensivebanana.com/money-together/split/">
+<meta property="og:image" content="https://theexpensivebanana.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Expensive Banana: free money tools with numbers you can check">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Money Together Split Calculator · The Expensive Banana">
+<meta name="twitter:description" content="Four ways for couples to split shared bills and savings, side by side: what each of you pays and what each of you has left. Free, no sign-up, nothing saved.">
+<meta name="twitter:image" content="https://theexpensivebanana.com/assets/share.png">
+<meta name="theme-color" content="#24242F">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head"><a class="brand" href="../../"><img src="../../assets/logo-on-charcoal.svg" alt="The Expensive Banana" width="340" height="64"></a>
+<nav aria-label="Site"><a href="../../">Home</a><a href="../../blueprint/"><span class="wide">Savings&nbsp;</span>Blueprint</a><a href="../../workbook/">Workbook</a><a href="../../methodology/">Methodology</a></nav></header>
+<main class="split" id="split">
+<div class="intro">
+  <div class="intro-in">
+    <h1>Split shared costs your way</h1>
+    <p class="lede">See four ways side by side: what you each pay, and what you each have left.</p>
+    <p class="trust">Free · No sign-up · We never see your numbers</p>
+    <p class="start"><button type="button" class="btn-s" id="example">Fill in an example</button><span id="example-note" hidden><span id="example-says">These are example numbers.</span> <button type="button" class="link" id="example-clear">Clear them</button></span></p>
+    <div id="example-ask" role="group" aria-label="Replace what you typed?" hidden><p>This replaces what you typed.</p><button type="button" class="btn-s" id="example-yes">Use the example</button> <button type="button" class="link" id="example-no">Keep mine</button></div>
+  </div>
+</div>
+<noscript><p class="wrap-note">This calculator needs JavaScript. It runs on your device and sends nothing.</p></noscript>
+<div class="layout">
+<div class="inputs">
+  <section class="card" aria-labelledby="h-pay">
+    <h2 id="h-pay"><span class="step" aria-hidden="true">1</span>Your pay</h2>
+    <p class="note" id="take-hint">Take-home pay is what's left after taxes and payroll deductions.</p>
+    <div class="partner" role="group" aria-label="Partner A" data-p="0">
+      <div class="f name"><label for="name-0">Name <small>optional</small></label><input class="text" id="name-0" maxlength="20" autocomplete="off" placeholder="Partner A"></div>
+      <div class="f take"><label for="take-0">Take-home pay</label><div class="money"><span aria-hidden="true">$</span><input id="take-0" inputmode="decimal" autocomplete="off" aria-describedby="take-0-err take-hint conv-0"></div></div>
+      <p class="err" id="take-0-err" hidden></p>
+      <p class="conv" id="conv-0"></p>
+      <div class="f freq"><label for="freq-0" class="visually-hidden">Partner A is paid this amount</label><select id="freq-0" autocomplete="off"><option value="monthly">a month</option><option value="twiceMonthly">twice a month</option><option value="biweekly">every 2 weeks</option><option value="weekly">a week</option><option value="yearly">a year</option></select></div>
+    </div>
+    <div class="partner" role="group" aria-label="Partner B" data-p="1">
+      <div class="f name"><label for="name-1">Name <small>optional</small></label><input class="text" id="name-1" maxlength="20" autocomplete="off" placeholder="Partner B"></div>
+      <div class="f take"><label for="take-1">Take-home pay</label><div class="money"><span aria-hidden="true">$</span><input id="take-1" inputmode="decimal" autocomplete="off" aria-describedby="take-1-err take-hint conv-1"></div></div>
+      <p class="err" id="take-1-err" hidden></p>
+      <p class="conv" id="conv-1"></p>
+      <div class="f freq"><label for="freq-1" class="visually-hidden">Partner B is paid this amount</label><select id="freq-1" autocomplete="off"><option value="monthly">a month</option><option value="twiceMonthly">twice a month</option><option value="biweekly">every 2 weeks</option><option value="weekly">a week</option><option value="yearly">a year</option></select></div>
+    </div>
+    <details class="more" id="gross-more"><summary>Add gross pay <small>optional</small></summary>
+      <p class="note">Gross pay is before taxes and deductions. Type it as a monthly amount, however often you're paid. You only need it to split by gross pay instead of take-home.</p>
+      <div class="pair">
+        <div><label for="gross-0"><span data-name="0">Partner A</span>, gross a month</label><div class="money"><span aria-hidden="true">$</span><input id="gross-0" inputmode="decimal" autocomplete="off" aria-describedby="gross-0-err"></div><p class="err" id="gross-0-err" hidden></p></div>
+        <div><label for="gross-1"><span data-name="1">Partner B</span>, gross a month</label><div class="money"><span aria-hidden="true">$</span><input id="gross-1" inputmode="decimal" autocomplete="off" aria-describedby="gross-1-err"></div><p class="err" id="gross-1-err" hidden></p></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="h-shared">
+    <h2 id="h-shared"><span class="step" aria-hidden="true">2</span>What you share</h2>
+    <div class="group">
+      <h3 id="h-bills"><i class="k bills" aria-hidden="true"></i>Shared bills, each month</h3>
+      <ul class="lines" id="bills" aria-labelledby="h-bills"></ul>
+      <div class="group-foot"><button type="button" class="add" id="add-bill">+ Add a bill</button><p>Bills <b id="sub-bills">$0.00</b></p></div>
+    </div>
+    <div class="group">
+      <h3 id="h-goals"><i class="k savings" aria-hidden="true"></i>Shared savings <small>optional</small></h3>
+      <div id="goals" role="group" aria-labelledby="h-goals"></div>
+      <div class="group-foot"><button type="button" class="add" id="add-goal">+ Add a goal</button><p>Savings <b id="sub-savings">$0.00</b></p></div>
+    </div>
+    <p class="total"><span>Shared total</span><b id="sub-total">$0.00 a month</b></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-own">
+    <h2 id="h-own"><span class="step" aria-hidden="true">3</span>Your own costs <small>optional</small></h2>
+    <details class="more" id="own-more"><summary id="own-sum">Add costs only one of you pays</summary>
+      <p class="note">Like a student loan or a car payment. They're never split. They only change what you have left.</p>
+      <h3><span data-name="0">Partner A</span></h3><ul class="lines" id="own-0"></ul><button type="button" class="add" id="add-own-0">+ Add a cost</button>
+      <h3><span data-name="1">Partner B</span></h3><ul class="lines" id="own-1"></ul><button type="button" class="add" id="add-own-1">+ Add a cost</button>
+    </details>
+  </section>
+</div>
+
+<section class="card results" id="results" aria-labelledby="h-cmp">
+  <h2 id="h-cmp" tabindex="-1"><span class="step" aria-hidden="true">4</span>Compare four ways</h2>
+  <div id="notices"></div>
+  <div id="empty"><p>Add your pay and at least one shared cost. Your numbers show up here for all four ways:</p>
+    <ul class="ways4"><li><b>50/50</b><span>You each pay half.</span></li><li><b>By income</b><span>You each pay the same share of your pay.</span></li><li><b>Equal left over</b><span>You each have the same amount left.</span></li><li><b>Custom</b><span>You choose the percentages.</span></li></ul></div>
+  <div id="shown" hidden>
+    <p class="sharing" id="sharing"></p>
+    <button type="button" class="add" id="parts" aria-expanded="false" aria-controls="table" hidden>Show bills and savings</button>
+    <table id="table"><caption class="visually-hidden">Four ways to split your shared costs, each month</caption></table>
+    <p class="note" id="left-note">“Left” is take-home pay minus only the costs you entered. It isn't all spending money: anything you didn't enter still has to come out of it.</p>
+  </div>
+  <div id="ways">
+  <h3 class="ways-h">Look closer or adjust</h3>
+  <details class="more way" data-m="equal"><summary><span>50/50</span><em class="mark" hidden></em></summary>
+    <p class="rule"></p><div class="body"></div>
+    <p class="know">Your payments are equal. If your pays are different, what you have left is not.</p></details>
+  <details class="more way" data-m="proportional"><summary><span>By income</span><em class="mark" hidden></em></summary>
+    <p class="rule"></p>
+    <fieldset class="basis"><legend>Which pay should it use?</legend>
+      <label class="pick"><input type="radio" name="basis" id="basis-take" value="takeHome" autocomplete="off" checked>Take-home</label>
+      <label class="pick"><input type="radio" name="basis" id="basis-gross" value="gross" autocomplete="off" aria-describedby="basis-hint">Gross</label>
+      <p class="note" id="basis-hint"></p></fieldset>
+    <div class="body"></div>
+    <p class="know">Your payments take an equal share of your pay. If your pays are different, your payments and what you have left usually aren't equal.</p></details>
+  <details class="more way" data-m="equalRemaining"><summary><span>Equal left over</span><em class="mark" hidden></em></summary>
+    <p class="rule"></p>
+    <label class="check" for="inc-own"><input type="checkbox" id="inc-own" autocomplete="off" aria-describedby="inc-hint">Count our own costs too</label>
+    <p class="note" id="inc-hint">Off: only shared costs count. On: you each have the same left after your own costs as well.</p>
+    <div class="body"></div>
+    <p class="know">What you have left is equal, when a split can do that. If your pays are different, your payments are not.</p></details>
+  <details class="more way" data-m="custom"><summary><span>Custom</span><em class="mark" hidden></em></summary>
+    <p class="rule"></p>
+    <div class="pair pcts">
+      <div><label for="custom-0"><span data-name="0">Partner A</span> pays</label><div class="money"><input id="custom-0" inputmode="decimal" autocomplete="off" value="50" aria-describedby="custom-0-err pct-hint"><span aria-hidden="true">%</span></div><p class="err" id="custom-0-err" hidden></p></div>
+      <div><label for="custom-1"><span data-name="1">Partner B</span> pays</label><div class="money"><input id="custom-1" inputmode="decimal" autocomplete="off" value="50" aria-describedby="custom-1-err pct-hint"><span aria-hidden="true">%</span></div><p class="err" id="custom-1-err" hidden></p></div>
+    </div>
+    <label for="slider" class="slide-l">Or slide to set both</label>
+    <input type="range" id="slider" min="0" max="100" step="1" value="50" autocomplete="off">
+    <button type="button" class="add" id="fix" hidden></button>
+    <p class="note" id="pct-hint">It starts at 50/50 only because it has to start somewhere. It isn't a suggestion. One decimal place is fine, like 46.2.</p>
+    <div class="body"></div>
+    <p class="know">Your payments follow the percentages you type. Depending on those, your payments and what you have left can be equal or not.</p></details>
+  </div>
+  <p class="visually-hidden" id="status" role="status"></p>
+
+  <div class="copy" id="copy">
+    <h3>Copy to share</h3>
+    <p class="err" id="copy-why" tabindex="-1"></p>
+    <div class="copy-one">
+      <h4>Only what you each put in</h4>
+      <label for="pick-way">Which way did you choose?</label>
+      <select id="pick-way" autocomplete="off" aria-describedby="reveal"><option value="">Choose a way</option><option value="equal">50/50</option><option value="proportional">By income</option><option value="equalRemaining">Equal left over</option><option value="custom">Custom</option></select>
+      <p class="reveal" id="reveal"></p>
+      <p class="reveal" id="short" hidden></p>
+      <button type="button" class="btn-s" id="copy-simple" aria-describedby="reveal short copy-why">Copy contributions only</button>
+      <p class="said" id="said-simple" role="status"></p>
+      <details class="more" id="see-simple"><summary>See the text</summary><textarea id="text-simple" readonly aria-label="Contributions-only text" autocomplete="off"></textarea></details>
+    </div>
+    <div class="copy-one">
+      <h4>Everything</h4>
+      <p class="note">All four ways, plus your pay, own costs and what's left. Share it only with someone you want to see all of that.</p>
+      <button type="button" class="btn-s" id="copy-full" aria-describedby="copy-why">Copy the full summary</button>
+      <p class="said" id="said-full" role="status"></p>
+      <details class="more" id="see-full"><summary>See the text</summary><textarea id="text-full" readonly aria-label="Full summary text" autocomplete="off"></textarea></details>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="card talk" id="talk" aria-labelledby="h-talk">
+  <h2 id="h-talk">Choose together</h2>
+  <p>None of the four is the “right” one. These questions can help you pick.</p>
+  <div class="cols">
+    <div><h3>Ask each other</h3><ul>
+      <li>What do you like about each way? What bothers you?</li>
+      <li>Will you each have enough left for your own needs?</li>
+      <li>Does one of you do more unpaid work, like childcare or running the home?</li>
+      <li>Do you want to try one way for a few months first?</li></ul></div>
+    <div><h3>Look at it again when</h3><ul>
+      <li>one of you changes jobs, or your pay changes</li>
+      <li>you move</li>
+      <li>you have a baby</li>
+      <li>you pay off a debt</li>
+      <li>you reach a date you both picked, like six months from now</li></ul></div>
+  </div>
+  <details class="more"><summary>Joint accounts, separate, or both?</summary>
+    <p>How you split costs and where you keep money are two choices. Any of these can go with any split.</p>
+    <dl><dt>Joint</dt><dd>Pay goes into shared accounts. Easier to see everything in one place. You'd agree on how personal spending works.</dd>
+    <dt>Separate</dt><dd>You each keep your own accounts and pay your part. Personal spending stays apart. You'd agree on how shared bills get paid.</dd>
+    <dt>Both</dt><dd>One joint account for shared costs, plus your own accounts. Shared and personal money each have a place. There are more accounts to keep up with.</dd></dl></details>
+  <details class="more"><summary>How we do the math</summary><ul>
+    <li><b>Shared total</b> = shared bills + shared savings. Each person's payment covers both in the same proportion.</li>
+    <li><b>Monthly pay:</b> every 2 weeks is 26 paychecks a year, weekly is 52. We divide the year by 12.</li>
+    <li><b>Savings goals:</b> target ÷ months, rounded up to the next cent so you reach it. The last month can be smaller, or you can stop once you're there.</li>
+    <li><b>Odd cents:</b> payments always add up exactly. If a cent can't be split evenly, it goes to the first partner. “Equal” means to the nearest cent.</li>
+    <li><b>Not included:</b> taxes, benefits, debts you didn't enter, or the law where you live.</li></ul></details>
+  <details class="more"><summary>Your privacy here</summary><ul>
+    <li>This calculator doesn't save what you type or send it anywhere, and it never goes in the page address.</li>
+    <li>Our <a href="../../blueprint/">Savings Blueprint</a> is different: it does save your plan, on your own device only, so you can come back to it.</li>
+    <li>Your browser may bring back what you typed if you go back, go forward or reload. On a shared device, tap “Clear everything” before you leave.</li>
+    <li>“Only what you each put in” leaves out your pay, but it can't always hide it. With By income or Equal left over, anyone who knows one person's pay can often work out or closely estimate the other's. Custom can do the same if you based the percentages on your pay.</li>
+    <li>Copied text goes to your device's clipboard. Other apps may be able to read it, and some devices share the clipboard with your other devices. Clearing this page doesn't clear the clipboard.</li>
+    <li>The calculator can't control the rest of your device. Browser extensions, screenshots, printing and people nearby can still keep or see your numbers.</li></ul></details>
+  <p class="end"><button type="button" class="add" id="clear">Clear everything</button><span class="said" id="said-clear" role="status"></span></p>
+  <p class="note">This calculator doesn't save your numbers. Copy a summary if you want to keep them. Educational, not financial advice.</p>
+  <p><a class="back" href="../../">← Back to the homepage</a></p>
+</section>
+<button type="button" id="jump">Compare four ways <span aria-hidden="true">↓</span></button>
+</main>
+<script src="app.js"></script>
+
+<footer class="site-foot"><div class="in">
+<p class="foot-brand"><img src="../../assets/logo-on-charcoal.svg" alt="The Expensive Banana" width="254" height="48"></p>
+<p>Your numbers stay on your device: no accounts, no email, no cookies, no analytics, no ads.</p>
+<p><strong>Educational, not financial advice.</strong> Our videos and tools are for education and entertainment. They don't know your full situation; consider professional advice for decisions about your money. Benchmarks are 2025 survey figures, not predictions.</p>
+<nav aria-label="Footer"><a href="../../">Home</a><a href="../../blueprint/">Savings Blueprint</a><a href="../../workbook/">Workbook</a><a href="../../methodology/">Methodology</a><a href="../../privacy/">Privacy</a><a href="https://www.youtube.com/@theexpensivebanana" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@theexpensivebanana" rel="noopener">TikTok</a><a href="https://www.instagram.com/theexpensivebanana/" rel="noopener">Instagram</a></nav>
+<p>© 2026 The Expensive Banana · @theexpensivebanana · theexpensivebanana.com</p>
+</div></footer>
+</body>
+</html>

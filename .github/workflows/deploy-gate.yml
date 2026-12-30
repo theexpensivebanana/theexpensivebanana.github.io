@@ -1,32 +1,36 @@
-# theexpensivebanana.com: deploy only if no visitor can lose saved progress (v3.4, owner + CD 2026-12-27).
+# theexpensivebanana.com: deploy only if no visitor can lose saved progress (since v3.4).
 # Install in the PUBLIC site repo as .github/workflows/deploy-gate.yml, with the tests in .github/site-tests/.
 # Requires Settings › Pages › Build and deployment › Source = "GitHub Actions" (otherwise Pages deploys the branch
 # directly and this gate can't block it). Public repo: Actions minutes are free.
 name: Deploy site (saved-progress gate)
 
+# REHEARSAL: a push to a `rehearsal/**` branch runs every safety check on GitHub, checks that the live site is still exactly the
+# release before it, and never deploys. Only `main` can deploy.
 on:
   push:
-    branches: [main]
+    branches: [main, 'rehearsal/**']
   workflow_dispatch:
 
+# Every job may only read the code. Publishing rights belong to the deploy job alone.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   gate:
     name: Saved-progress gate
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          persist-credentials: false
+          fetch-depth: 0 # the rollback gate recovers every approved older release from history
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -35,20 +39,55 @@ jobs:
         run: |
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
-      - name: Release checks (live storage key, no preview bar, previews isolated)
+      - name: Release checks (live storage key observed in a browser, no preview bar, previews isolated)
         run: node .github/site-tests/release-checks.mjs .
       - name: Previous release (for the rollback check)
         run: |
-          if git rev-parse HEAD~1 >/dev/null 2>&1; then git worktree add ../prev HEAD~1; fi
+          # Fail closed: if the previous release can't be loaded, the comparison can't run, so nothing deploys.
+          git worktree add ../prev HEAD~1
+          test -f ../prev/blueprint/app.js || { echo "::error::Previous release has no Savings Blueprint to compare with. Deployment blocked."; exit 1; }
       - name: Fixture suite (saved data and backups from every released version)
         run: |
-          if [ -f ../prev/blueprint/app.js ]; then PREV="--prev ../prev"; else PREV=""; fi
-          node .github/site-tests/fixture-gate.mjs --root . --fixtures .github/site-tests/fixtures --backups .github/site-tests/fixtures-backups $PREV
+          node .github/site-tests/fixture-gate.mjs --root . --fixtures .github/site-tests/fixtures --backups .github/site-tests/fixtures-backups --prev ../prev
+      - name: Rollback compatibility (newer → older → newer, every approved rollback target; permanent requirement)
+        run: |
+          node .github/site-tests/rollback-gate.mjs --root . --git . --fixtures .github/site-tests/fixtures --backups .github/site-tests/fixtures-backups --prev ../prev
+      - name: Split Calculator saves nothing, sends nothing, and every link works
+        run: node .github/site-tests/split-gate.mjs --root . --fixtures .github/site-tests/fixtures
+
+  live:
+    name: Live site matches the last release
+    if: startsWith(github.ref, 'refs/heads/rehearsal/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The last release (the commit before this one)
+        run: |
+          git worktree add ../prev HEAD~1
+          test -f ../prev/blueprint/app.js || { echo "::error::No previous release to compare the live site with."; exit 1; }
+      - name: Every live file is byte for byte the last release (read-only)
+        run: node .github/site-tests/live-compare.mjs ../prev https://theexpensivebanana.com
+      - name: Live pages, planner and downloads answer as the last release (read-only)
+        run: node .github/site-tests/smoke.mjs https://theexpensivebanana.com ../prev
 
   deploy:
     name: Deploy to GitHub Pages
     needs: gate
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -68,6 +107,7 @@ jobs:
   smoke:
     name: Live smoke test
     needs: deploy
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

@@ -1,0 +1,41 @@
+{
+ "version": "v3.5.0",
+ "commit": "40d9f4f5",
+ "scenario": "v34-backup-reminded",
+ "capturedAt": "2026-12-30T07:17:01.649Z",
+ "storage": {
+  "teb-blueprint-v2": "{\"path\":\"goal\",\"balance\":\"\",\"mode\":\"bench\",\"pop\":\"onePerson\",\"band\":\"all\",\"level\":\"0.5\",\"target\":\"\",\"start\":\"2027-01-01\",\"len\":\"1\",\"unit\":\"years\",\"afford\":\"\",\"affordRhythm\":\"weekly\",\"track\":\"weekly\",\"ticks\":{\"[\\\"goal\\\",\\\"weekly\\\",0,340000,\\\"2027-01-01\\\",52,6539]\":[\"2027-01-01\",\"2027-01-08\",\"2027-01-15\",\"2027-01-22\",\"2027-01-29\"]},\"plans\":{\"pmy9sxzw820x8qp14m2yf1\":{\"id\":\"pmy9sxzw820x8qp14m2yf1\",\"status\":\"active\",\"createdAt\":\"2026-12-30T07:17:00.536Z\",\"frozenAt\":\"2026-12-30T07:17:00.536Z\",\"engine\":\"planner-2026-12-27\",\"dataRun\":\"52153698032\",\"legacySig\":\"[\\\"goal\\\",\\\"weekly\\\",0,340000,\\\"2027-01-01\\\",52,6539]\",\"inputs\":{\"path\":\"goal\",\"balance\":\"\",\"mode\":\"bench\",\"pop\":\"onePerson\",\"band\":\"all\",\"level\":\"0.5\",\"target\":\"\",\"start\":\"2027-01-01\",\"len\":\"1\",\"unit\":\"years\",\"afford\":\"\",\"affordRhythm\":\"weekly\",\"track\":\"weekly\"},\"view\":{\"gapText\":\"New savings needed: $3,400 (from $0 to $3,400) in 1 year.\",\"amounts\":[{\"per\":\"$65.39\",\"label\":\"a week\",\"small\":\"52 deposits · done Dec 24, 2027\"},{\"per\":\"$130.77\",\"label\":\"every 2 weeks\",\"small\":\"26 deposits · done Dec 17, 2027\"},{\"per\":\"$283.34\",\"label\":\"a month\",\"small\":\"12 deposits · done Dec 1, 2027\"}],\"affordOut\":\"\",\"affordCompare\":\"\",\"trackOptions\":[{\"id\":\"weekly\",\"label\":\"$65.39 a week (1 year)\"},{\"id\":\"biweekly\",\"label\":\"$130.77 every 2 weeks (1 year)\"},{\"id\":\"monthly\",\"label\":\"$283.34 a month (1 year)\"}],\"targetLine\":\"Target: $3,400 · the middle (50th percentile) for single adults, no kids, all ages (2025 survey)\"},\"trackId\":\"weekly\",\"trackLabel\":\"$65.39 a week (1 year)\",\"rhythm\":\"weekly\",\"balanceCents\":0,\"targetCents\":340000,\"gapCents\":340000,\"start\":\"2027-01-01\",\"rows\":[[\"2027-01-01\",6539],[\"2027-01-08\",6539],[\"2027-01-15\",6539],[\"2027-01-22\",6539],[\"2027-01-29\",6539],[\"2027-02-05\",6539],[\"2027-02-12\",6539],[\"2027-02-19\",6539],[\"2027-02-26\",6539],[\"2027-03-05\",6539],[\"2027-03-12\",6539],[\"2027-03-19\",6539],[\"2027-03-26\",6539],[\"2027-04-02\",6539],[\"2027-04-09\",6539],[\"2027-04-16\",6539],[\"2027-04-23\",6539],[\"2027-04-30\",6539],[\"2027-05-07\",6539],[\"2027-05-14\",6539],[\"2027-05-21\",6539],[\"2027-05-28\",6539],[\"2027-06-04\",6539],[\"2027-06-11\",6539],[\"2027-06-18\",6539],[\"2027-06-25\",6539],[\"2027-07-02\",6539],[\"2027-07-09\",6539],[\"2027-07-16\",6539],[\"2027-07-23\",6539],[\"2027-07-30\",6539],[\"2027-08-06\",6539],[\"2027-08-13\",6539],[\"2027-08-20\",6539],[\"2027-08-27\",6539],[\"2027-09-03\",6539],[\"2027-09-10\",6539],[\"2027-09-17\",6539],[\"2027-09-24\",6539],[\"2027-10-01\",6539],[\"2027-10-08\",6539],[\"2027-10-15\",6539],[\"2027-10-22\",6539],[\"2027-10-29\",6539],[\"2027-11-05\",6539],[\"2027-11-12\",6539],[\"2027-11-19\",6539],[\"2027-11-26\",6539],[\"2027-12-03\",6539],[\"2027-12-10\",6539],[\"2027-12-17\",6539],[\"2027-12-24\",6511]],\"miles\":[[0.25,85000,\"2027-03-26\"],[0.5,170000,\"2027-06-25\"],[0.75,255000,\"2027-09-24\"],[1,340000,\"2027-12-24\"]],\"ticks\":[\"2027-01-01\",\"2027-01-08\",\"2027-01-15\",\"2027-01-22\",\"2027-01-29\"],\"checksum\":\"9d189656\"}},\"activePlanId\":\"pmy9sxzw820x8qp14m2yf1\",\"schemaVersion\":3,\"appVersion\":\"v3.4\",\"legacyMirror\":{\"planId\":\"pmy9sxzw820x8qp14m2yf1\",\"sig\":\"[\\\"goal\\\",\\\"weekly\\\",0,340000,\\\"2027-01-01\\\",52,6539]\",\"ticks\":[\"2027-01-01\",\"2027-01-08\",\"2027-01-15\",\"2027-01-22\",\"2027-01-29\"]},\"backupInfo\":{\"sinceLast\":5}}"
+ },
+ "expect": {
+  "path": "goal",
+  "balance": "",
+  "targetLine": "Target: $3,400 · the middle (50th percentile) for single adults, no kids, all ages (2025 survey)",
+  "amounts": [
+   "$65.39a week52 deposits · done Dec 24, 2027",
+   "$130.77every 2 weeks26 deposits · done Dec 17, 2027",
+   "$283.34a month12 deposits · done Dec 1, 2027"
+  ],
+  "next": "Next deposit: Feb 5, 2027 · save $65.39",
+  "progress": "Saved so far: $326.95 of $3,400 (9%). Balance if all ticked deposits are in: $326.95.",
+  "rows": 52,
+  "ticked": 5,
+  "tickedDates": [
+   "Jan 1, 2027 · save $65.39→ $65.39",
+   "Jan 8, 2027 · save $65.39→ $130.78",
+   "Jan 15, 2027 · save $65.39→ $196.17",
+   "Jan 22, 2027 · save $65.39→ $261.56",
+   "Jan 29, 2027 · save $65.39→ $326.95"
+  ],
+  "locked": true,
+  "lockMsg": "Tracking in progress: 5 deposits ticked. Your plan is locked so your progress stays accurate.",
+  "track": "weekly",
+  "affordOut": "",
+  "miles": [
+   "25% · $850On plan: Mar 26, 2027",
+   "50% · $1,700On plan: Jun 25, 2027",
+   "75% · $2,550On plan: Sep 24, 2027",
+   "100% · $3,400On plan: Dec 24, 2027"
+  ],
+  "breakdown": ""
+ }
+}

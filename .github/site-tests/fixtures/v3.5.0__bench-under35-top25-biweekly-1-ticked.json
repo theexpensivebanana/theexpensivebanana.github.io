@@ -1,0 +1,37 @@
+{
+ "version": "v3.5.0",
+ "commit": "40d9f4f5",
+ "scenario": "bench-under35-top25-biweekly-1-ticked",
+ "capturedAt": "2026-12-30T07:16:50.137Z",
+ "storage": {
+  "teb-blueprint-v2": "{\"path\":\"goal\",\"balance\":\"\",\"mode\":\"bench\",\"pop\":\"onePerson\",\"band\":\"under35\",\"level\":\"0.75\",\"target\":\"\",\"start\":\"2027-01-01\",\"len\":\"1\",\"unit\":\"years\",\"afford\":\"\",\"affordRhythm\":\"weekly\",\"track\":\"biweekly\",\"ticks\":{\"[\\\"goal\\\",\\\"biweekly\\\",0,1200000,\\\"2027-01-01\\\",26,46154]\":[\"2027-01-01\"]},\"plans\":{\"pmy9sxrl918p42yo12ilsq2\":{\"id\":\"pmy9sxrl918p42yo12ilsq2\",\"status\":\"active\",\"createdAt\":\"2026-12-30T07:16:49.773Z\",\"frozenAt\":\"2026-12-30T07:16:49.776Z\",\"engine\":\"planner-2026-12-27\",\"dataRun\":\"52153698032\",\"legacySig\":\"[\\\"goal\\\",\\\"biweekly\\\",0,1200000,\\\"2027-01-01\\\",26,46154]\",\"inputs\":{\"path\":\"goal\",\"balance\":\"\",\"mode\":\"bench\",\"pop\":\"onePerson\",\"band\":\"under35\",\"level\":\"0.75\",\"target\":\"\",\"start\":\"2027-01-01\",\"len\":\"1\",\"unit\":\"years\",\"afford\":\"\",\"affordRhythm\":\"weekly\",\"track\":\"biweekly\"},\"view\":{\"gapText\":\"New savings needed: $12,000 (from $0 to $12,000) in 1 year.\",\"amounts\":[{\"per\":\"$230.77\",\"label\":\"a week\",\"small\":\"52 deposits · done Dec 24, 2027\"},{\"per\":\"$461.54\",\"label\":\"every 2 weeks\",\"small\":\"26 deposits · done Dec 17, 2027\"},{\"per\":\"$1,000.00\",\"label\":\"a month\",\"small\":\"12 deposits · done Dec 1, 2027\"}],\"affordOut\":\"\",\"affordCompare\":\"\",\"trackOptions\":[{\"id\":\"weekly\",\"label\":\"$230.77 a week (1 year)\"},{\"id\":\"biweekly\",\"label\":\"$461.54 every 2 weeks (1 year)\"},{\"id\":\"monthly\",\"label\":\"$1,000.00 a month (1 year)\"}],\"targetLine\":\"Target: $12,000 · top 25% (75th percentile) for single adults, no kids, under 35 (2025 survey)\"},\"trackId\":\"biweekly\",\"trackLabel\":\"$461.54 every 2 weeks (1 year)\",\"rhythm\":\"biweekly\",\"balanceCents\":0,\"targetCents\":1200000,\"gapCents\":1200000,\"start\":\"2027-01-01\",\"rows\":[[\"2027-01-01\",46154],[\"2027-01-15\",46154],[\"2027-01-29\",46154],[\"2027-02-12\",46154],[\"2027-02-26\",46154],[\"2027-03-12\",46154],[\"2027-03-26\",46154],[\"2027-04-09\",46154],[\"2027-04-23\",46154],[\"2027-05-07\",46154],[\"2027-05-21\",46154],[\"2027-06-04\",46154],[\"2027-06-18\",46154],[\"2027-07-02\",46154],[\"2027-07-16\",46154],[\"2027-07-30\",46154],[\"2027-08-13\",46154],[\"2027-08-27\",46154],[\"2027-09-10\",46154],[\"2027-09-24\",46154],[\"2027-10-08\",46154],[\"2027-10-22\",46154],[\"2027-11-05\",46154],[\"2027-11-19\",46154],[\"2027-12-03\",46154],[\"2027-12-17\",46150]],\"miles\":[[0.25,300000,\"2027-03-26\"],[0.5,600000,\"2027-06-18\"],[0.75,900000,\"2027-09-24\"],[1,1200000,\"2027-12-17\"]],\"ticks\":[\"2027-01-01\"],\"checksum\":\"d7277ac3\"}},\"activePlanId\":\"pmy9sxrl918p42yo12ilsq2\",\"schemaVersion\":3,\"appVersion\":\"v3.4\",\"legacyMirror\":{\"planId\":\"pmy9sxrl918p42yo12ilsq2\",\"sig\":\"[\\\"goal\\\",\\\"biweekly\\\",0,1200000,\\\"2027-01-01\\\",26,46154]\",\"ticks\":[\"2027-01-01\"]},\"backupInfo\":{\"sinceLast\":1}}"
+ },
+ "expect": {
+  "path": "goal",
+  "balance": "",
+  "targetLine": "Target: $12,000 · top 25% (75th percentile) for single adults, no kids, under 35 (2025 survey)",
+  "amounts": [
+   "$230.77a week52 deposits · done Dec 24, 2027",
+   "$461.54every 2 weeks26 deposits · done Dec 17, 2027",
+   "$1,000.00a month12 deposits · done Dec 1, 2027"
+  ],
+  "next": "Next deposit: Jan 15, 2027 · save $461.54",
+  "progress": "Saved so far: $461.54 of $12,000 (3%). Balance if all ticked deposits are in: $461.54.",
+  "rows": 26,
+  "ticked": 1,
+  "tickedDates": [
+   "Jan 1, 2027 · save $461.54→ $461.54"
+  ],
+  "locked": true,
+  "lockMsg": "Tracking in progress: 1 deposit ticked. Your plan is locked so your progress stays accurate.",
+  "track": "biweekly",
+  "affordOut": "",
+  "miles": [
+   "25% · $3,000On plan: Mar 26, 2027",
+   "50% · $6,000On plan: Jun 18, 2027",
+   "75% · $9,000On plan: Sep 24, 2027",
+   "100% · $12,000On plan: Dec 17, 2027"
+  ],
+  "breakdown": ""
+ }
+}
