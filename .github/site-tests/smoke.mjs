@@ -5,8 +5,9 @@
  * Usage: node smoke.mjs https://theexpensivebanana.com [repoRoot]
  */
 import {createHash} from 'node:crypto';
-import {readFileSync} from 'node:fs';
+import {existsSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {mentionsLiveKey} from './lib.mjs';
 
 const base = (process.argv[2] ?? 'https://theexpensivebanana.com').replace(/\/$/, '');
 const repo = process.argv[3] ?? '.';
@@ -26,7 +27,12 @@ for (let attempt = 1; attempt <= 6; attempt++) {
   const app = await get('/blueprint/app.js');
   const local = readFileSync(join(repo, 'blueprint/app.js'));
   check('live planner bundle = the deployed commit', app.status === 200 && sha(app.buf) === sha(local), `${sha(app.buf).slice(0, 12)} vs ${sha(local).slice(0, 12)}`);
-  check('live planner uses the live storage key, never the preview one', app.buf.toString().includes('"teb-"') && !app.buf.toString().includes('teb-preview'));
+  check('live planner uses the live storage key, never the preview one', mentionsLiveKey(app.buf.toString()) && !app.buf.toString().includes('teb-preview'));
+  // the Split Calculator, once it is part of the release being checked
+  if (existsSync(join(repo, 'money-together/split/index.html'))) for (const f of ['index.html', 'app.js', 'style.css']) {
+    const r = await get(`/money-together/split/${f === 'index.html' ? '' : f}`);
+    check(`live Split Calculator ${f} = the deployed commit`, r.status === 200 && sha(r.buf) === sha(readFileSync(join(repo, 'money-together/split', f))), String(r.status));
+  }
   const pdf = await get('/downloads/savings-action-plan.pdf');
   check('workbook PDF downloads (3 pages)', pdf.status === 200 && pdf.buf.subarray(0, 4).toString() === '%PDF' && (pdf.buf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length === 3);
   for (const n of [1, 2, 3]) { const r = await get(`/assets/workbook/page-${n}-thumb.png`); check(`workbook preview ${n}`, r.status === 200 && r.type.includes('png')); }
