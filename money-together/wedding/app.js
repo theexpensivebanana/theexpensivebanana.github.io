@@ -1,5 +1,16 @@
 "use strict";
 (() => {
+  // src/site/exampleTag.ts
+  var exampleTag = (shown, untouched) => shown ? untouched ? "Example numbers" : "Example numbers, with your changes" : "", exampleLine = (shown, untouched) => shown ? untouched ? `EXAMPLE NUMBERS (not a real household)
+
+` : `BASED ON EXAMPLE NUMBERS, with changes
+
+` : "";
+  function showExampleTag(shown, untouched) {
+    let n = document.getElementById("ex-tag"), t = exampleTag(shown, untouched);
+    n && (n.hidden = !t, n.textContent !== t && (n.textContent = t));
+  }
+
   // src/finance/split.ts
   var LIMITS = { maxMoney: 1e8, maxTarget: 1e9, minMonths: 1, maxMonths: 120, maxBills: 20, maxOwn: 10, maxGoals: 5, maxName: 20, maxLabel: 40 };
   var divRoundHalfUp = (num, den) => Number((2n * BigInt(num) + BigInt(den)) / (2n * BigInt(den)));
@@ -544,7 +555,8 @@
       let t2 = $("table");
       t2.replaceChildren(t2.caption), $("timeline").replaceChildren();
     }
-    let next = summary(e), t = $("text-copy");
+    showExampleTag(!$("example-note").hidden, untouched);
+    let said2 = summary(e), next = said2 && exampleLine(!$("example-note").hidden, untouched) + said2, t = $("text-copy");
     next !== text && (text = next, t.value = next, setText($("said-copy"), "")), setText($("copy-why"), e.copyBlocked ? `Can't copy yet. ${e.copyBlocked}` : ""), $("copy-it").setAttribute("aria-disabled", String(e.copyBlocked !== null)), $("see-copy").hidden = e.copyBlocked !== null, announce(e);
   }
   function fill(f) {
@@ -553,7 +565,9 @@
     }), select("month").value = f.month, select("year").value = f.year, input(`borrow-${f.borrow}`).checked = !0, input(`much-${f.howMuch}`).checked = !0, $("goals").replaceChildren(), f.goals.forEach(addGoal), $("said-clear").textContent = "", render();
   }
   var exampleShown = (on) => {
-    $("example-note").hidden = !on, $("example").hidden = on, $("example-ask").hidden = !0;
+    $("example-note").hidden = !on, $("example").hidden = on, $("example-ask").hidden = !0, render();
+  }, restored = () => {
+    $("example-note").hidden && sameForm(readForm(), exampleFor(today())) && exampleShown(!0);
   }, clearAll = () => {
     emptied.length = 0;
     for (let k of Object.keys(held)) delete held[k];
@@ -646,4 +660,6 @@
   window.addEventListener("pageshow", () => {
     render(), window.setTimeout(render, 0), placeJump();
   });
+  window.addEventListener("load", restored);
+  window.addEventListener("pageshow", restored);
 })();

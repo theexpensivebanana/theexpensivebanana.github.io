@@ -97,6 +97,7 @@
 
 <section class="card results" id="results" aria-labelledby="h-cmp">
   <h2 id="h-cmp" tabindex="-1"><span class="step" aria-hidden="true">4</span>Compare four ways</h2>
+  <p class="ex-tag" id="ex-tag" hidden></p>
   <div id="notices"></div>
   <div id="empty"><p>Add your pay and at least one shared cost. Your numbers show up here for all four ways:</p>
     <ul class="ways4"><li><b>50/50</b><span>You each pay half.</span></li><li><b>By income</b><span>You each pay the same share of your pay.</span></li><li><b>Equal left over</b><span>You each have the same amount left.</span></li><li><b>Custom</b><span>You choose the percentages.</span></li></ul></div>
@@ -188,7 +189,7 @@
   <details class="more"><summary>How we do the math</summary><ul>
     <li><b>Shared total</b> = shared bills + shared savings. Each person's payment covers both in the same proportion.</li>
     <li><b>Monthly pay:</b> every 2 weeks is 26 paychecks a year, weekly is 52. We divide the year by 12.</li>
-    <li><b>Savings goals:</b> target ÷ months, rounded up to the next cent so you reach it. The last month can be smaller, or you can stop once you're there.</li>
+    <li><b>Savings goals:</b> what’s already saved comes off the target first. Then (target − already saved) ÷ months, rounded up to the next cent so you reach it. At or past the target, it’s $0 a month. The last month can be smaller, or you can stop once you're there.</li>
     <li><b>Odd cents:</b> payments always add up exactly. If a cent can't be split evenly, it goes to the first partner. “Equal” means to the nearest cent.</li>
     <li><b>Not included:</b> taxes, benefits, debts you didn't enter, or the law where you live.</li></ul></details>
   <details class="more"><summary>Your privacy here</summary><ul>

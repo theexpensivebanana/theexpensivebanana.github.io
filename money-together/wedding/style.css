@@ -170,3 +170,7 @@
 .wvf .stack1 .when-row.heads > .date{display:none}
 /* the shared header's logo is 311px wide at least; at 200% zoom a phone has about 195 */
 @media (max-width:319px){:is(header,footer) :is(img,svg,a){max-width:100%}:is(header,footer) img{height:auto}.site-head nav{flex-wrap:wrap;height:auto}}
+
+/* example numbers are labelled before the figures, on screen and in print */
+.wvf .ex-tag{display:inline-block;margin:0 0 10px;border:2px solid var(--ink);border-radius:999px;padding:3px 12px;background:#fff;font-size:14px;font-weight:700}
+.wvf .ex-tag[hidden]{display:none}

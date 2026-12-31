@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Debt Payoff Planner · Compare two ways to pay off debt · The Expensive Banana</title>
+<meta name="description" content="List what you owe, add any extra you can pay, and compare highest rate first (debt avalanche) with smallest balance first (debt snowball). For one person or two. Free, no sign-up, and we never see your numbers.">
+<link rel="canonical" href="https://theexpensivebanana.com/debt-payoff/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Expensive Banana">
+<meta property="og:title" content="Debt Payoff Planner · Compare two ways to pay off debt · The Expensive Banana">
+<meta property="og:description" content="List what you owe, add any extra you can pay, and compare highest rate first (debt avalanche) with smallest balance first (debt snowball). For one person or two. Free, no sign-up, and we never see your numbers.">
+<meta property="og:url" content="https://theexpensivebanana.com/debt-payoff/">
+<meta property="og:image" content="https://theexpensivebanana.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Expensive Banana: free money tools with numbers you can check">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Debt Payoff Planner · Compare two ways to pay off debt · The Expensive Banana">
+<meta name="twitter:description" content="List what you owe, add any extra you can pay, and compare highest rate first (debt avalanche) with smallest balance first (debt snowball). For one person or two. Free, no sign-up, and we never see your numbers.">
+<meta name="twitter:image" content="https://theexpensivebanana.com/assets/share.png">
+<meta name="theme-color" content="#24242F">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head"><a class="brand" href="../"><img src="../assets/logo-on-charcoal.svg" alt="The Expensive Banana" width="340" height="64"></a>
+<nav aria-label="Site"><a class="n-home" href="../">Home</a><a class="n-blueprint" href="../blueprint/"><span class="wide">Savings&nbsp;</span>Blueprint</a><a class="n-together" href="../money-together/">Money Together</a><a class="n-workbook" href="../workbook/">Workbook</a><a class="n-methodology" href="../methodology/">Methodology</a></nav></header>
+<main class="split subs debts" id="debts">
+<div class="intro">
+  <div class="intro-in">
+    <h1>Debt Payoff Planner</h1>
+    <p class="lede">Estimate when your debts could be gone, two ways. On your own or with someone, and whatever you owe.</p>
+    <p class="trust">Free · No sign-up · We never see or save your numbers</p>
+    <p class="start" id="example-line"><button type="button" class="add" id="example">Try an example</button><span id="example-ask" hidden>Replace what you typed? <button type="button" class="link" id="example-yes">Yes</button> <button type="button" class="link" id="example-no">No</button></span><span id="example-note" hidden><span id="example-says">These are example numbers.</span> <button type="button" class="link" id="example-clear">Clear them</button></span></p>
+  </div>
+</div>
+<noscript><p class="wrap-note">This planner needs JavaScript. It runs only on your device. The help links below work without it.</p></noscript>
+<div class="layout">
+<form class="inputs" id="form" autocomplete="off">
+  <section class="card" aria-labelledby="h1a"><h2 id="h1a"><span class="step" aria-hidden="true">1</span>What you owe</h2>
+    <p class="note">Your statements or loan papers show these numbers.</p>
+    <p class="note"><b>Which rate?</b> For a credit card, use the APR for the balance you’re listing. For a loan, use the yearly interest rate in your contract, not the APR: a loan’s <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loan-interest-rate-and-the-apr-en-733/" rel="noopener">APR can include fees</a>, and this planner doesn’t count fees.</p>
+    <p class="note">Planning with someone? List only what you’d each like to include. Adding a debt here doesn’t change who owes it.</p>
+    <ul class="rows" id="rows"></ul>
+    <button type="button" class="add" id="add">+ Add another debt</button>
+  </section>
+  <section class="card" aria-labelledby="h2a" id="extra-box"><h2 id="h2a"><span class="step" aria-hidden="true">2</span>Anything extra</h2>
+    <label for="extra">Extra you could pay each month <small>optional</small></label>
+    <div class="money"><span aria-hidden="true">$</span><input id="extra" inputmode="decimal" autocomplete="off" aria-describedby="extra-err extra-hint"></div><p class="err" id="extra-err" hidden></p>
+    <p class="note" id="extra-hint">On top of all the minimums, after your basics. $0 is fine: the planner still moves each finished payment on to the next debt.</p>
+    <button type="button" class="add" id="go" hidden>See results ↓</button>
+  </section>
+</form>
+<section class="results card" id="results" aria-labelledby="h-res"><h2 id="h-res" tabindex="-1">Two ways to pay it off</h2>
+  <p class="ex-tag" id="ex-tag" hidden></p>
+  <p class="visually-hidden" role="status" id="status"></p>
+  <div id="empty"><p>Add one debt with its rate and minimum payment to start.</p></div>
+  <div id="notices"></div>
+  <div id="shown" hidden>
+    <p id="sum"></p>
+    <p class="note"><b>These are estimates.</b> Your real dates and interest will differ.</p>
+    <div class="ways2" id="ways"></div>
+    <p id="compare"></p>
+    <p class="note" id="minimums"></p>
+    <fieldset class="seg pickorder no-print"><legend>Show the details for</legend>
+      <label class="pick"><input type="radio" name="order" id="order-rate" value="rate" checked>Highest rate first</label>
+      <label class="pick"><input type="radio" name="order" id="order-small" value="small">Smallest balance first</label></fieldset>
+    <div id="plans"></div>
+    <p class="print-only"><b>What these estimates assume:</b> no new charges, no fees, and rates and minimums that don’t change. Interest is the yearly rate ÷ 12, added once a month. Finished payments move on to the next debt. If payments are hard, call your lender first, and be wary of anyone who wants money up front. General information, not financial advice. theexpensivebanana.com</p>
+    <p class="no-print"><button type="button" class="add" id="print">Print my plan</button></p>
+  </div>
+</section>
+</div>
+<section class="talk"><div class="card">
+  <h2>If payments are hard right now</h2>
+  <ul class="plain">
+    <li><b>Start with what keeps you safe:</b> housing, utilities, food, medicine, and getting to work. This planner isn’t meant to come before those.</li>
+    <li><b>Call before you miss a payment.</b> Ask your lender what help it offers, and get any new plan in writing.</li>
+    <li><b>Free or low-cost help exists.</b> The Federal Trade Commission explains <a href="https://consumer.ftc.gov/articles/how-get-out-debt" rel="noopener">how to find a real credit counselor</a>, and how <a href="https://www.consumer.ftc.gov/consumer-alerts/2026/03/looking-debt-relief-heres-how-avoid-scam" rel="noopener">to spot a debt relief scam</a>. Be wary of anyone who wants money up front.</li>
+  </ul>
+  <details class="more"><summary>How we do the math</summary><ul>
+    <li><b>Each month:</b> we add interest (yearly rate ÷ 12, to the nearest cent), pay every minimum, then send the rest to one debt at a time.</li>
+    <li><b>Two orders, not one:</b> we show where the extra money goes, and when each debt ends. They can differ, because a large minimum can finish a debt before the extra reaches it.</li>
+    <li><b>The limit:</b> we stop counting at 50 years. If a way isn’t finished by then, we say so and give no totals for it.</li>
+    <li><b>Your monthly total stays the same.</b> When one debt is gone, its payment moves on to the next.</li>
+    <li><b>The order is set once,</b> from the balances and rates you type today.</li>
+    <li><b>What we assume:</b> no new charges, no fees, rates and minimums that don’t change. Card companies usually count interest daily, and card minimums often shrink as you pay, so your statements will differ.</li>
+    <li><b>A low rate that’s about to end?</b> Run it again with the new rate.</li></ul></details>
+  <details class="more"><summary>Good to know</summary><ul>
+    <li>Some loans charge a fee for paying early. Check before you send extra.</li>
+    <li>When you pay extra on a loan, ask for it to go to the balance, not to next month’s payment.</li>
+    <li>Keeping a little cash aside can stop a surprise from going on a card. How much is up to you.</li></ul></details>
+  <p class="note">General information for the U.S., not financial or legal advice. Sources checked December 31, 2026.</p>
+  <p class="no-print"><button type="button" class="add" id="clear">Clear everything</button> <span role="status" id="said-clear"></span></p>
+  <p class="note no-print">Your browser may bring back what you typed if you go back, go forward or reload. On a shared device, tap “Clear everything” before you leave.</p>
+  <a class="back no-print" href="../">← Back to the homepage</a>
+</div></section>
+</main>
+<script src="app.js"></script>
+
+<footer class="site-foot"><div class="in">
+<p class="foot-brand"><img src="../assets/logo-on-charcoal.svg" alt="The Expensive Banana" width="254" height="48"></p>
+<p>Your numbers stay on your device: no accounts, no email, no cookies, no analytics, no ads.</p>
+<p><strong>Educational, not financial advice.</strong> Our videos and tools are for education and entertainment. They don't know your full situation; consider professional advice for decisions about your money. Benchmarks are 2025 survey figures, not predictions.</p>
+<nav aria-label="Footer"><a href="../">Home</a><a href="../blueprint/">Savings Blueprint</a><a href="../money-together/">Money Together</a><a href="../workbook/">Workbook</a><a href="../methodology/">Methodology</a><a href="../privacy/">Privacy</a><a href="https://www.youtube.com/@theexpensivebanana" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@theexpensivebanana" rel="noopener">TikTok</a><a href="https://www.instagram.com/theexpensivebanana/" rel="noopener">Instagram</a></nav>
+<p>© 2026 The Expensive Banana · @theexpensivebanana · theexpensivebanana.com</p>
+</div></footer>
+</body>
+</html>

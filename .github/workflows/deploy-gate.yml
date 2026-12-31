@@ -56,6 +56,12 @@ jobs:
         run: node .github/site-tests/split-gate.mjs --root . --fixtures .github/site-tests/fixtures
       - name: Wedding vs. Your Future saves and sends nothing
         run: node .github/site-tests/wedding-gate.mjs --root . --fixtures .github/site-tests/fixtures
+      - name: If a paycheck stopped saves and sends nothing
+        run: node .github/site-tests/paycheck-gate.mjs --root . --fixtures .github/site-tests/fixtures
+      - name: The everyday tools save and send nothing
+        run: node .github/site-tests/everyday-gate.mjs --root . --fixtures .github/site-tests/fixtures
+      - name: The Debt Payoff Planner saves and sends nothing
+        run: node .github/site-tests/debt-gate.mjs --root . --fixtures .github/site-tests/fixtures
       - name: Money Talk records, stores and sends nothing, and Leave now works everywhere
         run: node .github/site-tests/talk-gate.mjs --root . --fixtures .github/site-tests/fixtures
 

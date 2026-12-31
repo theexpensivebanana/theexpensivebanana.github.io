@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Subscription Check · What do your subscriptions cost a year? · The Expensive Banana</title>
+<meta name="description" content="List your subscriptions, see what they add up to in a year, and decide what to keep or cancel. Free, no sign-up, and we never see your list.">
+<link rel="canonical" href="https://theexpensivebanana.com/subscriptions/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Expensive Banana">
+<meta property="og:title" content="Subscription Check · What do your subscriptions cost a year? · The Expensive Banana">
+<meta property="og:description" content="List your subscriptions, see what they add up to in a year, and decide what to keep or cancel. Free, no sign-up, and we never see your list.">
+<meta property="og:url" content="https://theexpensivebanana.com/subscriptions/">
+<meta property="og:image" content="https://theexpensivebanana.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Expensive Banana: free money tools with numbers you can check">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Subscription Check · What do your subscriptions cost a year? · The Expensive Banana">
+<meta name="twitter:description" content="List your subscriptions, see what they add up to in a year, and decide what to keep or cancel. Free, no sign-up, and we never see your list.">
+<meta name="twitter:image" content="https://theexpensivebanana.com/assets/share.png">
+<meta name="theme-color" content="#24242F">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head"><a class="brand" href="../"><img src="../assets/logo-on-charcoal.svg" alt="The Expensive Banana" width="340" height="64"></a>
+<nav aria-label="Site"><a class="n-home" href="../">Home</a><a class="n-blueprint" href="../blueprint/"><span class="wide">Savings&nbsp;</span>Blueprint</a><a class="n-together" href="../money-together/">Money Together</a><a class="n-workbook" href="../workbook/">Workbook</a><a class="n-methodology" href="../methodology/">Methodology</a></nav></header>
+<main class="split subs" id="subs">
+<div class="intro">
+  <div class="intro-in">
+    <h1>Subscription Check</h1>
+    <p class="lede">See what your subscriptions cost each year. Decide which ones are worth keeping for you.</p>
+    <p class="trust">Free · No sign-up · We never see or save your list</p>
+    <p class="start" id="example-line"><button type="button" class="add" id="example">Try an example</button><span id="example-ask" hidden>Replace what you typed? <button type="button" class="link" id="example-yes">Yes</button> <button type="button" class="link" id="example-no">No</button></span><span id="example-note" hidden><span id="example-says">These are example numbers.</span> <button type="button" class="link" id="example-clear">Clear them</button></span></p>
+  </div>
+</div>
+<noscript><p class="wrap-note">This tool needs JavaScript. It runs only on your device. The cancelling steps below work without it.</p></noscript>
+<div class="layout">
+<form class="inputs" id="form" autocomplete="off">
+  <section class="card" aria-labelledby="h1a"><h2 id="h1a">List what renews</h2>
+    <p class="note">Check your last few bank and card statements, your phone’s subscription settings, and a full year back for the yearly ones.</p>
+    <ul class="chips" aria-label="Common ones to add"><li><button type="button" data-add="Streaming">+ Streaming</button></li><li><button type="button" data-add="Music">+ Music</button></li><li><button type="button" data-add="Cloud storage">+ Storage</button></li><li><button type="button" data-add="Gym">+ Gym</button></li><li><button type="button" data-add="Delivery membership">+ Delivery</button></li><li><button type="button" data-add="App">+ App</button></li></ul>
+    <p class="note"><b>Marking “Cancel” here is only a plan.</b> It doesn’t cancel anything. You still need to cancel with the company.</p>
+    <ul class="rows" id="rows"></ul>
+    <button type="button" class="add" id="add">+ Add another</button>
+    <p class="sofar" id="sofar" hidden><span>Total so far: <b id="sofar-sum"></b></span> <button type="button" class="link" id="sofar-go">See results ↓</button></p>
+  </section>
+</form>
+<section class="results card" id="results" aria-labelledby="h-res"><h2 id="h-res" tabindex="-1">What it adds up to</h2>
+  <p class="ex-tag" id="ex-tag" hidden></p>
+  <p class="visually-hidden" role="status" id="status"></p>
+  <div id="empty"><p>Add one subscription and its cost to start.</p></div>
+  <div id="notices"></div>
+  <div id="shown" hidden>
+    <p class="total-label" id="total-label">Total</p>
+    <p class="big"><span id="year"></span> a year</p>
+    <p id="month"></p>
+    <p class="left-out" id="left-out" hidden></p>
+    <div class="free" id="free" hidden><h3>You’d free up</h3><p class="big" id="free-year"></p><p id="free-note"></p></div>
+    <p id="unsure" hidden></p>
+    <table class="ranked"><caption class="visually-hidden">Your list, highest yearly cost first</caption><thead><tr><th scope="col">Biggest first</th><th scope="col">A year</th><th scope="col">Plan</th></tr></thead><tbody id="ranked"></tbody></table>
+    <p class="note">If prices stay the same. A year is counted as 12 months, 52 weeks or 13 four-week periods. Something you already paid for may not be refunded.</p>
+    <p class="no-print"><button type="button" class="add" id="print">Print my list</button></p>
+  </div>
+</section>
+</div>
+<section class="talk"><div class="card">
+  <h2>How to cancel, step by step</h2>
+  <ol class="steps">
+    <li><b>Cancel where you signed up.</b> That might be the company’s site, or your phone’s app store. Deleting an app doesn’t usually cancel it.</li>
+    <li><b>Follow the company’s own steps</b> and check the deadline before the next renewal.</li>
+    <li><b>Save the proof.</b> Keep the confirmation email or a screenshot, with the date.</li>
+    <li><b>Check the next renewal date, and your next two statements,</b> to make sure the charge really stopped. A yearly plan may not show up again for months, so put its renewal date in your calendar.</li>
+  </ol>
+  <h2>If they keep charging you</h2>
+  <ul class="plain">
+    <li><b>On a card:</b> tell your card company right away and dispute the charge. The Federal Trade Commission explains <a href="https://consumer.ftc.gov/getting-out-free-trials-auto-renewals-negative-option-subscriptions" rel="noopener">how to do it</a>.</li>
+    <li><b>From your bank account:</b> tell the company, then your bank, that you no longer allow the payments. The Consumer Financial Protection Bureau has <a href="https://www.consumerfinance.gov/ask-cfpb/how-do-i-stop-automatic-payments-from-my-bank-account-en-2023/" rel="noopener">the steps and sample letters</a>. A stop payment order usually has a fee.</li>
+    <li><b>Stopping a payment isn’t the same as canceling.</b> Cancel with the company too, since you could still owe what you agreed to.</li>
+    <li><b>Report it</b> at <a href="https://reportfraud.ftc.gov/" rel="noopener">ReportFraud.ftc.gov</a>.</li>
+  </ul>
+  <h2>Before the next free trial</h2>
+  <ul class="plain">
+    <li>Find out the price after the trial, and how to cancel, before you give a card number.</li>
+    <li>Put the cancel-by date in your calendar, a day or two early.</li>
+    <li>Watching one show? Try taking turns: one streaming service at a time.</li>
+  </ul>
+  <p>Want to put the money you free up toward something? <a href="../blueprint/">Set a goal in the Savings Blueprint</a>.</p>
+  <p class="note">Already have a plan in the Savings Blueprint? It holds one at a time. A plan with ticked deposits is locked. One with nothing ticked yet would be replaced by what you type.</p>
+  <p class="note">General information for the U.S., not financial or legal advice. Sources checked December 31, 2026.</p>
+  <p class="no-print"><button type="button" class="add" id="clear">Clear everything</button> <span role="status" id="said-clear"></span></p>
+  <p class="note no-print">Your browser may bring back what you typed if you go back, go forward or reload. On a shared device, tap “Clear everything” before you leave.</p>
+  <a class="back no-print" href="../">← Back to the homepage</a>
+</div></section>
+</main>
+<script src="app.js"></script>
+
+<footer class="site-foot"><div class="in">
+<p class="foot-brand"><img src="../assets/logo-on-charcoal.svg" alt="The Expensive Banana" width="254" height="48"></p>
+<p>Your numbers stay on your device: no accounts, no email, no cookies, no analytics, no ads.</p>
+<p><strong>Educational, not financial advice.</strong> Our videos and tools are for education and entertainment. They don't know your full situation; consider professional advice for decisions about your money. Benchmarks are 2025 survey figures, not predictions.</p>
+<nav aria-label="Footer"><a href="../">Home</a><a href="../blueprint/">Savings Blueprint</a><a href="../money-together/">Money Together</a><a href="../workbook/">Workbook</a><a href="../methodology/">Methodology</a><a href="../privacy/">Privacy</a><a href="https://www.youtube.com/@theexpensivebanana" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@theexpensivebanana" rel="noopener">TikTok</a><a href="https://www.instagram.com/theexpensivebanana/" rel="noopener">Instagram</a></nav>
+<p>© 2026 The Expensive Banana · @theexpensivebanana · theexpensivebanana.com</p>
+</div></footer>
+</body>
+</html>

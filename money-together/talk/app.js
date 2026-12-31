@@ -1,5 +1,8 @@
 "use strict";
 (() => {
+  // src/site/blueprintNote.ts
+  var RULE = "A plan with ticked deposits is locked. One with nothing ticked yet would be replaced by what you type.", BLUEPRINT_NOTE = `Already have a plan in the Savings Blueprint? It holds one at a time. ${RULE}`, BLUEPRINT_NOTE_HERE = `Already have a plan here? This page holds one at a time. ${RULE}`;
+
   // src/moneytalk/content.ts
   var HEAD = {
     h1: ["Better money conversations.", "Clearer plans."],
@@ -272,7 +275,7 @@
     }
   ], TOOLS = {
     split: { name: "Split Calculator", line: "Curious what each split leaves you with? Our Split Calculator does the math.", keeps: "It doesn\u2019t save or send your numbers either.", url: "../split/" },
-    blueprint: { name: "Savings Blueprint", line: "Want to turn a goal into a week-by-week plan? That\u2019s what our Savings Blueprint does.", keeps: "Unlike this page, it saves your plan on your device.", url: "../../blueprint/" },
+    blueprint: { name: "Savings Blueprint", line: "Want to turn a goal into a week-by-week plan? That\u2019s what our Savings Blueprint does.", keeps: `Unlike this page, it saves your plan on your device. ${BLUEPRINT_NOTE}`, url: "../../blueprint/" },
     workbook: { name: "Workbook", line: "Prefer paper? Our free Workbook has printable pages for tracking savings.", keeps: "", url: "../../workbook/" }
   };
 

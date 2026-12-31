@@ -1,5 +1,19 @@
 "use strict";
 (() => {
+  // src/site/exampleTag.ts
+  var exampleTag = (shown, untouched) => shown ? untouched ? "Example numbers" : "Example numbers, with your changes" : "", exampleLine = (shown, untouched) => shown ? untouched ? `EXAMPLE NUMBERS (not a real household)
+
+` : `BASED ON EXAMPLE NUMBERS, with changes
+
+` : "";
+  function showExampleTag(shown, untouched) {
+    let n = document.getElementById("ex-tag"), t = exampleTag(shown, untouched);
+    n && (n.hidden = !t, n.textContent !== t && (n.textContent = t));
+  }
+
+  // src/site/blueprintNote.ts
+  var RULE = "A plan with ticked deposits is locked. One with nothing ticked yet would be replaced by what you type.", BLUEPRINT_NOTE = `Already have a plan in the Savings Blueprint? It holds one at a time. ${RULE}`, BLUEPRINT_NOTE_HERE = `Already have a plan here? This page holds one at a time. ${RULE}`;
+
   // src/finance/split.ts
   var LIMITS = { maxMoney: 1e8, maxTarget: 1e9, minMonths: 1, maxMonths: 120, maxBills: 20, maxOwn: 10, maxGoals: 5, maxName: 20, maxLabel: 40 };
   var METHOD_TITLES = { equal: "50/50", proportional: "By income", equalRemaining: "Equal left over", custom: "Custom" }, DEFAULT_NAMES = ["Partner A", "Partner B"], sum = (xs) => xs.reduce((s, x) => s + x, 0), divRoundHalfUp = (num, den) => Number((2n * BigInt(num) + BigInt(den)) / (2n * BigInt(den))), splitByWeights = (total, [wa, wb]) => {
@@ -23,14 +37,14 @@
       case "yearly":
         return divRoundHalfUp(cents, 12);
     }
-  }, goalMonthly = (g) => g.mode === "monthly" ? g.monthly : Math.ceil(g.target / g.months), formatMoney = (cents) => {
+  }, goalToGo = (g) => Math.max(0, g.target - (g.saved ?? 0)), goalMonthly = (g) => g.mode === "monthly" ? g.monthly : Math.ceil(goalToGo(g) / g.months), formatMoney = (cents) => {
     let a = Math.abs(cents);
     return `${cents < 0 ? "\u2212" : ""}$${Math.floor(a / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")}.${String(a % 100).padStart(2, "0")}`;
   }, formatPct = (tenths) => `${Math.floor(tenths / 10)}${tenths % 10 ? `.${tenths % 10}` : ""}%`, cleanText = (s, max, fallback) => {
     let t = s.replace(/[\u0000-\u001f\u007f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g, " ").replace(/\s+/g, " ").trim();
     return Array.from(t).slice(0, max).join("").trim() || fallback;
-  }, possessive = (name) => `${name}'s`, namesOf = (raw) => {
-    let n = raw.map((x, i) => cleanText(x, LIMITS.maxName, DEFAULT_NAMES[i]));
+  }, possessive = (name) => `${name}'s`, namesOf = (raw, fallback = DEFAULT_NAMES) => {
+    let n = raw.map((x, i) => cleanText(x, LIMITS.maxName, fallback[i]));
     return n[0].toLowerCase() === n[1].toLowerCase() ? [`${n[0]} (A)`, `${n[1]} (B)`] : n;
   }, assertCents = (label, n) => {
     if (!Number.isSafeInteger(n) || n < 0) throw new Error(`split: ${label} must be a whole number of cents, $0 or more`);
@@ -137,16 +151,18 @@
         let f = parseMoney(g.monthly), v = read(`goal-${i}-monthly`, `${what} amount`, f);
         return f.state === "bad" && (goalBad = !0), v === null ? f.state === "empty" ? need(`goal-${i}-monthly`, "add an amount a month, or remove it.") : null : (goals.push({ label, mode: "monthly", monthly: v }), v);
       }
-      let ft = parseMoney(g.target, LIMITS.maxTarget), fm = parseMonths(g.months), t = read(`goal-${i}-target`, `${what} target`, ft), m = read(`goal-${i}-months`, `${what} number of months`, fm);
-      if (ft.state === "bad" || fm.state === "bad")
+      let ft = parseMoney(g.target, LIMITS.maxTarget), fm = parseMonths(g.months), fs = parseMoney(g.saved ?? "", LIMITS.maxTarget), t = read(`goal-${i}-target`, `${what} target`, ft), m = read(`goal-${i}-months`, `${what} number of months`, fm), saved = read(`goal-${i}-saved`, `${what} amount already saved`, fs);
+      if (ft.state === "bad" || fm.state === "bad" || fs.state === "bad")
         return goalBad = !0, null;
       if (t === null && m === null) return need(`goal-${i}-target`, "add a target and a number of months, or remove it.");
       if (t === null) return need(`goal-${i}-target`, "add the target amount.");
       if (m === null) return need(`goal-${i}-months`, "add the number of months.");
-      let goal = { label, mode: "target", target: t, months: m };
+      let goal = { label, mode: "target", target: t, months: m, ...saved ? { saved } : {} };
       return goals.push(goal), goalMonthly(goal);
     }), total = (ls) => ls.reduce((s, l) => s + l.amount, 0), billsTotal = total(bills.lines), savingsTotal = goalM.reduce((s, x) => s + (x ?? 0), 0);
-    !missing.length && takes[0] === 0 && takes[1] === 0 && missing.push({ field: "take-0", text: "You entered $0 take-home pay for both of you. The comparison needs pay above $0 for at least one of you." }), billsTotal + savingsTotal === 0 && missing.push({ field: "bill-0", text: bills.lines.length + goals.length > 0 ? "Your shared bills and savings add up to $0. Add at least one amount above $0." : "Add at least one shared bill or savings goal." });
+    !missing.length && takes[0] === 0 && takes[1] === 0 && missing.push({ field: "take-0", text: "You entered $0 take-home pay for both of you. The comparison needs pay above $0 for at least one of you." });
+    let done = billsTotal === 0 && !bills.lines.some((l) => l.amount > 0) && !leftOutNames.length && goals.length === raw.goals.length && goals.length > 0 && goals.every((g) => g.mode === "target" && g.target > 0 && goalToGo(g) === 0) ? `${goals.length > 1 ? "Your savings goals are" : raw.goals[0].label.trim() ? `\u201C${goals[0].label}\u201D is` : "Your savings goal is"} fully funded. No more contributions are needed.` : null;
+    done ? missing.length = 0 : billsTotal + savingsTotal === 0 && missing.push({ field: "bill-0", text: bills.lines.length + goals.length > 0 ? "Your shared bills and savings add up to $0. Add at least one amount above $0." : "Add at least one shared bill or savings goal." });
     let pct = raw.custom.map((c, i) => {
       let f = parsePercent(c);
       return f.state === "bad" && (errors[`custom-${i}`] = f.error), f.state !== "ok" && unfinished.push({ field: `custom-${i}`, text: f.state === "bad" ? `Custom is hidden: ${possessive(names[i])} percentage can't be read.` : `Custom is hidden: ${possessive(names[i])} percentage is blank.` }), f.state === "ok" ? f.value : null;
@@ -154,7 +170,7 @@
     pct[0] !== null && pct[1] !== null && pct[0] + pct[1] !== 1e3 && unfinished.push({ field: "custom-0", text: `Custom is hidden: the percentages add up to ${formatPct(pct[0] + pct[1])}, not 100%.` });
     let grossReady = gross[0] !== null && gross[1] !== null, needGross = raw.basis === "gross" && !grossReady ? gross[0] === null ? 0 : 1 : null, basis = needGross === null ? raw.basis : "takeHome";
     needGross !== null && unfinished.push({ field: `gross-${needGross}`, text: `By income is hidden: ${possessive(names[needGross])} gross pay is missing. Add it, or choose take-home.` });
-    let state = typed ? hidden.length ? "invalid" : missing.length ? "missing" : "ready" : "blank", input2 = null, result = null;
+    let state = typed ? hidden.length ? "invalid" : missing.length || done ? "missing" : "ready" : "blank", input2 = null, result = null;
     if (state === "ready" && takes[0] !== null && takes[1] !== null) {
       let partner = (i, takeHome) => ({ name: raw.partners[i].name, takeHome, gross: gross[i], own: own[i].lines });
       if (input2 = { partners: [partner(0, takes[0]), partner(1, takes[1])], bills: bills.lines, goals, basis, equalIncludesOwn: raw.equalIncludesOwn, customTenths: pct }, result = split(input2), needGross !== null) {
@@ -168,9 +184,10 @@
         });
       }
     }
-    let why = state === "blank" ? "Fill in your pay and shared bills first." : state !== "ready" ? (hidden[0] ?? missing[0]).text : unfinished.length ? unfinished[0].text : null;
+    let why = state === "blank" ? "Fill in your pay and shared bills first." : state !== "ready" ? hidden[0]?.text ?? done ?? missing[0].text : unfinished.length ? unfinished[0].text : null;
     return {
       state,
+      done: state === "missing" ? done : null,
       names,
       errors,
       hidden: state === "invalid" ? hidden : state === "missing" ? missing : [],
@@ -192,7 +209,7 @@
     [0, 1].forEach((i) => {
       let p = input2.partners[i];
       L.push(`${r.names[i]}: take-home pay ${formatMoney(p.takeHome)}${p.gross !== null ? `, gross pay ${formatMoney(p.gross)}` : ""}`), p.own.length && L.push(`  Own costs ${formatMoney(r.totals.own[i])}: ${p.own.map((l) => `${l.label} ${formatMoney(l.amount)}`).join(", ")}`);
-    }), L.push("", `Shared bills: ${formatMoney(r.totals.bills)}`, ...input2.bills.map((l) => `  ${l.label} ${formatMoney(l.amount)}`)), L.push(`Shared savings: ${formatMoney(r.totals.savings)}`, ...input2.goals.map((g, i) => `  ${g.label} ${formatMoney(r.goalMonthly[i])}${g.mode === "target" ? ` (${formatMoney(g.target)} in ${g.months} ${g.months === 1 ? "month" : "months"}${goalNote(g) ? `, ${goalNote(g)}` : ""})` : ""}`)), L.push(`Shared total: ${formatMoney(r.totals.shared)}`);
+    }), L.push("", `Shared bills: ${formatMoney(r.totals.bills)}`, ...input2.bills.map((l) => `  ${l.label} ${formatMoney(l.amount)}`)), L.push(`Shared savings: ${formatMoney(r.totals.savings)}`, ...input2.goals.map((g, i) => `  ${g.label} ${formatMoney(r.goalMonthly[i])}${g.mode === "target" ? ` (${formatMoney(g.target)} in ${g.months} ${g.months === 1 ? "month" : "months"}${g.saved ? `, ${formatMoney(g.saved)} already saved` : ""}${goalNote(g) ? `, ${goalNote(g)}` : ""})` : ""}`)), L.push(`Shared total: ${formatMoney(r.totals.shared)}`);
     for (let m of r.methods)
       L.push("", `${m.title.toUpperCase()}${m.id === "custom" && input2.customTenths[0] !== null && input2.customTenths[1] !== null ? ` (${formatPct(input2.customTenths[0])} / ${formatPct(input2.customTenths[1])})` : ""}: ${m.rule}`), m.partners && (m.status === "closest" && L.push("  Not possible as a split. This is the closest:"), [0, 1].forEach((i) => {
         let p = m.partners[i];
@@ -218,7 +235,7 @@
       return `${text}Split by income, your payments compare the same way your pays do. Anyone who knows one person's ${pay}, including each of you, can closely estimate the other's.${zero >= 0 ? ` ${possessive(r.names[zero])} $0.00 payment could mean $0 ${pay}, or a payment that rounded to zero. The smaller the payments, the rougher the estimate.` : ""}`;
     }
     return id === "equalRemaining" ? input2?.equalIncludesOwn ? `${text}Your payments are as many dollars apart as your pays are after own costs. Anyone who knows one person's pay and own costs, including each of you, can work out what the other's pay is after own costs, to the cent or one cent off. With the other's own costs too, they can work out the pay itself.` : `${text}Your payments are as many dollars apart as your pays are. Anyone who knows one person's pay, including each of you, can work out the other's exactly, to the cent or one cent off.` : id === "custom" ? `${text}These payments follow the percentages you typed. If you based those on your pay, anyone who knows one person's pay can closely estimate the other's.` : "Your pay is not in this text. These payments are half each whatever you are paid, so they don't show it.";
-  }, shortNote = (id, r) => r.methods.find((x) => x.id === id).partners?.some((p) => p.leftAfterShared < 0 || p.leftAfterOwn < 0) ?? !1 ? "With the costs you entered, this way leaves a shortfall. The text you copy doesn't mention it, so you may want to talk about it first." : "", goalNote = (g) => g.mode === "target" && g.target % g.months !== 0 ? "rounded up, so the last month can be smaller" : "", SUGGESTED = ["Rent or mortgage", "Utilities", "Groceries"], EXAMPLE = {
+  }, shortNote = (id, r) => r.methods.find((x) => x.id === id).partners?.some((p) => p.leftAfterShared < 0 || p.leftAfterOwn < 0) ?? !1 ? "With the costs you entered, this way leaves a shortfall. The text you copy doesn't mention it, so you may want to talk about it first." : "", goalNote = (g) => g.mode !== "target" ? "" : g.saved && goalToGo(g) === 0 ? "you're already there" : goalToGo(g) % g.months !== 0 ? "rounded up, so the last month can be smaller" : "", trackSteps = (g) => g.mode !== "target" || goalToGo(g) === 0 || g.months > 60 ? null : { saved: formatMoney(g.saved ?? 0), target: formatMoney(g.target), months: g.months }, SUGGESTED = ["Rent or mortgage", "Utilities", "Groceries"], EXAMPLE = {
     partners: [{ name: "Alex", take: "4,000", freq: "monthly", gross: "", own: [{ label: "", amount: "" }] }, { name: "Sam", take: "2,500", freq: "monthly", gross: "", own: [{ label: "Student loan", amount: "300" }] }],
     bills: [{ label: "Rent or mortgage", amount: "1,800" }, { label: "Utilities", amount: "350" }, { label: "Groceries", amount: "600" }],
     goals: [{ label: "Emergency fund", mode: "target", monthly: "", target: "6,000", months: "24" }],
@@ -233,7 +250,7 @@
     equalIncludesOwn: !1,
     custom: ["50", "50"]
   }, sameForm = (a, b) => {
-    let rows = (l) => l.map((r) => [r.label, r.amount]), key = (f) => JSON.stringify([f.partners.map((p) => [p.name, p.take, p.freq, p.gross, rows(p.own)]), rows(f.bills), f.goals.map((g) => [g.label, g.mode, g.monthly, g.target, g.months]), f.basis, f.equalIncludesOwn, f.custom]);
+    let rows = (l) => l.map((r) => [r.label, r.amount]), key = (f) => JSON.stringify([f.partners.map((p) => [p.name, p.take, p.freq, p.gross, rows(p.own)]), rows(f.bills), f.goals.map((g) => [g.label, g.mode, g.monthly, g.target, g.months, g.saved ?? ""]), f.basis, f.equalIncludesOwn, f.custom]);
     return key(a) === key(b);
   };
 
@@ -274,12 +291,20 @@
     let x = el("button", { type: "button", class: "x", "aria-label": "Remove this goal" }, "\xD7"), radio = (value, text) => {
       let r = el("input", { type: "radio", name: group, value, autocomplete: "off" });
       return r.checked = g.mode === value, el("label", { class: "pick" }, r, text);
-    }, target = moneyBox(nid("m"), g.target), monthly = moneyBox(nid("m"), g.monthly), months = el("input", { class: "text", id: monthsId, inputmode: "numeric", autocomplete: "off", "aria-describedby": `${monthsId}-err` });
+    }, target = moneyBox(nid("m"), g.target), monthly = moneyBox(nid("m"), g.monthly), saved = moneyBox(nid("m"), g.saved ?? ""), months = el("input", { class: "text", id: monthsId, inputmode: "numeric", autocomplete: "off", "aria-describedby": `${monthsId}-err` });
     months.value = g.months;
     let conv = el("p", { class: "conv note", "data-r": "conv" }), todo = el("p", { class: "todo", id: nid("todo"), hidden: "" });
-    for (let f of [target.field, monthly.field, months]) f.setAttribute("aria-describedby", `${f.getAttribute("aria-describedby")} ${todo.id}`);
-    monthly.field.dataset.r = "monthly", target.field.dataset.r = "target", months.dataset.r = "months", name.dataset.r = "label";
-    let box = el(
+    for (let f of [target.field, monthly.field, months, saved.field]) f.setAttribute("aria-describedby", `${f.getAttribute("aria-describedby")} ${todo.id}`);
+    monthly.field.dataset.r = "monthly", target.field.dataset.r = "target", months.dataset.r = "months", name.dataset.r = "label", saved.field.dataset.r = "saved";
+    let track = el(
+      "details",
+      { class: "more track", hidden: "" },
+      el("summary", {}, "Track this in the Savings Blueprint"),
+      el("p", {}, "Our free planner ticks off each deposit. Open it and type these yourself. Type the full target: the planner takes off what you\u2019ve saved, so don\u2019t subtract it first."),
+      el("dl", { "data-r": "steps" }),
+      el("p", { class: "note" }, BLUEPRINT_NOTE + " To keep it, use another browser or the printable Workbook for this goal. Plans stay on that device and don\u2019t sync."),
+      el("p", {}, el("a", { href: "../../blueprint/" }, "Open the Savings Blueprint"), " \xB7 ", el("a", { href: "../../workbook/" }, "Printable Workbook"))
+    ), box = el(
       "div",
       { class: "goal", role: "group", "aria-label": "Savings goal" },
       el("div", { class: "goal-top" }, el("div", {}, el("label", { for: nameId }, "Goal"), name), x),
@@ -288,11 +313,13 @@
         "div",
         { class: "pair", "data-mode": "target" },
         el("div", {}, el("label", { for: target.field.id }, "Target"), target.box, target.err),
-        el("div", {}, el("label", { for: monthsId }, "Months to get there"), months, el("p", { class: "err", id: `${monthsId}-err`, hidden: "" }))
+        el("div", {}, el("label", { for: monthsId }, "Months to get there"), months, el("p", { class: "err", id: `${monthsId}-err`, hidden: "" })),
+        el("div", { class: "wide" }, el("label", { for: saved.field.id }, "Already saved ", el("small", {}, "(optional)")), saved.box, saved.err)
       ),
       el("div", { "data-mode": "monthly" }, el("label", { for: monthly.field.id }, "Each month"), monthly.box, monthly.err),
       conv,
-      todo
+      todo,
+      track
     );
     return name.addEventListener("input", () => x.setAttribute("aria-label", name.value.trim() ? `Remove ${name.value.trim()}` : "Remove this goal")), g.label && x.setAttribute("aria-label", `Remove ${g.label}`), x.addEventListener("click", () => removeRow(box, "add-goal")), $("goals").append(box), name;
   }
@@ -308,7 +335,8 @@
         mode: box.querySelector("input[type=radio]:checked")?.value === "monthly" ? "monthly" : "target",
         monthly: text(`goal-${i}-monthly`, f("monthly")),
         target: text(`goal-${i}-target`, f("target")),
-        months: text(`goal-${i}-months`, f("months"))
+        months: text(`goal-${i}-months`, f("months")),
+        saved: text(`goal-${i}-saved`, f("saved"))
       };
     });
     return { fields, raw: {
@@ -390,8 +418,9 @@
     }
     return m.warnings.forEach((w) => out.push(notice(w.text, !0))), out;
   }
-  var texts = { simple: "", full: "" }, blocked = { simple: null, full: null };
+  var texts = { simple: "", full: "" }, blocked = { simple: null, full: null }, exampleState = () => [!$("example-note").hidden, sameForm(readForm().raw, EXAMPLE)], mark = () => exampleLine(...exampleState());
   function renderCopy(e) {
+    showExampleTag(...exampleState());
     let pick = $("pick-way");
     for (let o of Array.from(pick.options)) {
       if (!o.value) continue;
@@ -402,7 +431,7 @@
     let id = pick.value;
     blocked.full = e.copyBlocked, blocked.simple = e.copyBlocked ?? (id ? null : "Choose a way first.");
     let before = { ...texts };
-    texts.full = blocked.full === null && e.input && e.result ? fullSummary(e.input, e.result) : "", texts.simple = blocked.simple === null && e.result && id ? contributionsSummary(e.result, id) : "", setText($("copy-why"), e.copyBlocked ? `Can't copy yet. ${e.copyBlocked}` : ""), setText($("reveal"), id ? revealNote(id, e.input, e.result) : "Pick one, so the text shows only what you agreed on. Then read here what it can still show about your pay.");
+    texts.full = blocked.full === null && e.input && e.result ? mark() + fullSummary(e.input, e.result) : "", texts.simple = blocked.simple === null && e.result && id ? mark() + contributionsSummary(e.result, id) : "", $("copy-why").classList.toggle("plain", !!e.done), setText($("copy-why"), e.done ? "There are no monthly amounts to copy." : e.copyBlocked ? `Can't copy yet. ${e.copyBlocked}` : ""), setText($("reveal"), id ? revealNote(id, e.input, e.result) : "Pick one, so the text shows only what you agreed on. Then read here what it can still show about your pay.");
     let short = id && e.result ? shortNote(id, e.result) : "";
     setText($("short"), short), $("short").hidden = !short;
     for (let k of ["simple", "full"]) {
@@ -413,7 +442,7 @@
   }
   var said = "", timer = 0;
   function announce(e) {
-    let r = e.result, flagged = r ? r.methods.filter((m) => m.warnings.length).length : 0, msg = e.state === "blank" ? "" : r ? ["Comparison ready.", ...r.warnings.map((w) => w.brief), flagged ? `${flagged} of 4 ways ${flagged === 1 ? "has" : "have"} a warning.` : "", ...e.unfinished.map((u) => u.text)].filter(Boolean).join(" ") : `Comparison hidden. ${e.hidden[0]?.text ?? ""}`;
+    let r = e.result, flagged = r ? r.methods.filter((m) => m.warnings.length).length : 0, msg = e.state === "blank" ? "" : r ? ["Comparison ready.", ...r.warnings.map((w) => w.brief), flagged ? `${flagged} of 4 ways ${flagged === 1 ? "has" : "have"} a warning.` : "", ...e.unfinished.map((u) => u.text)].filter(Boolean).join(" ") : e.done ?? `Comparison hidden. ${e.hidden[0]?.text ?? ""}`;
     window.clearTimeout(timer), timer = window.setTimeout(() => {
       msg !== said && (said = msg, $("status").textContent = msg);
     }, 900);
@@ -431,7 +460,11 @@
       box.querySelectorAll("[data-mode]").forEach((d) => {
         d.hidden = d.dataset.mode !== g.mode;
       });
-      let m = e.goalMonthly[i], t = parseMoney(g.target, LIMITS.maxTarget), n = parseMonths(g.months), up = t.state === "ok" && n.state === "ok" ? goalNote({ label: "", mode: "target", target: t.value, months: n.value }) : "";
+      let m = e.goalMonthly[i], t = parseMoney(g.target, LIMITS.maxTarget), n = parseMonths(g.months), had = parseMoney(g.saved ?? "", LIMITS.maxTarget), goal = m !== null && t.state === "ok" && n.state === "ok" && had.state !== "bad" ? { label: "", mode: "target", target: t.value, months: n.value, saved: had.state === "ok" ? had.value : 0 } : null, up = goal ? goalNote(goal) : "", steps = goal && g.mode === "target" ? trackSteps(goal) : null, track = box.querySelector(".track");
+      if (track.hidden = !steps, steps) {
+        let rows = [["Money in your bank accounts today", `${steps.saved} (only what\u2019s saved for this goal, not your whole balance)`], ["My own amount: target", steps.target], ["How long", `${steps.months} ${steps.months === 1 ? "month" : "months"}`]], dl = track.querySelector("dl"), sig2 = JSON.stringify(rows);
+        dl.dataset.sig !== sig2 && (dl.dataset.sig = sig2, dl.replaceChildren(...rows.map(([a2, b2]) => el("div", {}, el("dt", {}, a2), el("dd", {}, b2)))));
+      }
       setText(box.querySelector(".conv"), g.mode === "target" && m !== null ? `= ${formatMoney(m)} a month${up ? ` (${up})` : ""}` : "");
     }), document.querySelectorAll(".goal, .line").forEach((box) => {
       let key = Array.from(fields).find(([k, f]) => e.leftOut[k] && box.contains(f))?.[0], todo = box.querySelector(".todo");
@@ -446,15 +479,22 @@
     let fix = $("fix"), fixable = a.state === "ok" && !(b.state === "ok" && a.value + b.value === 1e3);
     fix.hidden = !fixable, a.state === "ok" && (fix.dataset.v = formatPct(1e3 - a.value).slice(0, -1), setText(fix, `Make ${e.names[1]} ${formatPct(1e3 - a.value)}`)), input("basis-gross").disabled = !e.grossReady && raw.basis !== "gross", setText($("basis-hint"), e.grossReady ? "Gross is before tax. If one of you saves more for retirement from each paycheck, gross keeps that from lowering their part." : "To use gross pay, add it for both of you in step 1.");
     let r = e.result, notices = [];
-    !r && e.state !== "blank" && (e.state === "invalid" && e.hidden.length === 1 && document.activeElement === fields.get(e.hidden[0].field) && fields.get(e.hidden[0].field)?.dataset.shown !== "1" ? notices.push(notice("Comparison hidden until you finish typing.", !1)) : (notices.push(...e.hidden.map((h) => notice(h.text, e.state === "invalid", h.field))), notices.push(el("p", { class: "note" }, "The comparison is hidden so you never see numbers that don't match what you typed.")))), r && notices.push(...r.warnings.map((w) => notice(w.text, !0)), ...e.unfinished.map((u) => notice(u.text, !0, u.field)));
+    if (!r && e.state !== "blank") {
+      let typing = e.state === "invalid" && e.hidden.length === 1 && document.activeElement === fields.get(e.hidden[0].field) && fields.get(e.hidden[0].field)?.dataset.shown !== "1";
+      if (e.done) {
+        let n = notice(e.done, !1);
+        n.classList.add("good"), notices.push(n);
+      } else typing ? notices.push(notice("Comparison hidden until you finish typing.", !1)) : (notices.push(...e.hidden.map((h) => notice(h.text, e.state === "invalid", h.field))), notices.push(el("p", { class: "note" }, "The comparison is hidden so you never see numbers that don't match what you typed.")));
+    }
+    r && notices.push(...r.warnings.map((w) => notice(w.text, !0)), ...e.unfinished.map((u) => notice(u.text, !0, u.field)));
     let sig = notices.map((n) => n.className + n.textContent).join("|"), holder = $("notices");
     holder.dataset.sig !== sig && (holder.dataset.sig = sig, holder.replaceChildren(...notices));
     for (let [id, hide] of [["empty", e.state !== "blank"], ["ways", e.state === "blank"], ["copy", e.state === "blank"]]) $(id).hidden = hide;
     $("shown").hidden = !r, r ? renderTable(e, r) : $("table").replaceChildren($("table").caption), document.querySelectorAll(".way").forEach((d) => {
       let id = d.dataset.m, m = r?.methods.find((x) => x.id === id), rules = { equal: "You each pay half, to the nearest cent.", proportional: "You each pay the same share of your pay, to the nearest cent.", equalRemaining: "You each have the same amount left after shared costs, to the nearest cent.", custom: "You choose the percentages." };
       setText(d.querySelector(".rule"), m?.rule ?? rules[id]), id === "equalRemaining" && setText(d.querySelector(".know"), raw.equalIncludesOwn ? "What you have left after own costs is the same, when a split can do that. Your payments depend on your pay and your own costs." : "What you have left is equal, when a split can do that. If your pays are different, your payments usually aren't."), d.querySelector(".body").replaceChildren(...m && r ? renderWay(m, e, r) : []);
-      let mark = d.querySelector(".mark"), n = m?.warnings.length ?? 0;
-      mark.hidden = n === 0, setText(mark, n ? `! ${n === 1 ? "Warning" : `${n} warnings`}` : "");
+      let mark2 = d.querySelector(".mark"), n = m?.warnings.length ?? 0;
+      mark2.hidden = n === 0, setText(mark2, n ? `! ${n === 1 ? "Warning" : `${n} warnings`}` : "");
     }), renderCopy(e), announce(e);
   }
   function fill(f) {
@@ -464,7 +504,9 @@
     }), $("bills").replaceChildren(), $("goals").replaceChildren(), (f?.bills ?? SUGGESTED.map((s) => ({ label: s, suggested: s, amount: "" }))).forEach((b) => addLine("bills", "add-bill", b)), f?.goals.forEach(addGoal), input("basis-take").checked = !0, input("inc-own").checked = !1, $("pick-way").value = "", $("parts").setAttribute("aria-expanded", "false"), $("said-clear").textContent = "", render();
   }
   var exampleShown = (on) => {
-    $("example-note").hidden = !on, $("example").hidden = on, $("example-ask").hidden = !0;
+    $("example-note").hidden = !on, $("example").hidden = on, $("example-ask").hidden = !0, render();
+  }, restored = () => {
+    $("example-note").hidden && sameForm(readForm().raw, EXAMPLE) && exampleShown(!0);
   };
   function clearAll() {
     fill(null), exampleShown(!1), ["gross-more", "own-more", "see-simple", "see-full"].forEach((id) => {
@@ -540,16 +582,25 @@
     navigator.clipboard.writeText(texts[k]).then(settle(done), settle(failed));
   });
   var jump = $("jump"), placeJump = () => {
-    let y = $("results").getBoundingClientRect().top;
-    jump.hidden = y < window.innerHeight * 0.7 || !!document.activeElement?.matches("input:not([type=radio]):not([type=checkbox]):not([type=range])");
+    let hide = $("results").getBoundingClientRect().top < window.innerHeight * 0.7 || !!document.activeElement?.matches("input:not([type=radio]):not([type=checkbox]):not([type=range])");
+    (hide || !pressing) && (jump.hidden = hide);
+  }, pressing = !1, waiting = 0, soon = () => {
+    window.clearTimeout(waiting), waiting = window.setTimeout(placeJump, 300);
+  }, lift = () => {
+    pressing = !1, soon();
   };
+  window.addEventListener("pointerdown", () => {
+    pressing = !0;
+  }, !0);
+  window.addEventListener("pointerup", lift, !0);
+  window.addEventListener("pointercancel", lift, !0);
   jump.addEventListener("click", () => {
     $("results").scrollIntoView({ block: "start" }), $("h-cmp").focus({ preventScroll: !0 });
   });
   window.addEventListener("scroll", placeJump, { passive: !0 });
   window.addEventListener("resize", placeJump);
   main.addEventListener("focusin", placeJump);
-  main.addEventListener("focusout", () => window.setTimeout(placeJump, 0));
+  main.addEventListener("focusout", soon);
   window.matchMedia("(min-width:900px)").matches && document.querySelectorAll(".way").forEach((d) => {
     d.open = !0;
   });
@@ -559,9 +610,9 @@
   placeJump();
   window.addEventListener("DOMContentLoaded", render);
   window.addEventListener("load", () => {
-    render(), placeJump();
+    render(), restored(), placeJump();
   });
   window.addEventListener("pageshow", () => {
-    render(), window.setTimeout(render, 0), placeJump();
+    render(), restored(), window.setTimeout(render, 0), placeJump();
   });
 })();

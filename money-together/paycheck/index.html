@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>If a Paycheck Stopped · Emergency fund calculator · The Expensive Banana</title>
+<meta name="description" content="How long could you cover the basics if your income stopped? Works for paychecks, freelance work, tips, benefits or a pension, for two people or just you. Free, no sign-up, and we never see your numbers.">
+<link rel="canonical" href="https://theexpensivebanana.com/money-together/paycheck/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Expensive Banana">
+<meta property="og:title" content="If a Paycheck Stopped · Emergency fund calculator · The Expensive Banana">
+<meta property="og:description" content="How long could you cover the basics if your income stopped? Works for paychecks, freelance work, tips, benefits or a pension, for two people or just you. Free, no sign-up, and we never see your numbers.">
+<meta property="og:url" content="https://theexpensivebanana.com/money-together/paycheck/">
+<meta property="og:image" content="https://theexpensivebanana.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Expensive Banana: free money tools with numbers you can check">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="If a Paycheck Stopped · Emergency fund calculator · The Expensive Banana">
+<meta name="twitter:description" content="How long could you cover the basics if your income stopped? Works for paychecks, freelance work, tips, benefits or a pension, for two people or just you. Free, no sign-up, and we never see your numbers.">
+<meta name="twitter:image" content="https://theexpensivebanana.com/assets/share.png">
+<meta name="theme-color" content="#24242F">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head"><a class="brand" href="../../"><img src="../../assets/logo-on-charcoal.svg" alt="The Expensive Banana" width="340" height="64"></a>
+<nav aria-label="Site"><a class="n-home" href="../../">Home</a><a class="n-blueprint" href="../../blueprint/"><span class="wide">Savings&nbsp;</span>Blueprint</a><a class="n-together" href="../../money-together/" aria-current="page">Money Together</a><a class="n-workbook" href="../../workbook/">Workbook</a><a class="n-methodology" href="../../methodology/">Methodology</a></nav></header>
+<main class="split pay" id="pay">
+<div class="intro">
+  <div class="intro-in">
+    <h1>If a paycheck stopped</h1>
+    <p class="lede">How long could you cover the basics if money stopped coming in? Works for any income: a paycheck, freelance or gig work, tips, benefits or a pension.</p>
+    <p class="trust">Free · No sign-up · We never see or save your numbers</p>
+    <p class="start" id="example-line"><button type="button" class="add" id="example">Try an example</button><span id="example-ask" hidden>Replace what you typed? <button type="button" class="link" id="example-yes">Yes</button> <button type="button" class="link" id="example-no">No</button></span><span id="example-note" hidden><span id="example-says">These are example numbers.</span> <button type="button" class="link" id="example-clear">Clear them</button></span></p>
+  </div>
+</div>
+<noscript><p class="wrap-note">This calculator needs JavaScript. It runs only on your device. The free <a href="../../workbook/">printable Workbook</a> works without it.</p></noscript>
+<div class="layout">
+<form class="inputs" id="form" autocomplete="off">
+  <section class="card" aria-labelledby="h1a"><h2 id="h1a"><span class="step" aria-hidden="true">1</span>Money coming in</h2>
+    <p class="note"><b>Usable income</b> is what’s left after taxes, other deductions that apply to you, and what it costs you to work, like gas or supplies. Don’t count a cost here and again in your basics.</p>
+    <p class="note">Changes from month to month? Use a typical month, or a slow one to be careful.</p>
+    <fieldset class="seg"><legend>Who is this for?</legend>
+      <label class="pick"><input type="radio" name="people" value="2" id="people-2" checked>Two of us</label>
+      <label class="pick"><input type="radio" name="people" value="1" id="people-1">Just me</label></fieldset>
+    <div class="partner" role="group" aria-label="Person A" data-p="0">
+      <div class="f name"><label for="name-0">Name <small>optional</small></label><input class="text" id="name-0" maxlength="20" autocomplete="off" placeholder="Person A"></div>
+      <div class="f take"><label for="take-0">Usable income</label><div class="money"><span aria-hidden="true">$</span><input id="take-0" inputmode="decimal" autocomplete="off" aria-describedby="take-0-err conv-0"></div></div>
+      <p class="err" id="take-0-err" hidden></p>
+      <p class="conv" id="conv-0"></p>
+      <div class="f freq"><label for="freq-0" class="visually-hidden">Person A gets this amount</label><select id="freq-0" autocomplete="off"><option value="monthly">a month</option><option value="twiceMonthly">twice a month</option><option value="biweekly">every 2 weeks</option><option value="weekly">a week</option><option value="yearly">a year</option></select></div>
+      <details class="more still"><summary>Would any money still come in? <small>optional</small></summary>
+        <p class="note">For example unemployment benefits or paid leave, if this income stopped. Enter what you’d actually receive <b>after any taxes</b>.</p>
+        <p class="note"><b>When it starts and ends:</b> we count it from the first month, for the number of months you enter, and then as $0. Payments can take a while to begin. If yours start late, your savings could run out sooner than shown.</p>
+        <div class="pair"><div><label for="still-0">Amount a month</label><div class="money"><span aria-hidden="true">$</span><input id="still-0" inputmode="decimal" autocomplete="off" aria-describedby="still-0-err"></div><p class="err" id="still-0-err" hidden></p></div>
+        <div><label for="months-0">For how many months</label><input class="text" id="months-0" inputmode="numeric" autocomplete="off" aria-describedby="months-0-err"><p class="err" id="months-0-err" hidden></p></div></div></details>
+    </div>
+    <div class="partner" role="group" aria-label="Person B" data-p="1">
+      <div class="f name"><label for="name-1">Name <small>optional</small></label><input class="text" id="name-1" maxlength="20" autocomplete="off" placeholder="Person B"></div>
+      <div class="f take"><label for="take-1">Usable income</label><div class="money"><span aria-hidden="true">$</span><input id="take-1" inputmode="decimal" autocomplete="off" aria-describedby="take-1-err conv-1"></div></div>
+      <p class="err" id="take-1-err" hidden></p>
+      <p class="conv" id="conv-1"></p>
+      <div class="f freq"><label for="freq-1" class="visually-hidden">Person B gets this amount</label><select id="freq-1" autocomplete="off"><option value="monthly">a month</option><option value="twiceMonthly">twice a month</option><option value="biweekly">every 2 weeks</option><option value="weekly">a week</option><option value="yearly">a year</option></select></div>
+      <details class="more still"><summary>Would any money still come in? <small>optional</small></summary>
+        <p class="note">For example unemployment benefits or paid leave, if this income stopped. Enter what you’d actually receive <b>after any taxes</b>.</p>
+        <p class="note"><b>When it starts and ends:</b> we count it from the first month, for the number of months you enter, and then as $0. Payments can take a while to begin. If yours start late, your savings could run out sooner than shown.</p>
+        <div class="pair"><div><label for="still-1">Amount a month</label><div class="money"><span aria-hidden="true">$</span><input id="still-1" inputmode="decimal" autocomplete="off" aria-describedby="still-1-err"></div><p class="err" id="still-1-err" hidden></p></div>
+        <div><label for="months-1">For how many months</label><input class="text" id="months-1" inputmode="numeric" autocomplete="off" aria-describedby="months-1-err"><p class="err" id="months-1-err" hidden></p></div></div></details>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="h2a"><h2 id="h2a"><span class="step" aria-hidden="true">2</span>Your monthly basics</h2>
+    <label for="basics">What you’d still have to pay each month</label>
+    <div class="money"><span aria-hidden="true">$</span><input id="basics" inputmode="decimal" autocomplete="off" aria-describedby="basics-err basics-hint"></div><p class="err" id="basics-err" hidden></p>
+    <p class="note" id="basics-hint">Housing, utilities, food, insurance, getting around, health costs, minimum debt payments. Leave out what you’d pause.</p>
+    <details class="more" id="adder"><summary>Help me add it up</summary>
+      <p class="note">Fill in what you know. Nothing changes above until you tap the button.</p>
+      <ul class="lines" id="adder-rows"></ul>
+      <p class="total"><span>Adds up to</span><span id="adder-sum">$0.00</span></p>
+      <button type="button" class="add" id="adder-use">Use this total</button></details>
+  </section>
+  <section class="card" aria-labelledby="h3a"><h2 id="h3a"><span class="step" aria-hidden="true">3</span>Set aside so far</h2>
+    <label for="fund">Savings you could use, and would choose to</label>
+    <div class="money"><span aria-hidden="true">$</span><input id="fund" inputmode="decimal" autocomplete="off" aria-describedby="fund-err fund-hint"></div><p class="err" id="fund-err" hidden></p>
+    <p class="note" id="fund-hint">Count only money you can get to quickly and would each choose to use. Leave out anything locked away, or that one of you would rather keep separate. Nothing yet? Type 0.</p>
+  </section>
+</form>
+<section class="results card" id="results" aria-labelledby="h-res"><h2 id="h-res" tabindex="-1">How long it would last</h2>
+  <p class="ex-tag" id="ex-tag" hidden></p>
+  <p class="visually-hidden" role="status" id="status"></p>
+  <div id="empty"><p>Fill in steps 1 to 3 and you’ll see, for each income:</p><ul class="plain"><li>what would still come in</li><li>how much you’d be short each month</li><li>how many full months your savings would cover</li></ul></div>
+  <div id="notices"></div>
+  <div id="shown" hidden>
+    <div id="cases" class="cases"></div>
+    <p class="note" id="extra-note"><b>Extra money isn’t added.</b> In a month when more comes in than your basics cost, we don’t add the difference to your savings.</p>
+    <div class="goalbox"><h3 id="h-goal">If you want a number to save toward</h3>
+      <p class="note">There’s no single right amount. The Consumer Financial Protection Bureau says it <a href="https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/" rel="noopener">depends on your situation</a>, and small amounts help too. Three to six months is a common guideline, not a deadline.</p>
+      <div class="pair pickers"><div><label for="months">Months</label><select id="months"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>9</option><option>12</option></select></div><div id="which-box"><label for="which">If this stopped</label><select id="which"></select></div></div>
+      <div class="two" id="goals"></div>
+      <p class="note" id="goal-note">The second number is smaller because it assumes the other money keeps coming in. It isn’t the usual guideline.</p>
+      <details class="more"><summary>Save toward one of these</summary>
+        <p>Open our free Savings Blueprint and type the amount as your own target. It ticks off each deposit on your device. We never put your numbers in a link.</p>
+        <p class="note">Already have a plan in the Savings Blueprint? It holds one at a time. A plan with ticked deposits is locked. One with nothing ticked yet would be replaced by what you type. It doesn’t sync between phones.</p>
+        <p><a href="../../blueprint/">Open the Savings Blueprint</a> · <a href="../../workbook/">Printable Workbook</a></p></details>
+    </div>
+  </div>
+</section>
+</div>
+<section class="talk"><div class="card">
+  <h2>Good to know</h2>
+  <ul class="plain">
+    <li><b>Works for planned time off too.</b> Add leave pay or benefits under “Would any money still come in?”</li>
+    <li><b>What this leaves out:</b> taxes, new costs such as health coverage, and any borrowing. Your own situation may differ.</li>
+    <li><b>Benefits and leave rules vary</b> by state, employer and job. Check before you count on them.</li>
+    <li><b>Money in your own name is ordinary.</b> You don’t need one shared fund to use this.</li>
+  </ul>
+  <p>Want to talk it through? <a href="../talk/">Money Talk</a> has a short monthly check-in. Sharing bills? Try the <a href="../split/">Split Calculator</a>.</p>
+  <p class="note">General information for the U.S., not financial advice.</p>
+  <button type="button" class="add" id="clear">Clear everything</button> <span role="status" id="said-clear"></span>
+  <p class="note">Your browser may bring back what you typed if you go back, go forward or reload. On a shared device, tap “Clear everything” before you leave.</p>
+  <a class="back" href="../">← Back to Money Together</a> <a class="back home2" href="../../#tools">All free tools</a>
+</div></section>
+<button type="button" id="jump" hidden>See results ↓</button>
+</main>
+<script src="app.js"></script>
+
+<footer class="site-foot"><div class="in">
+<p class="foot-brand"><img src="../../assets/logo-on-charcoal.svg" alt="The Expensive Banana" width="254" height="48"></p>
+<p>Your numbers stay on your device: no accounts, no email, no cookies, no analytics, no ads.</p>
+<p><strong>Educational, not financial advice.</strong> Our videos and tools are for education and entertainment. They don't know your full situation; consider professional advice for decisions about your money. Benchmarks are 2025 survey figures, not predictions.</p>
+<nav aria-label="Footer"><a href="../../">Home</a><a href="../../blueprint/">Savings Blueprint</a><a href="../../money-together/">Money Together</a><a href="../../workbook/">Workbook</a><a href="../../methodology/">Methodology</a><a href="../../privacy/">Privacy</a><a href="https://www.youtube.com/@theexpensivebanana" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@theexpensivebanana" rel="noopener">TikTok</a><a href="https://www.instagram.com/theexpensivebanana/" rel="noopener">Instagram</a></nav>
+<p>© 2026 The Expensive Banana · @theexpensivebanana · theexpensivebanana.com</p>
+</div></footer>
+</body>
+</html>

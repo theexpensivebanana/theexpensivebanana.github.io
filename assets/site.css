@@ -149,3 +149,5 @@ h3{font-size:18px;margin:18px 0 6px}
 @media (max-width:480px){.site-head nav .n-methodology{display:none}}
 @media (max-width:360px){.site-head nav .n-home{display:none}}
 @media (max-width:270px){.site-head .brand{min-height:44px;display:flex;align-items:center;margin:0}.site-head .brand img{height:auto;width:100%}.site-head nav{flex-wrap:wrap}.foot-brand img{height:auto;max-width:100%}}
+/* homepage tool groups */
+.tool-group{margin-top:18px}.tool-group h3{margin:0 0 8px;font-size:18px}.all-tools{margin:6px 0 0}.all-tools a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
