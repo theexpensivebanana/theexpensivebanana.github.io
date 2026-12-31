@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Wedding vs. Your Future Calculator · The Expensive Banana</title>
+<meta name="description" content="See when you'd reach your home, emergency fund and other goals with the wedding budget you have in mind, and compare it with a second budget. Free, no sign-up, nothing saved.">
+<link rel="canonical" href="https://theexpensivebanana.com/money-together/wedding/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Expensive Banana">
+<meta property="og:title" content="Wedding vs. Your Future Calculator · The Expensive Banana">
+<meta property="og:description" content="See when you'd reach your home, emergency fund and other goals with the wedding budget you have in mind, and compare it with a second budget. Free, no sign-up, nothing saved.">
+<meta property="og:url" content="https://theexpensivebanana.com/money-together/wedding/">
+<meta property="og:image" content="https://theexpensivebanana.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Expensive Banana: free money tools with numbers you can check">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wedding vs. Your Future Calculator · The Expensive Banana">
+<meta name="twitter:description" content="See when you'd reach your home, emergency fund and other goals with the wedding budget you have in mind, and compare it with a second budget. Free, no sign-up, nothing saved.">
+<meta name="twitter:image" content="https://theexpensivebanana.com/assets/share.png">
+<meta name="theme-color" content="#24242F">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head"><a class="brand" href="../../"><img src="../../assets/logo-on-charcoal.svg" alt="The Expensive Banana" width="340" height="64"></a>
+<nav aria-label="Site"><a class="n-home" href="../../">Home</a><a class="n-blueprint" href="../../blueprint/"><span class="wide">Savings&nbsp;</span>Blueprint</a><a class="n-together" href="../../money-together/" aria-current="page">Money Together</a><a class="n-workbook" href="../../workbook/">Workbook</a><a class="n-methodology" href="../../methodology/">Methodology</a></nav></header>
+<main class="wvf" id="wvf">
+<div class="intro">
+  <div class="intro-in">
+    <h1>Wedding vs. Your Future</h1>
+    <p class="lede">See when you'd reach your other goals with the wedding budget you have in mind. Any budget, big or small.</p>
+    <p class="trust">Free · No sign-up · We never see your numbers</p>
+    <p class="start"><button type="button" class="btn-s" id="example">Fill in an example</button><span id="example-note" hidden><span id="example-says">These are example numbers.</span> <button type="button" class="link" id="example-clear">Clear them</button></span></p>
+    <div id="example-ask" role="group" aria-label="Replace what you typed?" hidden><p>This replaces what you typed.</p><button type="button" class="btn-s" id="example-yes">Use the example</button> <button type="button" class="link" id="example-no">Keep mine</button></div>
+  </div>
+</div>
+<noscript><p class="wrap-note">This calculator needs JavaScript. It runs on your device and sends nothing.</p></noscript>
+<div class="layout">
+<div class="inputs">
+  <section class="card" aria-labelledby="h-save">
+    <h2 id="h-save"><span class="step" aria-hidden="true">1</span>Your savings</h2>
+    <div class="pair">
+      <div><label for="saved">Saved so far</label><div class="money"><span aria-hidden="true">$</span><input id="saved" inputmode="decimal" autocomplete="off" aria-describedby="saved-err save-hint"></div><p class="err" id="saved-err" hidden></p></div>
+      <div><label for="monthly">You save each month</label><div class="money"><span aria-hidden="true">$</span><input id="monthly" inputmode="decimal" autocomplete="off" aria-describedby="monthly-err save-hint"></div><p class="err" id="monthly-err" hidden></p></div>
+    </div>
+    <p class="note" id="save-hint">Count money for the wedding and the goals below. For the monthly amount, count what's left after your usual bills and debt payments.</p>
+    <details class="more" id="aside-more"><summary>Keep some savings aside <small>optional</small></summary>
+      <label for="aside">Keep this much aside. Don't use it for the wedding or these goals.</label>
+      <div class="money"><span aria-hidden="true">$</span><input id="aside" inputmode="decimal" autocomplete="off" aria-describedby="aside-err aside-hint"></div><p class="err" id="aside-err" hidden></p>
+      <p class="note" id="aside-hint">Like an emergency fund you already have. If you use this, include it in “Saved so far” too. We take it out once, and never spend it, even if you're short.</p></details>
+    <details class="more" id="apy-more"><summary>Add interest on savings <small>optional</small></summary>
+      <label for="apy">Yearly rate (APY)</label>
+      <div class="money"><input id="apy" inputmode="decimal" autocomplete="off" aria-describedby="apy-err apy-hint"><span aria-hidden="true">%</span></div><p class="err" id="apy-err" hidden></p>
+      <p class="note" id="apy-hint">Leave it blank to count no interest. Savings rates can change at any time, so this is only a guess about the future.</p></details>
+  </section>
+
+  <section class="card" aria-labelledby="h-wed">
+    <h2 id="h-wed"><span class="step" aria-hidden="true">2</span>The wedding</h2>
+    <p class="note" id="wed-hint">However you're celebrating, big, small or just the paperwork. If you don't have a date yet, pick a month to try.</p>
+    <fieldset class="when"><legend>When is it?</legend>
+      <div><label for="month" class="visually-hidden">Month</label><select id="month" autocomplete="off"><option value="">Month</option></select></div>
+      <div><label for="year" class="visually-hidden">Year</label><select id="year" autocomplete="off"><option value="">Year</option></select></div>
+    </fieldset>
+    <label for="budget" class="gap">Wedding budget</label>
+    <div class="money"><span aria-hidden="true">$</span><input id="budget" inputmode="decimal" autocomplete="off" aria-describedby="budget-err"></div><p class="err" id="budget-err" hidden></p>
+    <details class="more" id="second-more"><summary>Compare a second budget <small>optional</small></summary>
+      <label for="budget2">Second budget</label>
+      <div class="money"><span aria-hidden="true">$</span><input id="budget2" inputmode="decimal" autocomplete="off" aria-describedby="budget2-err second-hint"></div><p class="err" id="budget2-err" hidden></p>
+      <p class="note" id="second-hint">Higher or lower. You'll see both side by side.</p></details>
+    <details class="more" id="help-more"><summary>Add help from others <small>optional</small></summary>
+      <label for="help">Money from family or friends toward the wedding</label>
+      <div class="money"><span aria-hidden="true">$</span><input id="help" inputmode="decimal" autocomplete="off" aria-describedby="help-err help-hint"></div><p class="err" id="help-err" hidden></p>
+      <p class="note" id="help-hint">Not sure it will come? Set it to 0 and see what changes.</p></details>
+    <details class="more" id="borrow-more"><summary>See what borrowing costs <small>optional</small></summary>
+      <fieldset class="seg three"><legend>How would you borrow?</legend>
+        <label class="pick"><input type="radio" name="borrow" id="borrow-none" value="none" autocomplete="off" checked>No borrowing</label>
+        <label class="pick"><input type="radio" name="borrow" id="borrow-card" value="card" autocomplete="off">Credit card</label>
+        <label class="pick"><input type="radio" name="borrow" id="borrow-loan" value="loan" autocomplete="off">Personal loan</label></fieldset>
+      <div id="borrow-fields" class="stack" hidden>
+        <fieldset class="seg"><legend>How much?</legend>
+          <label class="pick"><input type="radio" name="howmuch" id="much-gap" value="gap" autocomplete="off" checked>Only what we're short</label>
+          <label class="pick"><input type="radio" name="howmuch" id="much-set" value="set" autocomplete="off">A set amount</label></fieldset>
+        <div id="f-amount" hidden><label for="amount">Amount to borrow</label><div class="money"><span aria-hidden="true">$</span><input id="amount" inputmode="decimal" autocomplete="off" aria-describedby="amount-err"></div><p class="err" id="amount-err" hidden></p></div>
+        <div class="pair">
+          <div><label for="apr" id="apr-l">Interest rate (APR)</label><div class="money"><input id="apr" inputmode="decimal" autocomplete="off" aria-describedby="apr-err rate-note"><span aria-hidden="true">%</span></div><p class="err" id="apr-err" hidden></p></div>
+          <div id="f-payment"><label for="payment">You'd pay each month</label><div class="money"><span aria-hidden="true">$</span><input id="payment" inputmode="decimal" autocomplete="off" aria-describedby="payment-err pay-hint"></div><p class="err" id="payment-err" hidden></p></div>
+          <div id="f-months"><label for="months">Months to repay</label><input class="text" id="months" inputmode="numeric" autocomplete="off" aria-describedby="months-err pay-hint"><p class="err" id="months-err" hidden></p></div>
+        </div>
+        <p class="note" id="pay-hint">Payments come out of what you save each month, starting the month after the wedding. If you owe less than a full payment, you pay only what you owe.</p>
+        <p class="note" id="rate-note"></p>
+      </div></details>
+  </section>
+
+  <section class="card" aria-labelledby="h-goals">
+    <h2 id="h-goals"><span class="step" aria-hidden="true">3</span>Your other goals</h2>
+    <p class="note">After the wedding, your savings go to these one at a time, in your order.</p>
+    <div id="goals" role="group" aria-labelledby="h-goals"></div>
+    <button type="button" class="add" id="add-goal">+ Add a goal</button>
+  </section>
+</div>
+
+<section class="card results" id="results" aria-labelledby="h-res">
+  <h2 id="h-res" tabindex="-1"><span class="step" aria-hidden="true">4</span>How it adds up</h2>
+  <div id="notices"></div>
+  <div id="empty"><p>Add your savings, a wedding month and a budget. Goals are optional. Then you'll see:</p>
+    <ul><li>what you'd have left after the wedding</li><li>the month you'd reach each goal</li><li>both budgets side by side, if you add a second one</li></ul></div>
+  <div id="shown" hidden>
+    <p class="lead" id="lead"></p>
+    <table id="table"><caption class="visually-hidden">What each wedding budget means for your savings and goals</caption></table>
+    <h3 class="line-h" id="line-h">Your timeline</h3>
+    <div id="timeline" aria-hidden="true"></div>
+    <p class="visually-hidden">The timeline is a picture of the same months as the table above.</p>
+    <p class="note" id="lines-not"></p>
+    <p class="note">An estimate in today's dollars. Prices, pay and plans change.</p>
+  </div>
+  <p class="visually-hidden" id="status" role="status"></p>
+  <div class="copy" id="copy">
+    <h3>Copy to share</h3>
+    <p class="note">Everything you entered and what it means, as text. Share it only with people you want to see your numbers.</p>
+    <p class="err" id="copy-why" tabindex="-1"></p>
+    <button type="button" class="btn-s" id="copy-it" aria-describedby="copy-why">Copy the summary</button>
+    <p class="said" id="said-copy" role="status"></p>
+    <details class="more" id="see-copy"><summary>See the text</summary><textarea id="text-copy" readonly aria-label="Summary text" autocomplete="off"></textarea></details>
+  </div>
+</section>
+</div>
+
+<section class="card talk" id="talk" aria-labelledby="h-talk">
+  <h2 id="h-talk">Talk it over</h2>
+  <p>There's no right wedding budget, and no right order for your goals. These questions can help you find yours.</p>
+  <div class="cols">
+    <div><h3>Ask each other</h3><ul>
+      <li>Which parts of the day matter most to you?</li>
+      <li>Which goal would you hate to put off? Which one can wait?</li>
+      <li>How do you feel about borrowing for it?</li>
+      <li>If someone is helping, is the amount settled? Does it come with any wishes?</li></ul></div>
+    <div><h3>Things you can try here</h3><ul>
+      <li>Move the wedding a few months</li>
+      <li>Change what you save each month</li>
+      <li>Put your goals in a different order</li>
+      <li>Try a second budget, higher or lower</li></ul></div>
+  </div>
+  <details class="more"><summary>How we do the math</summary><ul>
+    <li><b>Months:</b> we add your monthly saving once for each month after this one, through the wedding month. If the wedding is early in its month, choose the month before to be careful.</li>
+    <li><b>The wedding:</b> we count the whole cost in the wedding month. Real bills often come earlier, in parts.</li>
+    <li><b>Goals:</b> they start once the wedding is paid. Each one is filled before the next begins. If you save for several at once, your months will be different.</li>
+    <li><b>A debt as a goal:</b> it keeps its interest and your usual payment while it waits, then your savings pay off the rest. We don't add that payment to your savings afterwards.</li>
+    <li><b>Interest on borrowing:</b> yearly rate ÷ 12, each month. Card companies usually count it daily, so your statement will differ a little. We assume the rate stays the same. Fees and card minimum payments aren't included. A loan's last payment can differ by a few cents.</li>
+    <li><b>Interest on savings:</b> none, unless you add a rate. Money you keep aside doesn't earn any here.</li>
+    <li><b>Emergency fund:</b> there's no single right size. The Consumer Financial Protection Bureau says it depends on your situation.</li>
+    <li><b>Not included:</b> taxes, rising prices, investments, closing costs, or cash gifts you may receive.</li></ul></details>
+  <details class="more"><summary>Your privacy here</summary><ul>
+    <li>The calculator itself doesn't save what you type or send it to us or anyone else, and it never goes in the page address.</li>
+    <li>Our <a href="../../blueprint/">Savings Blueprint</a> is different: it does save your plan, on your own device only, so you can come back to it.</li>
+    <li>Your browser may bring back what you typed if you go back, go forward or reload. On a shared device, tap “Clear everything” before you leave.</li>
+    <li>Copied text goes to your device's clipboard. Other apps may be able to read it, and some devices share the clipboard with your other devices. Clearing this page doesn't clear the clipboard.</li>
+    <li>The calculator can't control the rest of your device. Browser extensions, screenshots, printing and people nearby can still keep or see your numbers.</li></ul></details>
+  <p class="next">Ready to save for one of these? The <a href="../../blueprint/">Savings Blueprint</a> turns a goal into weekly or monthly deposits you can tick off.</p>
+  <p class="end"><button type="button" class="add" id="clear">Clear everything</button><span class="said" id="said-clear" role="status"></span></p>
+  <p class="note">The calculator itself doesn't save your numbers. Copy the summary if you want to keep them. Educational, not financial advice.</p>
+  <p><a class="back" href="../">← Back to Money Together</a></p>
+</section>
+<button type="button" id="jump">See your results <span aria-hidden="true">↓</span></button>
+</main>
+<script src="app.js"></script>
+
+<footer class="site-foot"><div class="in">
+<p class="foot-brand"><img src="../../assets/logo-on-charcoal.svg" alt="The Expensive Banana" width="254" height="48"></p>
+<p>Your numbers stay on your device: no accounts, no email, no cookies, no analytics, no ads.</p>
+<p><strong>Educational, not financial advice.</strong> Our videos and tools are for education and entertainment. They don't know your full situation; consider professional advice for decisions about your money. Benchmarks are 2025 survey figures, not predictions.</p>
+<nav aria-label="Footer"><a href="../../">Home</a><a href="../../blueprint/">Savings Blueprint</a><a href="../../money-together/">Money Together</a><a href="../../workbook/">Workbook</a><a href="../../methodology/">Methodology</a><a href="../../privacy/">Privacy</a><a href="https://www.youtube.com/@theexpensivebanana" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@theexpensivebanana" rel="noopener">TikTok</a><a href="https://www.instagram.com/theexpensivebanana/" rel="noopener">Instagram</a></nav>
+<p>© 2026 The Expensive Banana · @theexpensivebanana · theexpensivebanana.com</p>
+</div></footer>
+</body>
+</html>
