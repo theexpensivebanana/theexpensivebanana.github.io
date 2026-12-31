@@ -33,6 +33,11 @@ for (let attempt = 1; attempt <= 6; attempt++) {
     const r = await get(`/money-together/split/${f === 'index.html' ? '' : f}`);
     check(`live Split Calculator ${f} = the deployed commit`, r.status === 200 && sha(r.buf) === sha(readFileSync(join(repo, 'money-together/split', f))), String(r.status));
   }
+  // the Money Together section, once it is part of the release being checked
+  if (existsSync(join(repo, 'money-together/index.html'))) for (const [u, f] of [['', 'index.html'], ['style.css', 'style.css'], ['accounts/', 'accounts/index.html'], ['talk/', 'talk/index.html'], ['talk/app.js', 'talk/app.js'], ['talk/style.css', 'talk/style.css']]) {
+    const r = await get(`/money-together/${u}`);
+    check(`live Money Together ${f} = the deployed commit`, r.status === 200 && sha(r.buf) === sha(readFileSync(join(repo, 'money-together', f))), String(r.status));
+  }
   const pdf = await get('/downloads/savings-action-plan.pdf');
   check('workbook PDF downloads (3 pages)', pdf.status === 200 && pdf.buf.subarray(0, 4).toString() === '%PDF' && (pdf.buf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length === 3);
   for (const n of [1, 2, 3]) { const r = await get(`/assets/workbook/page-${n}-thumb.png`); check(`workbook preview ${n}`, r.status === 200 && r.type.includes('png')); }

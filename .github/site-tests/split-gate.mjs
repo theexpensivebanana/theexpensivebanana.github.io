@@ -47,9 +47,11 @@ if (!copies.includes('')) {
   check('no placeholder text', placeholder.length === 0, placeholder.join(' | '));
   if (copies.includes('')) {
     const home = readFileSync(join(root, 'index.html'), 'utf8'), rows = [...home.matchAll(/<a class="tool-row" href="([^"]*)"/g)].map((m) => m[1]);
-    check('the homepage lists the calculator once, and the Savings Blueprint first', rows[0] === 'blueprint/' && rows.filter((h) => h === PAGE).length === 1, rows.join(', '));
+    // once the Money Together hub exists it lists the calculator, and the homepage lists the hub instead (never both)
+    const hub = existsSync(join(root, 'money-together/index.html')) ? readFileSync(join(root, 'money-together/index.html'), 'utf8') : '';
+    check('the homepage lists the calculator (or the hub that has it) once, and the Savings Blueprint first', rows[0] === 'blueprint/' && rows.filter((h) => h === (hub ? 'money-together/' : PAGE)).length === 1 && !(hub && rows.includes(PAGE)) && (!hub || /<a[^>]*href="split\/"/.test(hub)), rows.join(', '));
     const page = readFileSync(join(root, PAGE, 'index.html'), 'utf8');
-    check('the calculator page links back to the homepage', /class="back" href="\.\.\/\.\.\/"/.test(page));
+    check('the calculator page links back to the page that lists it', (hub ? /class="back" href="\.\.\/"/ : /class="back" href="\.\.\/\.\.\/"/).test(page));
     check('the page says it does not save, and that the Blueprint does, on the visitor\'s device', /The calculator itself doesn't save/.test(page) && /Savings Blueprint<\/a> is different: it does save your plan, on your own device only/.test(page));
   }
 }

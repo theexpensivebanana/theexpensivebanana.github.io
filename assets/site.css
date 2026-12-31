@@ -144,3 +144,8 @@ h3{font-size:18px;margin:18px 0 6px}
 .tool-row:hover{background:#FFF6D6}
 @media (max-width:640px){.tool-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"b arrow" "what arrow"}.tool-row .tag{display:none}.tool-row b{grid-area:b;white-space:normal}.tool-row .what{grid-area:what;font-size:14px}.tool-row .arrow{grid-area:arrow}}
 .preview-bar{margin:0;background:#1A5FB4;color:#fff;font-size:14px;font-weight:700;text-align:center;padding:8px 12px}
+/* five menu items */
+@media (max-width:640px){.site-head nav .wide{display:none}}
+@media (max-width:480px){.site-head nav .n-methodology{display:none}}
+@media (max-width:360px){.site-head nav .n-home{display:none}}
+@media (max-width:270px){.site-head .brand{min-height:44px;display:flex;align-items:center;margin:0}.site-head .brand img{height:auto;width:100%}.site-head nav{flex-wrap:wrap}.foot-brand img{height:auto;max-width:100%}}
