@@ -54,6 +54,10 @@ jobs:
           node .github/site-tests/rollback-gate.mjs --root . --git . --fixtures .github/site-tests/fixtures --backups .github/site-tests/fixtures-backups --prev ../prev
       - name: Split Calculator saves nothing, sends nothing, and every link works
         run: node .github/site-tests/split-gate.mjs --root . --fixtures .github/site-tests/fixtures
+      - name: Wedding vs. Your Future saves and sends nothing
+        run: node .github/site-tests/wedding-gate.mjs --root . --fixtures .github/site-tests/fixtures
+      - name: Money Talk records, stores and sends nothing, and Leave now works everywhere
+        run: node .github/site-tests/talk-gate.mjs --root . --fixtures .github/site-tests/fixtures
 
   live:
     name: Live site matches the last release
