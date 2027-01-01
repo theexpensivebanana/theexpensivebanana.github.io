@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Car Cost Comparison · New, used or lease · The Expensive Banana</title>
+<meta name="description" content="Compare what a new car, a used car and a lease could really cost over the same months, including what you’d pay on day one and what the car’s worth at the end. Free, no sign-up, and we never see your numbers.">
+<link rel="canonical" href="https://theexpensivebanana.com/car-costs/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Expensive Banana">
+<meta property="og:title" content="Car Cost Comparison · New, used or lease · The Expensive Banana">
+<meta property="og:description" content="Compare what a new car, a used car and a lease could really cost over the same months, including what you’d pay on day one and what the car’s worth at the end. Free, no sign-up, and we never see your numbers.">
+<meta property="og:url" content="https://theexpensivebanana.com/car-costs/">
+<meta property="og:image" content="https://theexpensivebanana.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Expensive Banana: free money tools with numbers you can check">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Car Cost Comparison · New, used or lease · The Expensive Banana">
+<meta name="twitter:description" content="Compare what a new car, a used car and a lease could really cost over the same months, including what you’d pay on day one and what the car’s worth at the end. Free, no sign-up, and we never see your numbers.">
+<meta name="twitter:image" content="https://theexpensivebanana.com/assets/share.png">
+<meta name="theme-color" content="#24242F">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head"><a class="brand" href="../"><img src="../assets/logo-on-charcoal.svg" alt="The Expensive Banana" width="340" height="64"></a>
+<nav aria-label="Site"><a class="n-home" href="../">Home</a><a class="n-blueprint" href="../blueprint/"><span class="wide">Savings&nbsp;</span>Blueprint</a><a class="n-together" href="../money-together/">Money Together</a><a class="n-workbook" href="../workbook/">Workbook</a><a class="n-methodology" href="../methodology/">Methodology</a></nav></header>
+<main class="split subs debts cars" id="cars">
+<div class="intro">
+  <div class="intro-in">
+    <h1>Car Cost Comparison</h1>
+    <p class="lede">New, used or lease: what each one could really cost over the same months. Compare all three, or any two.</p>
+    <p class="trust">Free · No sign-up · We never see or save your numbers</p>
+    <p class="start" id="example-line"><button type="button" class="add" id="example">Try an example</button><span id="example-ask" hidden>Replace what you typed? <button type="button" class="link" id="example-yes">Yes</button> <button type="button" class="link" id="example-no">No</button></span><span id="example-note" hidden><span id="example-says">These are example numbers.</span> <button type="button" class="link" id="example-clear">Clear them</button></span></p>
+  </div>
+</div>
+<noscript><p class="wrap-note">This calculator needs JavaScript. It runs only on your device. The guide below works without it.</p></noscript>
+<div class="layout">
+<form class="inputs" id="form" autocomplete="off">
+  <section class="card" aria-labelledby="h1a"><h2 id="h1a"><span class="step" aria-hidden="true">1</span>You and your driving</h2>
+    <div class="fields">
+      <div class="pair"><div data-f="months" data-l="Months to compare" data-s="mo"></div><div data-f="miles" data-l="Miles you drive a year" data-s="mi"></div></div>
+      <p class="note">72 months is six years. With a lease, pick a length that fits it: 36, 72 or 108 for a 36-month lease.</p>
+      <fieldset class="seg"><legend>Trading in or selling a car?</legend><label class="pick"><input type="radio" name="old" value="no" id="old-no" checked>No</label><label class="pick"><input type="radio" name="old" value="yes" id="old-yes">Yes</label></fieldset>
+      <div class="pair" data-only="old"><div data-f="trade" data-l="What it’s worth"></div><div data-f="payoff" data-l="What you still owe on it"></div></div>
+      <fieldset class="seg" data-only="short"><legend>You’d owe more than it’s worth. Where would the rest go?</legend><label class="pick"><input type="radio" name="roll" value="cash" id="roll-cash" checked>Pay it in cash</label><label class="pick"><input type="radio" name="roll" value="loan" id="roll-loan">Add it to the new loan or lease</label></fieldset>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="h2a"><h2 id="h2a"><span class="step" aria-hidden="true">2</span>The options</h2>
+    <fieldset class="seg three"><legend>Compare at least two</legend><label class="pick"><input type="checkbox" id="on-new" checked>New</label><label class="pick"><input type="checkbox" id="on-used" checked>Used</label><label class="pick"><input type="checkbox" id="on-lease" checked>Lease</label></fieldset>
+    <section class="option" id="card-new" data-kind="new" aria-labelledby="t-new"><h3 id="t-new">New</h3>
+    <fieldset class="seg"><legend>How would you pay?</legend><label class="pick"><input type="radio" name="newpay" value="loan" id="newpay-loan" checked>With a loan</label><label class="pick"><input type="radio" name="newpay" value="cash" id="newpay-cash">In full</label></fieldset>
+    <div class="fields">
+      <div class="pair"><div data-f="new-price" data-l="Price"></div><div data-f="new-fees" data-l="Taxes and fees"></div></div>
+      <p class="note">Sales tax, title, dealer fees and the first registration.</p>
+      <div data-f="new-down" data-l="Cash down payment" data-h="Cash only. None? Type 0. Leave out your old car: it has its own boxes in step 1." data-only="newloan"></div>
+      <div class="pair" data-only="newloan"><div data-f="new-rate" data-l="Interest rate" data-s="%"></div><div data-f="new-term" data-l="Loan length" data-s="mo"></div></div>
+      <div class="pair"><div data-f="new-low" data-l="Worth at the end, low"></div><div data-f="new-high" data-l="Worth at the end, high"></div></div>
+      <p class="note">A guess, so type two. Look up what the same model sells for today at that age and mileage.</p>
+      <h4>Costs of using it, a year</h4>
+      <div class="pair"><div data-f="new-insurance" data-l="Insurance"></div><div data-f="new-fuel" data-l="Fuel or charging"></div></div>
+      <div class="pair"><div data-f="new-upkeep" data-l="Upkeep and repairs"></div><div data-f="new-registration" data-l="Registration renewal"></div></div>
+    </div></section>
+    <section class="option" id="card-used" data-kind="used" aria-labelledby="t-used"><h3 id="t-used">Used</h3>
+    <fieldset class="seg"><legend>How would you pay?</legend><label class="pick"><input type="radio" name="usedpay" value="loan" id="usedpay-loan" checked>With a loan</label><label class="pick"><input type="radio" name="usedpay" value="cash" id="usedpay-cash">In full</label></fieldset>
+    <div class="fields">
+      <div class="pair"><div data-f="used-price" data-l="Price"></div><div data-f="used-fees" data-l="Taxes and fees"></div></div>
+      <p class="note">Sales tax, title, dealer fees and the first registration.</p>
+      <div data-f="used-down" data-l="Cash down payment" data-h="Cash only. None? Type 0. Leave out your old car: it has its own boxes in step 1." data-only="usedloan"></div>
+      <div class="pair" data-only="usedloan"><div data-f="used-rate" data-l="Interest rate" data-s="%"></div><div data-f="used-term" data-l="Loan length" data-s="mo"></div></div>
+      <div class="pair"><div data-f="used-low" data-l="Worth at the end, low"></div><div data-f="used-high" data-l="Worth at the end, high"></div></div>
+      <p class="note">A guess, so type two. Remember it will be older by then.</p>
+      <h4>Costs of using it, a year</h4>
+      <div class="pair"><div data-f="used-insurance" data-l="Insurance"></div><div data-f="used-fuel" data-l="Fuel or charging"></div></div>
+      <div class="pair"><div data-f="used-upkeep" data-l="Upkeep and repairs"></div><div data-f="used-registration" data-l="Registration renewal"></div></div>
+    </div></section>
+    <section class="option" id="card-lease" data-kind="lease" aria-labelledby="t-lease"><h3 id="t-lease">Lease</h3>
+    <div class="fields">
+      <div data-f="lease-signing" data-l="Total due at signing" data-h="The full amount on the lease, paid in cash or with your old car’s value. Leave out a refundable deposit."></div>
+      <fieldset class="seg"><legend>Does that include the first monthly payment?</legend><label class="pick"><input type="radio" name="first" value="in" id="first-in" checked>Yes, it’s included</label><label class="pick"><input type="radio" name="first" value="extra" id="first-extra">No, it’s extra</label></fieldset>
+      <p class="note">It usually does. The lease lists it under “Amount Due at Lease Signing or Delivery.”</p>
+      <div class="pair"><div data-f="lease-payment" data-l="Monthly payment"></div><div data-f="lease-term" data-l="Lease length" data-s="mo"></div></div>
+      <div class="pair"><div data-f="lease-miles" data-l="Miles allowed a year" data-s="mi"></div><div data-f="lease-permile" data-l="Charge per extra mile" data-s="¢"></div></div>
+      <div data-f="lease-rollrate" data-l="Yearly rate on the old debt" data-s="%" data-h="An approximation. Type the monthly payment above without the old debt, and we add it evenly over the lease. Your contract’s terms may differ." data-only="roll"></div>
+      <fieldset class="seg"><legend>When the lease ends</legend><label class="pick"><input type="radio" name="then" value="again" id="then-again" checked>Lease again</label><label class="pick"><input type="radio" name="then" value="own" id="then-own">Buy that car</label></fieldset>
+      <div data-f="lease-turnin" data-l="Turn-in fee" data-h="Also called a disposition fee." data-only="again"></div>
+      <p class="note" data-only="again">We repeat the same lease, with the same signing cost. Your next one could cost more.</p>
+      <div class="pair" data-only="own"><div data-f="lease-bprice" data-l="Price to buy it"></div><div data-f="lease-bfees" data-l="Taxes and fees then"></div></div>
+      <p class="note" data-only="own">We assume you pay for it in cash that month.</p>
+      <div class="pair" data-only="own"><div data-f="lease-low" data-l="Worth at the end, low"></div><div data-f="lease-high" data-l="Worth at the end, high"></div></div>
+      <h4>Costs of using it, a year</h4>
+      <div class="pair"><div data-f="lease-insurance" data-l="Insurance"></div><div data-f="lease-fuel" data-l="Fuel or charging"></div></div>
+      <div class="pair"><div data-f="lease-upkeep" data-l="Upkeep and repairs"></div><div data-f="lease-registration" data-l="Registration renewal"></div></div>
+      <div data-f="lease-bupkeep" data-l="Upkeep a year after you buy it" data-only="own"></div>
+      <p class="note">We count the first registration in the signing cost, so a renewal is never charged in the month a lease starts.</p>
+    </div></section>
+    <button type="button" class="add" id="go" hidden>See results ↓</button>
+  </section>
+</form>
+<section class="results card" id="results" aria-labelledby="h-res"><h2 id="h-res" tabindex="-1">What it adds up to</h2>
+  <p class="ex-tag" id="ex-tag" hidden></p>
+  <p class="visually-hidden" role="status" id="status"></p>
+  <div id="empty"><p>Fill in steps 1 and 2 and you’ll see day one, every month and the real cost at the end, side by side.</p></div>
+  <div id="notices"></div>
+  <div id="shown" hidden>
+    <p class="note"><b>These are estimates from what you typed,</b> to the nearest dollar. We don’t say which car to get.</p>
+    <p class="notice" id="skipped" hidden></p>
+    <h3 id="over"></h3>
+    <p class="note">Everything you’d pay, minus what you’d still have. The range is your low and high resale values.</p>
+    <div class="ways2" id="cards"></div>
+    <p id="verdict"></p>
+    <h3>Day one</h3>
+    <p id="old-note" class="note" hidden></p>
+    <div id="day"></div>
+    <h3>The first month</h3>
+    <p class="note">What a typical early month could take from your budget. The lowest month isn’t always the lowest cost.</p>
+    <div id="month"></div>
+    <h3>The whole stretch</h3>
+    <div id="whole"></div>
+    <details class="more invest" id="invest"><summary>Invest the difference <small>optional</small></summary>
+      <p>A cheaper month leaves money over. What if you invested it? Each option gets the same starting cash and the same monthly budget. We pay that month’s real car costs first, then invest what’s left.</p>
+      <div class="bench"><p><b>Historical benchmark: the S&amp;P 500</b></p><p class="big">About 10.0% a year</p><p>1928 to 2025, with dividends reinvested, before inflation, taxes and fees. That’s the yearly compound rate, from <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html" rel="noopener">NYU Stern data (Aswath Damodaran)</a>.</p><p><b>It’s history, not a forecast, and you can lose money, especially over a few years.</b> Of the 96 three-year stretches in those years, 15 lost money. Of the 93 six-year stretches, 7 did.</p></div>
+      <div class="fields">
+        <div class="pair"><div data-f="start" data-l="Cash you’d start with"></div><div data-f="budget" data-l="Monthly budget for the car and investing"></div></div>
+        <p class="note">Don’t count emergency savings. Leave your old car out of the cash: we add its value.</p>
+        <fieldset class="seg rates"><legend>Yearly return to try</legend><label class="pick"><input type="radio" name="rate" value="-5" id="rate--5"><span><b>−5%</b> Loss scenario</span></label><label class="pick"><input type="radio" name="rate" value="0" id="rate-0"><span><b>0%</b> No growth</span></label><label class="pick"><input type="radio" name="rate" value="5" id="rate-5"><span><b>5%</b> Lower growth scenario</span></label><label class="pick"><input type="radio" name="rate" value="7" id="rate-7" checked><span><b>7%</b> Illustrative growth scenario</span></label><label class="pick"><input type="radio" name="rate" value="10" id="rate-10"><span><b>10.0%</b> Historical benchmark</span></label><label class="pick"><input type="radio" name="rate" value="custom" id="rate-custom"><span>Custom return</span></label></fieldset>
+        <div data-f="custom" data-l="Your custom return a year" data-s="%" data-h="From −50 to 20." data-only="custom"></div>
+        <fieldset class="seg"><legend>Which resale value?</legend><label class="pick"><input type="radio" name="resale" value="low" id="resale-low" checked>Low</label><label class="pick"><input type="radio" name="resale" value="high" id="resale-high">High</label></fieldset>
+      </div>
+      <div id="inv-need"></div>
+      <div id="inv-out" hidden>
+        <h3 id="inv-title"></h3><p class="note" id="inv-kind"></p>
+        <div id="inv-shorts"></div>
+        <div id="inv-table"></div>
+        <p class="note" id="inv-note"></p>
+        <p class="note">The same return every month is a simplification. Real markets jump around, and when you need the money matters. Before inflation, taxes and investment fees. Nothing here is a promise or a suggestion to invest.</p>
+      </div>
+    </details>
+    <p class="note print-only">Estimates only, from the numbers typed. The same costs every year, no price increases. Investment returns are hypothetical, not forecasts. General information, not financial advice. theexpensivebanana.com</p>
+    <p class="no-print"><button type="button" class="add" id="print">Print this</button></p>
+  </div>
+</section>
+</div>
+<section class="talk"><div class="card">
+  <h2>Before you sign</h2>
+  <ul>
+    <li><b>Ask for the total, not just the payment.</b> A longer loan lowers the payment, but you <a href="https://www.consumerfinance.gov/ask-cfpb/what-things-can-i-negotiate-when-shopping-for-a-car-or-an-auto-loan-en-2132/" rel="noopener">pay more interest</a>, and you can owe more than the car is worth for longer.</li>
+    <li><b>“We’ll pay off your old loan” may not mean it’s gone.</b> If you owe more than your car is worth, a dealer may <a href="https://consumer.ftc.gov/node/298619" rel="noopener">add the difference to your new loan</a>. Ask to see it in writing.</li>
+    <li><b>Read what’s due at signing.</b> It <a href="https://www.federalreserve.gov/pubs/leasing/resource/consider/upfront.htm" rel="noopener">typically includes the first payment</a>, and it can include a refundable deposit, title and registration.</li>
+    <li><b>Count your miles.</b> Many leases allow <a href="https://www.federalreserve.gov/pubs/Leasing/resource/different/mileage.htm" rel="noopener">12,000 or 15,000 a year</a> and charge for each one over. You can ask for more up front.</li>
+    <li><b>Ending a lease early can cost</b> <a href="https://www.federalreserve.gov/Pubs/Leasing/resource/consider/endclosed.htm" rel="noopener">up to several thousand dollars</a>. That’s why we only compare lengths that fit whole leases.</li>
+  </ul>
+  <details class="more"><summary>How we do the math</summary><ul>
+    <li><b>Net cost:</b> everything you’d pay, minus what the car’s worth at the end, plus any loan you’d still owe. The price, the loan and the car’s lost value are never added together.</li>
+    <li><b>Your old car:</b> if it’s worth more than you owe, the difference is your money and counts as paid. If you owe more, that debt is yours whichever you choose, so it’s a separate line. If you add it to the new loan or lease, only its interest counts as a cost. <b>Inside a lease, that’s an approximation:</b> we spread the debt evenly over the first lease at the rate you type. A leasing company may fold it in differently, or not allow it.</li>
+    <li><b>Loan payment:</b> equal monthly payments at a fixed rate, to the nearest cent.</li>
+    <li><b>Lease:</b> payments come at the start of each month, and the first one is on day one. Extra miles are charged when each lease ends. Unused miles earn nothing back.</li>
+    <li><b>Registration:</b> the first one is in the fees or the signing cost. Renewals come once a year after that, and never in the month a new lease starts or you buy the car.</li>
+    <li><b>Invest the difference:</b> each month the balance grows first, then that month’s real car costs come out of your budget, and the rest is invested. If a month costs more than your budget, the investments cover it. If they can’t, we show a shortfall. We don’t pretend the money is there.</li>
+    <li><b>Yearly returns</b> are turned into the monthly rate that compounds to the same year. 7% a year stays 7% a year.</li></ul></details>
+  <details class="more"><summary>What’s left out</summary><ul>
+    <li>Rising prices, insurance that changes with the car’s age, and tickets, tolls and parking.</li>
+    <li>Wear-and-tear charges, a refundable deposit (money you’d get back), and the cost of ending a loan or lease early.</li>
+    <li>Tax breaks, state rules on taxing leases and trade-ins, and gap coverage.</li>
+    <li>In the investing section: inflation, taxes and investment fees. Each one would lower what you’d really have.</li></ul></details>
+  <p>Next: see if the payment fits with <a href="../money-together/paycheck/">If a Paycheck Stopped</a>, or compare ways to clear a loan with the <a href="../debt-payoff/">Debt Payoff Planner</a>.</p>
+  <p class="note">General information for the U.S., not financial advice. Sources checked January 1, 2027.</p>
+  <p class="no-print"><button type="button" class="add" id="clear">Clear everything</button> <span role="status" id="said-clear"></span></p>
+  <p class="note no-print">Your browser may bring back what you typed if you go back, go forward or reload. On a shared device, tap “Clear everything” before you leave.</p>
+  <a class="back no-print" href="../">← Back to all tools</a>
+</div></section>
+</main>
+<script src="app.js"></script>
+
+<footer class="site-foot"><div class="in">
+<p class="foot-brand"><img src="../assets/logo-on-charcoal.svg" alt="The Expensive Banana" width="254" height="48"></p>
+<p>Your numbers stay on your device: no accounts, no email, no cookies, no analytics, no ads.</p>
+<p><strong>Educational, not financial advice.</strong> Our videos and tools are for education and entertainment. They don't know your full situation; consider professional advice for decisions about your money. Benchmarks are 2025 survey figures, not predictions.</p>
+<nav aria-label="Footer"><a href="../">Home</a><a href="../blueprint/">Savings Blueprint</a><a href="../money-together/">Money Together</a><a href="../workbook/">Workbook</a><a href="../methodology/">Methodology</a><a href="../privacy/">Privacy</a><a href="https://www.youtube.com/@theexpensivebanana" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@theexpensivebanana" rel="noopener">TikTok</a><a href="https://www.instagram.com/theexpensivebanana/" rel="noopener">Instagram</a></nav>
+<p>© 2026–2027 The Expensive Banana · @theexpensivebanana · theexpensivebanana.com</p>
+</div></footer>
+</body>
+</html>

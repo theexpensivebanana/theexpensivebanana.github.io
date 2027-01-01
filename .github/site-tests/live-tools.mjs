@@ -25,6 +25,7 @@ const TOOLS = [
   ['money-together/paycheck/', null, ['3 full months', '15 full months', '1 full month', '$1,600.00']],
   ['money-together/wedding/', null, ['$38,000', '$35,000', '$15,000', '$23,000']],
   ['debt-payoff/', null, ['$1,120.51', '$1,174.45', '$53.94']],
+  ['car-costs/', null, ['$66,211 to $70,211', '$59,005 to $63,005', '$77,800']],
   ['subscriptions/', null, [/\$\d/]],
   ['money-together/home/', null, ['$41,000.00', '$50,000.00', '$2,738.79', '$1,661.21']],
 ];

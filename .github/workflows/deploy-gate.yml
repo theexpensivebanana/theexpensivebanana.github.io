@@ -62,14 +62,12 @@ jobs:
         run: node .github/site-tests/everyday-gate.mjs --root . --fixtures .github/site-tests/fixtures
       - name: The Debt Payoff Planner saves and sends nothing
         run: node .github/site-tests/debt-gate.mjs --root . --fixtures .github/site-tests/fixtures
+      - name: The Car Cost Comparison saves and sends nothing
+        run: node .github/site-tests/cars-gate.mjs --root . --fixtures .github/site-tests/fixtures
       - name: Buying a Home Together saves and sends nothing
         run: node .github/site-tests/home-gate.mjs --root . --fixtures .github/site-tests/fixtures
       - name: Growing a Family (or Not) saves and sends nothing
         run: node .github/site-tests/family-gate.mjs --root .
-      - name: Buying a Home Together saves and sends nothing
-        run: node .github/site-tests/home-gate.mjs --root . --fixtures .github/site-tests/fixtures
-      - name: Growing a Family and its worksheet save and send nothing
-        run: node .github/site-tests/family-gate.mjs --root . --fixtures .github/site-tests/fixtures
       - name: Money Talk records, stores and sends nothing, and Leave now works everywhere
         run: node .github/site-tests/talk-gate.mjs --root . --fixtures .github/site-tests/fixtures
 
