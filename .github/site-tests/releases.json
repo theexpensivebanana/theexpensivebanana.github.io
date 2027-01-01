@@ -6,6 +6,7 @@
     {"version": "v3.3.2", "commit": "77f1252f915e8931f940b2374d6632688dc65ab9", "siteSha256": "ab0e6bef6226cc17ea66f6abbbf1807ff560788af2d9d7b943699e6022ec427a", "rollback": true, "lacks": ["breakdown", "restore"]},
     {"version": "v3.4.1", "commit": "53ae28c342e7d9158e94e6e762ffe54f1e33affb", "siteSha256": "3de1bb1059f2da4d92d6eeca0a1d2421c661f8034ef70e5e640eec190db6a5cb", "rollback": true, "lacks": []},
     {"version": "v3.5.0", "commit": "543faa682d60c0dd39dce81e2c81b7b5255dfcbb", "siteSha256": "8384b98d7cfcc72f7ed58fc453ff65aced4cfd19cc421364b6a201efddcc11e8", "rollback": true, "lacks": []},
-    {"version": "v3.6.0", "commit": "babb5911b5cab273266f6a364c2862898f4948e5", "siteSha256": "23a3212ab3503d2af3515c6ba6bd8745318caa660edb162c81654825b6af8994", "rollback": true, "lacks": []}
+    {"version": "v3.6.0", "commit": "babb5911b5cab273266f6a364c2862898f4948e5", "siteSha256": "23a3212ab3503d2af3515c6ba6bd8745318caa660edb162c81654825b6af8994", "rollback": true, "lacks": []},
+    {"version": "v3.7.0", "commit": "023c8538cda0eae2e66d7b9f8b9bcee655328808", "siteSha256": "26c292c4bdaeeac3757d6f9aa14df11de12687f22052fd564a4f1a149e387909", "rollback": true, "lacks": []}
   ]
 }

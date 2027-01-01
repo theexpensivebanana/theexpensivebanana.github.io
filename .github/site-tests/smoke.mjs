@@ -38,7 +38,7 @@ for (let attempt = 1; attempt <= 6; attempt++) {
     const r = await get(`/${d}/${f === 'index.html' ? '' : f}`);
     check(`live ${d} ${f} = the deployed commit`, r.status === 200 && sha(r.buf) === sha(readFileSync(join(repo, d, f))), String(r.status));
   }
-  if (existsSync(join(repo, 'money-together/index.html'))) for (const [u, f] of [['', 'index.html'], ['style.css', 'style.css'], ['accounts/', 'accounts/index.html'], ['talk/', 'talk/index.html'], ['talk/app.js', 'talk/app.js'], ['talk/style.css', 'talk/style.css'], ...['wedding', 'paycheck'].filter((d) => existsSync(join(repo, 'money-together', d))).flatMap((d) => [[`${d}/`, `${d}/index.html`], [`${d}/app.js`, `${d}/app.js`], [`${d}/style.css`, `${d}/style.css`]])]) {
+  if (existsSync(join(repo, 'money-together/index.html'))) for (const [u, f] of [['', 'index.html'], ['style.css', 'style.css'], ['accounts/', 'accounts/index.html'], ['talk/', 'talk/index.html'], ['talk/app.js', 'talk/app.js'], ['talk/style.css', 'talk/style.css'], ...['wedding', 'paycheck', 'home'].filter((d) => existsSync(join(repo, 'money-together', d))).flatMap((d) => [[`${d}/`, `${d}/index.html`], [`${d}/app.js`, `${d}/app.js`], [`${d}/style.css`, `${d}/style.css`]])]) {
     const r = await get(`/money-together/${u}`);
     check(`live Money Together ${f} = the deployed commit`, r.status === 200 && sha(r.buf) === sha(readFileSync(join(repo, 'money-together', f))), String(r.status));
   }

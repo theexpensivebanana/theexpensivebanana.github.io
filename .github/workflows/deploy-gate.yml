@@ -62,6 +62,14 @@ jobs:
         run: node .github/site-tests/everyday-gate.mjs --root . --fixtures .github/site-tests/fixtures
       - name: The Debt Payoff Planner saves and sends nothing
         run: node .github/site-tests/debt-gate.mjs --root . --fixtures .github/site-tests/fixtures
+      - name: Buying a Home Together saves and sends nothing
+        run: node .github/site-tests/home-gate.mjs --root . --fixtures .github/site-tests/fixtures
+      - name: Growing a Family (or Not) saves and sends nothing
+        run: node .github/site-tests/family-gate.mjs --root .
+      - name: Buying a Home Together saves and sends nothing
+        run: node .github/site-tests/home-gate.mjs --root . --fixtures .github/site-tests/fixtures
+      - name: Growing a Family and its worksheet save and send nothing
+        run: node .github/site-tests/family-gate.mjs --root . --fixtures .github/site-tests/fixtures
       - name: Money Talk records, stores and sends nothing, and Leave now works everywhere
         run: node .github/site-tests/talk-gate.mjs --root . --fixtures .github/site-tests/fixtures
 
@@ -88,6 +96,13 @@ jobs:
         run: node .github/site-tests/live-compare.mjs ../prev https://theexpensivebanana.com
       - name: Live pages, planner and downloads answer as the last release (read-only)
         run: node .github/site-tests/smoke.mjs https://theexpensivebanana.com ../prev
+      - name: Install Playwright (Chromium)
+        working-directory: .github/site-tests
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: The live tools work in a browser, and a saved plan is untouched (read-only)
+        run: node .github/site-tests/live-tools.mjs https://theexpensivebanana.com ../prev --fixtures .github/site-tests/fixtures
 
   deploy:
     name: Deploy to GitHub Pages
@@ -127,3 +142,12 @@ jobs:
           node-version: 22
       - name: Live site answers with this commit's files
         run: node .github/site-tests/smoke.mjs https://theexpensivebanana.com .
+      - name: Every live file is byte for byte this commit (read-only)
+        run: node .github/site-tests/live-compare.mjs . https://theexpensivebanana.com
+      - name: Install Playwright (Chromium)
+        working-directory: .github/site-tests
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: The live tools work in a browser, and a saved plan is untouched (read-only)
+        run: node .github/site-tests/live-tools.mjs https://theexpensivebanana.com . --fixtures .github/site-tests/fixtures

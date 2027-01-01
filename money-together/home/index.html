@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Buying a Home Together · Up-front and monthly costs · The Expensive Banana</title>
+<meta name="description" content="Add up what a home would cost up front and every month, see what's left afterward, and compare ways to share it. For two people or one, married or not. Free, no sign-up, and we never see your numbers.">
+<link rel="canonical" href="https://theexpensivebanana.com/money-together/home/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Expensive Banana">
+<meta property="og:title" content="Buying a Home Together · Up-front and monthly costs · The Expensive Banana">
+<meta property="og:description" content="Add up what a home would cost up front and every month, see what's left afterward, and compare ways to share it. For two people or one, married or not. Free, no sign-up, and we never see your numbers.">
+<meta property="og:url" content="https://theexpensivebanana.com/money-together/home/">
+<meta property="og:image" content="https://theexpensivebanana.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Expensive Banana: free money tools with numbers you can check">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Buying a Home Together · Up-front and monthly costs · The Expensive Banana">
+<meta name="twitter:description" content="Add up what a home would cost up front and every month, see what's left afterward, and compare ways to share it. For two people or one, married or not. Free, no sign-up, and we never see your numbers.">
+<meta name="twitter:image" content="https://theexpensivebanana.com/assets/share.png">
+<meta name="theme-color" content="#24242F">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head"><a class="brand" href="../../"><img src="../../assets/logo-on-charcoal.svg" alt="The Expensive Banana" width="340" height="64"></a>
+<nav aria-label="Site"><a class="n-home" href="../../">Home</a><a class="n-blueprint" href="../../blueprint/"><span class="wide">Savings&nbsp;</span>Blueprint</a><a class="n-together" href="../../money-together/" aria-current="page">Money Together</a><a class="n-workbook" href="../../workbook/">Workbook</a><a class="n-methodology" href="../../methodology/">Methodology</a></nav></header>
+<main class="split subs debts home" id="home">
+<div class="intro">
+  <div class="intro-in">
+    <h1>Buying a home together</h1>
+    <p class="lede">What it could cost up front, what it could cost every month, and what you’d have left. For partners, friends, family or just you.</p>
+    <p class="trust">Free · No sign-up · We never see or save your numbers</p>
+    <p class="start" id="example-line"><button type="button" class="add" id="example">Try an example</button><span id="example-ask" hidden>Replace what you typed? <button type="button" class="link" id="example-yes">Yes</button> <button type="button" class="link" id="example-no">No</button></span><span id="example-note" hidden><span id="example-says">These are example numbers.</span> <button type="button" class="link" id="example-clear">Clear them</button></span></p>
+  </div>
+</div>
+<noscript><p class="wrap-note">This calculator needs JavaScript. It runs only on your device. The guide below works without it.</p></noscript>
+<div class="layout">
+<form class="inputs" id="form" autocomplete="off">
+  <section class="card" aria-labelledby="h1a"><h2 id="h1a"><span class="step" aria-hidden="true">1</span>The home</h2>
+    <fieldset class="seg"><legend>Who is this for?</legend>
+      <label class="pick"><input type="radio" name="people" value="2" id="people-2" checked>Two of us</label>
+      <label class="pick"><input type="radio" name="people" value="1" id="people-1">Just me</label></fieldset>
+    <fieldset class="seg"><legend>How would it be paid for?</legend>
+      <label class="pick"><input type="radio" name="pay" value="loan" id="pay-loan" checked>With a loan</label>
+      <label class="pick"><input type="radio" name="pay" value="cash" id="pay-cash">In full, no loan</label></fieldset>
+    <div class="fields">
+      <div data-f="price" data-l="Price"></div>
+      <div data-f="down" data-l="Down payment" data-only="loan" data-h="In dollars. None? Type 0."></div>
+      <div class="pair"><div data-f="low" data-s="%" data-l="Closing costs, low"></div><div data-f="high" data-s="%" data-l="Closing costs, high"></div></div>
+      <p class="note">As a share of the price. They <a href="https://www.consumerfinance.gov/owning-a-home/prepare/figure-out-how-much-you-want-to-spend/" rel="noopener">typically run 2% to 5%</a>, not counting the down payment. A lender’s Loan Estimate shows yours.</p>
+      <div data-f="moving" data-l="Moving, first repairs and furniture" data-o="optional"></div>
+      <div data-f="savings" data-l="Savings you could use" data-h="Only money you’d each choose to put toward this. Leave out retirement accounts and anything already promised."></div>
+      <div data-f="keep" data-l="Savings you’d want to keep for emergencies" data-o="optional" data-h="This isn’t a cost of buying. We count it once, separately, to show whether buying would dip into it."></div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="h2a"><h2 id="h2a"><span class="step" aria-hidden="true">2</span>Every month</h2>
+    <div class="fields">
+      <div class="pair" data-only="loan"><div data-f="rate" data-s="%" data-l="Loan interest rate"></div><div data-f="years" data-s="yr" data-l="Loan length"></div></div>
+      <p class="note" data-only="loan">For a fixed-rate loan. Use the <b>interest rate</b>, not the APR: the <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loan-interest-rate-and-the-apr-en-733/" rel="noopener">APR includes fees</a>, so using it here would usually make the payment look too high.</p>
+      <p class="note"><b>Has a lender quoted one monthly figure?</b> It may already include taxes and insurance (escrow). Don’t enter that figure anywhere here. Type each cost once, in its own box, and we’ll work out the loan part.</p>
+      <div class="pair"><div data-f="tax" data-l="Property tax a year"></div><div data-f="insurance" data-l="Home insurance a year"></div></div>
+      <p class="note">Include flood or other cover you’d need. Taxes and insurance can go up.</p>
+      <div data-f="mi" data-l="Mortgage insurance a month" data-only="loan" data-h="Often needed when the down payment is under 20%. Ask the lender. None? Type 0."></div>
+      <div data-f="hoa" data-l="HOA or condo fees a month" data-h="None? Type 0."></div>
+      <div data-f="upkeep" data-l="Upkeep and repairs a month" data-h="Easy to forget. Owners pay for the roof, the boiler and the leak."></div>
+      <div data-f="utilities" data-l="Utilities a month" data-h="Power, gas, water, trash, internet."></div>
+      <div data-f="now" data-l="What you pay for housing now, a month" data-o="optional" data-h="Rent plus utilities, so it’s a fair comparison."></div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="h3a"><h2 id="h3a"><span class="step" aria-hidden="true">3</span>The rest of your money <small>optional</small></h2>
+    <div class="fields">
+      <div class="who"><label for="name-0">Name <small>optional</small></label><input class="text" id="name-0" maxlength="20" autocomplete="off" placeholder="Person A"></div>
+      <div data-f="income-0" data-l="Take-home pay a month"></div>
+      <div class="who" data-only="two"><label for="name-1">Name <small>optional</small></label><input class="text" id="name-1" maxlength="20" autocomplete="off" placeholder="Person B"></div>
+      <div data-f="income-1" data-l="Take-home pay a month" data-only="two"></div>
+      <div data-f="needs" data-l="Your other basics a month" data-h="Food, getting around, health, child care, minimum debt payments. Not housing or utilities: they’re already counted."></div>
+      <div data-f="other" data-l="Everything else you spend or save a month" data-o="optional"></div>
+    </div>
+    <div data-only="two"><fieldset class="seg"><legend>One way to share the costs</legend>
+      <label class="pick"><input type="radio" name="way" value="half" id="way-half" checked>50/50</label>
+      <label class="pick"><input type="radio" name="way" value="income" id="way-income">By income</label>
+      <label class="pick"><input type="radio" name="way" value="own" id="way-own">Our own</label></fieldset>
+      <div class="fields" data-only="own"><div data-f="own" data-s="%" data-l="Person A pays"></div></div></div>
+    <button type="button" class="add" id="go" hidden>See results ↓</button>
+  </section>
+</form>
+<section class="results card" id="results" aria-labelledby="h-res"><h2 id="h-res" tabindex="-1">What it adds up to</h2>
+  <p class="ex-tag" id="ex-tag" hidden></p>
+  <p class="visually-hidden" role="status" id="status"></p>
+  <div id="empty"><p>Fill in steps 1 and 2 and you’ll see the cash you’d need and the full monthly cost.</p></div>
+  <div id="notices"></div>
+  <div id="shown" hidden>
+    <p class="note"><b>These are estimates from what you typed.</b> We don’t say what you can afford. That’s yours to weigh.</p>
+    <p class="notice" id="skipped" hidden></p>
+    <h3>Cash up front</h3>
+    <div class="ways2" id="sides"></div>
+    <section class="box"><h3>Every month</h3><p class="big" id="m-total"></p><p id="m-versus"></p><div id="m-lines"></div></section>
+    <section class="box" id="after"><h3>After everything</h3><p class="big" id="a-big"></p><p id="a-text"></p></section>
+    <p class="note" id="after-ask">Add take-home pay and your other basics in step 3 to see what’s left each month, and how long your savings would last.</p>
+    <section class="box" id="sharing"><h3>One way to share it: <span id="s-title"></span></h3><p id="s-note"></p><div id="s-table"></div><p class="note"><b>This is a share of the cost, not of the home.</b> Who owns what depends on the title, any written agreement and your state’s law.</p></section>
+    <p class="note print-only">Estimates only. Loan payment worked out from the interest rate, not the APR. No taxes on income, tax breaks, price changes or fees you didn’t type. General information, not financial or legal advice. theexpensivebanana.com</p>
+    <p class="no-print"><button type="button" class="add" id="print">Print this</button></p>
+  </div>
+</section>
+</div>
+<section class="talk"><div class="card">
+  <h2>Before you sign: the loan and the title</h2>
+  <p>They’re two different papers. The <b>loan</b> says who has to pay it back. The <b>title</b> says who owns the home. A name can be on one and not the other.</p>
+  <ul>
+    <li><b>If you’re both on the loan, you’re generally each responsible for all of it,</b> not half. The Consumer Financial Protection Bureau says a co-borrower <a href="https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/" rel="noopener">takes on full responsibility</a> for paying it back.</li>
+    <li><b>Splitting up doesn’t change the loan by itself.</b> Joint borrowers generally <a href="https://www.consumerfinance.gov/ask-cfpb/can-a-debt-collector-contact-me-about-a-debt-after-a-divorce-en-1413/" rel="noopener">stay responsible</a> unless the lender releases one of them, or the loan is refinanced without that person’s name. Taking a name off the title doesn’t do it, and neither does a divorce agreement. State law can differ.</li>
+    <li><b>Paying more doesn’t automatically mean owning more.</b> How you split the costs and how you split the ownership are two separate decisions.</li>
+    <li><b>How you hold the title matters.</b> It can decide what happens if one of you dies or wants to sell. The choices, and what they mean, depend on your state.</li>
+  </ul>
+  <h3>Worth agreeing on first</h3>
+  <ul>
+    <li>Do we both want this, and now? Renting longer is a real answer too.</li>
+    <li>If we put in different amounts, what do we want that to mean?</li>
+    <li>What if one of us wants to leave, loses income or dies?</li>
+    <li>Who pays for the surprise repair?</li>
+  </ul>
+  <p>Not married, or putting in different amounts? A written agreement can help. Talk with a qualified real estate attorney in your state before you sign.</p>
+  <h3>People who can help</h3>
+  <ul>
+    <li><b>A housing counselor.</b> Government-approved ones are <a href="https://www.consumerfinance.gov/find-a-housing-counselor/" rel="noopener">often free or low-cost</a>, and they work for you, not the lender.</li>
+    <li><b>A qualified real estate attorney</b> for the title and any agreement between you.</li>
+    <li><b>A tax professional</b> if family money or different shares are involved.</li>
+  </ul>
+  <details class="more"><summary>How we do the math</summary><ul>
+    <li><b>Loan payment:</b> principal and interest only, in equal monthly payments, from the loan’s fixed <b>interest rate</b> (not the APR), to the nearest cent. At 0%, the loan divided by the months.</li>
+    <li><b>Cash to buy:</b> down payment (or the full price), closing costs and moving. <b>The savings you want to keep are never part of this number.</b> We add them once, in the line below it.</li>
+    <li><b>How long savings would last:</b> what’s left after buying, divided by all your basics, the home’s and everything else. Only full months count.</li>
+    <li><b>Left out:</b> tax breaks, rising prices, what the home might be worth later, and any fee you didn’t type.</li></ul></details>
+  <p>Next: <a href="../paycheck/">If a Paycheck Stopped</a> or the <a href="../split/">Split Calculator</a>.</p>
+  <p class="note">General information for the U.S., not financial or legal advice. Sources checked December 31, 2026.</p>
+  <p class="no-print"><button type="button" class="add" id="clear">Clear everything</button> <span role="status" id="said-clear"></span></p>
+  <p class="note no-print">Your browser may bring back what you typed if you go back, go forward or reload. On a shared device, tap “Clear everything” before you leave.</p>
+  <a class="back no-print" href="../">← Back to Money Together</a>
+</div></section>
+</main>
+<script src="app.js"></script>
+
+<footer class="site-foot"><div class="in">
+<p class="foot-brand"><img src="../../assets/logo-on-charcoal.svg" alt="The Expensive Banana" width="254" height="48"></p>
+<p>Your numbers stay on your device: no accounts, no email, no cookies, no analytics, no ads.</p>
+<p><strong>Educational, not financial advice.</strong> Our videos and tools are for education and entertainment. They don't know your full situation; consider professional advice for decisions about your money. Benchmarks are 2025 survey figures, not predictions.</p>
+<nav aria-label="Footer"><a href="../../">Home</a><a href="../../blueprint/">Savings Blueprint</a><a href="../../money-together/">Money Together</a><a href="../../workbook/">Workbook</a><a href="../../methodology/">Methodology</a><a href="../../privacy/">Privacy</a><a href="https://www.youtube.com/@theexpensivebanana" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@theexpensivebanana" rel="noopener">TikTok</a><a href="https://www.instagram.com/theexpensivebanana/" rel="noopener">Instagram</a></nav>
+<p>© 2026 The Expensive Banana · @theexpensivebanana · theexpensivebanana.com</p>
+</div></footer>
+</body>
+</html>
