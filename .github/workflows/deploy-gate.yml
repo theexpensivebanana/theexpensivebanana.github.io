@@ -68,6 +68,8 @@ jobs:
         run: node .github/site-tests/home-gate.mjs --root . --fixtures .github/site-tests/fixtures
       - name: Growing a Family (or Not) saves and sends nothing
         run: node .github/site-tests/family-gate.mjs --root .
+      - name: The short addresses open the right pages and store nothing
+        run: node .github/site-tests/short-gate.mjs --root . --fixtures .github/site-tests/fixtures
       - name: Money Talk records, stores and sends nothing, and Leave now works everywhere
         run: node .github/site-tests/talk-gate.mjs --root . --fixtures .github/site-tests/fixtures
 

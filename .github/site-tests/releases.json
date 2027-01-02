@@ -8,6 +8,7 @@
     {"version": "v3.5.0", "commit": "543faa682d60c0dd39dce81e2c81b7b5255dfcbb", "siteSha256": "8384b98d7cfcc72f7ed58fc453ff65aced4cfd19cc421364b6a201efddcc11e8", "rollback": true, "lacks": []},
     {"version": "v3.6.0", "commit": "babb5911b5cab273266f6a364c2862898f4948e5", "siteSha256": "23a3212ab3503d2af3515c6ba6bd8745318caa660edb162c81654825b6af8994", "rollback": true, "lacks": []},
     {"version": "v3.7.0", "commit": "023c8538cda0eae2e66d7b9f8b9bcee655328808", "siteSha256": "26c292c4bdaeeac3757d6f9aa14df11de12687f22052fd564a4f1a149e387909", "rollback": true, "lacks": []},
-    {"version": "v3.8.0", "commit": "cbea50a446324a179057ae975337dc34d2b14b7f", "siteSha256": "0701edfd61d35a24eb5eda00c7dba5f1dcc224ac4947bf2c7dd84904bb93dbbc", "rollback": true, "lacks": []}
+    {"version": "v3.8.0", "commit": "cbea50a446324a179057ae975337dc34d2b14b7f", "siteSha256": "0701edfd61d35a24eb5eda00c7dba5f1dcc224ac4947bf2c7dd84904bb93dbbc", "rollback": true, "lacks": []},
+    {"version": "v3.9.0", "commit": "6dfe27e8fb49a627d322be197aff6071008d3a73", "siteSha256": "5d199be0b330dc282fe1b67f8e04b79244f6facb3f829734c4dfc30bf42f8962", "rollback": true, "lacks": []}
   ]
 }

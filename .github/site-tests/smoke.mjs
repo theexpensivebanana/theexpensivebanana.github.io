@@ -42,6 +42,8 @@ for (let attempt = 1; attempt <= 6; attempt++) {
     const r = await get(`/money-together/${u}`);
     check(`live Money Together ${f} = the deployed commit`, r.status === 200 && sha(r.buf) === sha(readFileSync(join(repo, 'money-together', f))), String(r.status));
   }
+  // the short addresses, once they are part of the release being checked
+  if (existsSync(join(repo, 'car/index.html'))) for (const d of ['car', 'home', 'debt', 'family', 'money']) { const r = await get(`/${d}`); check(`live /${d} = the deployed commit`, r.status === 200 && sha(r.buf) === sha(readFileSync(join(repo, d, 'index.html'))), String(r.status)); }
   const pdf = await get('/downloads/savings-action-plan.pdf');
   check('workbook PDF downloads (3 pages)', pdf.status === 200 && pdf.buf.subarray(0, 4).toString() === '%PDF' && (pdf.buf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length === 3);
   for (const n of [1, 2, 3]) { const r = await get(`/assets/workbook/page-${n}-thumb.png`); check(`workbook preview ${n}`, r.status === 200 && r.type.includes('png')); }
