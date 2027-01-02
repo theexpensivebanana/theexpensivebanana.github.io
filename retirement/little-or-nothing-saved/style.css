@@ -1,0 +1,91 @@
+/* Money Together hub and guide. Loaded after assets/site.css. */
+.together-hero .hero-in{padding:28px 16px 32px}
+.together-hero .mock-body{padding:8px 14px 6px}
+.four{border-collapse:collapse;width:100%;font-size:15px}
+.four th,.four td{padding:7px 4px;border-bottom:1px solid #DDD6C4;text-align:right}
+.four th:first-child{text-align:left}
+.four thead th{font-size:12.5px;color:var(--muted)}
+.four tbody td{font-weight:700;font-variant-numeric:tabular-nums}
+.four td small{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
+.ways3{margin:0 0 14px;border:2px solid var(--ink);border-radius:12px;background:#FFF6D6;padding:10px 12px}
+.ways3 p{margin:0 0 6px}
+.ways3 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ways3 li b,.ways3 li span{display:block}
+.ways3 li b{font-size:14px;line-height:1.2}
+.ways3 li span{font-size:13px;color:var(--muted);line-height:1.3;margin-top:2px}
+.stages{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.stage{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px 16px}
+.stage h3{margin:0 0 4px;font:900 18px/1.15 'Montserrat','Arial Black',sans-serif;text-transform:uppercase}
+.stage>p{margin:0 0 8px;color:var(--muted);font-size:15px}
+.res{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.res a{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:52px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;text-decoration:none;font-weight:700;font-size:15.5px;line-height:1.3}
+.res a:hover{background:#FFF6D6;border-color:var(--ink)}
+.res .k{font-size:12px;background:var(--ink);color:var(--banana);border-radius:999px;padding:2px 6px;text-align:center;white-space:nowrap}
+.res small{display:block;font-weight:400;color:var(--muted);font-size:13.5px}
+.res .ar{font-size:18px}
+.ways3 .same{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.motto{font:900 clamp(17px,2.2vw,21px)/1.3 'Montserrat','Arial Black',sans-serif;margin:16px 0 0}
+.safety-note{margin:16px 0 0;border:2px solid #DDD6C4;border-radius:12px;padding:10px 12px;font-size:15px;background:#fff}
+.band.dark .social a{color:var(--ink)}
+.guide .quick{background:#FFF6D6;border:2px solid var(--ink);border-radius:14px;padding:12px 14px}
+.setups{list-style:none;margin:18px 0;padding:0;display:grid;gap:14px}
+.setups>li{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px 16px;box-shadow:4px 4px 0 var(--ink)}
+.setups h2{margin:0 0 4px;font-size:22px}
+.setups h3{margin:12px 0 2px;font-size:16px}
+.setups p{margin:0}
+.setups ul,.check,.tryit{padding-left:20px;margin:4px 0}
+.check li,.tryit li{margin-bottom:10px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+@media (max-width:480px){
+  .together-hero .hero-in{gap:14px;padding:18px 16px 22px}
+  .together-hero h1{font-size:34px}
+  .together-hero .promise{font-size:17px;margin:4px 0 10px}
+  .together-hero .hero-cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:0}
+  .together-hero .hero-cta .btn{padding:10px 6px;font-size:15px}
+  .together-hero .trustline{margin:10px 0 0}
+  .res a{grid-template-columns:minmax(0,1fr) auto}
+  .res .k{grid-column:1/-1;justify-self:start;padding:1px 9px}
+}
+@media (max-width:270px){.together-hero .eyebrow{white-space:normal}.together-hero .hero-cta,.ways3 ul{grid-template-columns:minmax(0,1fr)}.together-hero h1,.guide .page-title{font-size:26px;overflow-wrap:anywhere}.four thead{display:none}.four :is(tbody,tr,th,td){display:block;text-align:left}.four th{border:0;padding-bottom:0}.four td{border:0;padding:4px}.four tr{border-bottom:1px solid #DDD6C4}.four td::before{content:attr(data-n);display:block;font-weight:400;font-size:12.5px;color:var(--muted)}}
+/* Unclaimed Money Checklist */
+.ticks,.places{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px}
+.ticks label{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:9px 0;cursor:pointer}
+.ticks input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:#24242F}
+.ticks input:focus-visible{outline:3px solid #1F5FBF;outline-offset:2px}
+.ticks input:checked+span{color:#5A5A66;text-decoration:line-through}
+.places li{border-top:1px solid #DDD6C8;padding:6px 0;display:flex;flex-wrap:wrap;column-gap:8px;align-items:center}
+.places a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+@media print{#unclaimed .back{display:none}.site-head,.site-foot{display:none}}
+.eyebrow-tag{display:inline-block;margin:0 0 10px;background:#24242F;color:#F5C93A;font-weight:700;border-radius:999px;padding:5px 14px}
+.clear-ticks{min-height:44px;padding:0 16px;border:2px solid #24242F;border-radius:22px;background:#fff;color:#24242F;font:inherit;font-weight:700;cursor:pointer}
+.clear-ticks:focus-visible{outline:3px solid #1F5FBF;outline-offset:2px}
+@media print{.clear-ticks{display:none}}
+.mock-who{margin:2px 0 8px!important;font-size:15px}
+.together-hero figcaption a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+/* Life After Work (/retirement/): brand colours, logo and type, no characters (owner + CD, 2027-01-01). Loaded after assets/site.css. */
+#retirement h1,.rt h1.page-title{font:900 clamp(29px,4.6vw,42px)/1.12 'Montserrat','Arial Black',sans-serif;text-transform:none;letter-spacing:-.01em;margin:0 0 10px}
+.rt-top{background:#fff;border-bottom:6px solid var(--banana)}
+.rt-top .wrap{padding:26px 16px 28px}
+.rt-sub{font-size:clamp(18px,2.3vw,22px);line-height:1.4;margin:0;color:#3A3A46;max-width:640px}
+#retirement .rt-ask{font:700 20px/1.3 'Inter',sans-serif;text-transform:none;margin:22px 0 10px}
+.rt-doors{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.rt-doors a{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;height:100%;align-content:center;min-height:92px;background:var(--paper);border:1px solid #CFC7B4;border-left:6px solid var(--banana);border-radius:10px;padding:16px 18px;text-decoration:none}
+.rt-doors a:hover{border-color:var(--ink);border-left-color:var(--banana);background:#FFF9E3}
+.rt-doors b{font-size:19px;line-height:1.3}.rt-doors span{grid-column:1;color:#4A4A55;font-size:16px;line-height:1.45;margin-top:4px}.rt-doors i{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-size:24px}
+.rt-trust{font-weight:700;font-size:15px;margin:16px 0 0}
+#retirement .band h2{text-transform:none}#retirement .pillars h3{text-transform:none}#retirement .rt-more{margin-top:34px}
+.rt-links{list-style:none;margin:0;padding:0}.rt-links li{border-top:1px solid #DDD6C8}.rt-links a{display:flex;align-items:center;min-height:48px;padding:6px 0}
+.rt{max-width:760px}.rt h2{font:900 23px/1.25 'Montserrat','Arial Black',sans-serif;text-transform:none;margin:36px 0 8px}.rt h3{margin:0 0 4px;font-size:18px}
+.rt-crumb{margin:0 0 8px}.rt-crumb a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.rt .quick{background:#FFF9E3;border:1px solid #D9BE62;border-left:6px solid var(--banana);border-radius:10px;padding:13px 16px;margin:14px 0}.rt .quick ul{margin:8px 0;padding-left:20px}.rt .quick p{margin:8px 0 0}.rt .quick.warn{background:#FFF1E6;border-color:#B4500A}
+.two-prog{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin:12px 0}.two-prog>div{background:#fff;border:1px solid #CFC7B4;border-radius:10px;padding:14px 16px}.two-prog p{margin:0}
+.rt details{border:1px solid #CFC7B4;border-radius:10px;background:#fff;margin:8px 0;padding:0 16px}.rt summary{min-height:50px;padding:11px 0;line-height:1.35;display:flex;align-items:center;gap:12px;font-weight:700;cursor:pointer;list-style:none}.rt summary::-webkit-details-marker{display:none}.rt summary::after{content:'+';margin-left:auto;font-size:22px}.rt details[open] summary::after{content:'–'}.rt details p{margin:0 0 12px}.rt details ul{margin:0 0 14px;padding-left:20px}.rt details li{margin:6px 0}.rt summary:focus-visible,.rt input:focus-visible,.rt textarea:focus-visible{outline:3px solid #1A5FB4;outline-offset:2px}
+.rule{padding-left:24px}.rule li{margin:8px 0}
+.rt .places li{display:block;padding:9px 0}.rt .places a{display:inline;line-height:1.9}
+.rt fieldset{border:1px solid #CFC7B4;border-radius:10px;background:#fff;margin:14px 0;padding:6px 16px 10px;min-width:0}.rt legend{font-weight:700;padding:0 6px}.check-which label{display:flex;gap:12px;align-items:center;min-height:46px}.rt input[type=radio],.rt input[type=checkbox]{width:22px;height:22px;flex:none;margin:0;accent-color:#24242F}
+.ourpage label{display:block;font-weight:700;margin:12px 0}.rt textarea{display:block;width:100%;margin-top:6px;font:17px/1.4 'Inter',sans-serif;padding:11px 12px;border:1px solid #6B6B78;border-radius:8px;background:#fff;color:var(--ink)}
+.rt .btn{font-family:inherit;cursor:pointer}.rt [hidden]{display:none!important}
+@media (max-width:480px){.rt-top .wrap{padding:20px 16px 22px}.rt-doors a{min-height:84px;padding:13px 14px}}
+@media print{.site-head,.site-foot,.rt .row-cta,.rt .back,.rt-crumb,.noprint,.preview-bar{display:none!important}body{background:#fff;font-size:11pt}.rt{max-width:none;padding:0}.rt h1.page-title{font-size:20pt}.rt h2{font-size:14pt;margin:14pt 0 4pt;break-after:avoid}.rt details,.two-prog>div,.rt .quick{break-inside:avoid}.rt details:not([open]){display:none}.rt-parent>*:not(.ourpage){display:none}.rt-parent .ourpage h2{margin-top:0;font-size:18pt}.rt textarea{min-height:95pt}}
+#retirement .pillars>div{border:1px solid #CFC7B4;border-radius:10px}
+@page{margin:.6in}

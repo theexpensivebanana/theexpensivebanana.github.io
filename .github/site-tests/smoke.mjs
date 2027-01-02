@@ -34,7 +34,7 @@ for (let attempt = 1; attempt <= 6; attempt++) {
     check(`live Split Calculator ${f} = the deployed commit`, r.status === 200 && sha(r.buf) === sha(readFileSync(join(repo, 'money-together/split', f))), String(r.status));
   }
   // the Money Together section, once it is part of the release being checked
-  for (const [d, files] of [['unclaimed-money', ['index.html', 'style.css']], ['subscriptions', ['index.html', 'app.js', 'style.css']], ['debt-payoff', ['index.html', 'app.js', 'style.css']], ['car-costs', ['index.html', 'app.js', 'style.css']]]) if (existsSync(join(repo, d, 'index.html'))) for (const f of files) {
+  for (const [d, files] of [['unclaimed-money', ['index.html', 'style.css']], ['subscriptions', ['index.html', 'app.js', 'style.css']], ['debt-payoff', ['index.html', 'app.js', 'style.css']], ['car-costs', ['index.html', 'app.js', 'style.css']], ['retirement', ['index.html', 'style.css']], ['retirement/little-or-nothing-saved', ['index.html', 'page.js', 'style.css']], ['retirement/helping-a-parent', ['index.html', 'page.js', 'style.css']], ['retirement/monthly-gap', ['index.html', 'app.js', 'page.js', 'style.css']], ['money-together/retirement', ['index.html', 'print.js', 'style.css']]]) if (existsSync(join(repo, d, 'index.html'))) for (const f of files) {
     const r = await get(`/${d}/${f === 'index.html' ? '' : f}`);
     check(`live ${d} ${f} = the deployed commit`, r.status === 200 && sha(r.buf) === sha(readFileSync(join(repo, d, f))), String(r.status));
   }

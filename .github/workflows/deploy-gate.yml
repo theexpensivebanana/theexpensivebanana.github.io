@@ -62,6 +62,10 @@ jobs:
         run: node .github/site-tests/everyday-gate.mjs --root . --fixtures .github/site-tests/fixtures
       - name: The Debt Payoff Planner saves and sends nothing
         run: node .github/site-tests/debt-gate.mjs --root . --fixtures .github/site-tests/fixtures
+      - name: Life After Work saves and sends nothing
+        run: node .github/site-tests/retirement-gate.mjs --root . --fixtures .github/site-tests/fixtures
+      - name: Life After Work, Together saves and sends nothing
+        run: node .github/site-tests/retirement-talk-gate.mjs --root .
       - name: The Car Cost Comparison saves and sends nothing
         run: node .github/site-tests/cars-gate.mjs --root . --fixtures .github/site-tests/fixtures
       - name: Buying a Home Together saves and sends nothing

@@ -47,6 +47,13 @@ try {
     const t = await p.innerText('main'); check('money-together/family/ opens all its paths', n >= 8 && /Still deciding/.test(t) && /Not having children/.test(t) && /your life and plans are just as valid/.test(t), `${n} sections`);
     await p.goto(`${base}money-together/family/worksheet/`); const pdf = (await p.pdf({preferCSSPageSize: true, printBackground: true})).toString('latin1'), pages = pdf.match(/\/Type\s*\/Page\b(?!s)/g)?.length; check('the Family worksheet prints on exactly 2 pages', pages === 2, String(pages));
   }
+  if (existsSync(join(repo, 'retirement/index.html'))) {
+    await p.goto(`${base}retirement/helping-a-parent/`); await p.locator('.check-which input[value=ssi]').first().check(); check('Helping a Parent shows the SSI answer', await p.locator('.which-out [data-w=ssi]').isVisible() && !(await p.locator('.which-out [data-w=ss]').isVisible()));
+    await p.goto(`${base}retirement/little-or-nothing-saved/`); await p.locator('.ticks input').first().check(); await p.click('button[type=reset]'); check('Little or Nothing Saved: boxes tick and clear', !(await p.locator('.ticks input:checked').count()));
+    await p.goto(`${base}retirement/`); const d = await p.locator('.rt-doors a').count(), m = existsSync(join(repo, 'retirement/monthly-gap/index.html')); check('Life After Work offers only what is released', d === (m ? 3 : 2), `${d} doors`);
+    if (m) { await p.goto(`${base}retirement/monthly-gap/`); await p.click('#ex'); const t = await p.innerText('#out'); check('A Month After Work calculates', ['At least $3,650 a month', '$4,150 a month', '$1,980 a month', '$2,580 a month'].every((x) => t.includes(x))); await p.goBack(); await p.waitForTimeout(200); check('A Month After Work: Back goes one step', !(await p.locator('#out').isVisible()) && p.url().startsWith(`${base}retirement/monthly-gap/`)); }
+  }
+  if (existsSync(join(repo, 'money-together/retirement/index.html'))) { await p.goto(`${base}money-together/retirement/`); const pdf = (await p.pdf({preferCSSPageSize: true, printBackground: true})).toString('latin1'), pages = pdf.match(/\/Type\s*\/Page\b(?!s)/g)?.length; check('Life After Work, Together prints on exactly 2 pages', pages === 2, String(pages)); }
   // navigation: every internal link on every page, followed once
   const seen = new Map(), todo = [''];
   while (todo.length) { const u = todo.shift(); if (seen.has(u)) continue; const r = await c.request.get(base + u); seen.set(u, r.status()); if (!/html/.test(r.headers()['content-type'] ?? '')) continue;
